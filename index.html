@@ -79,6 +79,7 @@ html.intro-on .name { visibility: hidden; }
 @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 #intro .clarity .ci { opacity: 0; }
 #intro .clarity .gap { display: block; height: .35em; }
+#intro .clarity .g { color: hsl(141 48.5% 52%); }   /* 27 Nov (user): INTELLIGENCE and WORK in the green of WILLING TO TRAVEL */
 #intro .clarity { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; white-space: nowrap; text-align: center; font: 800 var(--tsize, 24px)/.9 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; color: #000; }
 #intro .cs { position: absolute; left: 0; top: 0; white-space: pre; color: #000; opacity: 0; filter: blur(16px); pointer-events: none; transform-origin: 50% 50%; will-change: transform, opacity; }   /* cloud shadow under each falling letter */
 #intro .fl { position: absolute; left: 0; top: 0; white-space: pre; color: #fff; -webkit-text-stroke: 0 transparent; paint-order: stroke fill; transform-origin: 50% 50%; will-change: transform; }   /* each letter is drawn once, big, and only moved by the graphics card: no stutter */   /* no will-change: redrawn each frame so letters stay whole */   /* pure white, no outline, so the huge letters read as plain white */
@@ -670,7 +671,7 @@ addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape"
   const bg = box.querySelector(".bg");
   const cl = document.createElement("div"); cl.className = "clarity"; const lt = s => [...s].map(c => c === " " ? " " : `<span class="ci">${c}</span>`).join("");
   /* 27 Nov (user): the opening words, one per line, centred */
-  cl.innerHTML = ["possibilities", "probabilities", "actualities", "intelligence", "clarity", "solutions", "that work", "for you"].map(w => lt(w).replace(/>&</g, ">&amp;<") + (w === "clarity" ? "<span class=\"gap\"></span>" : "<br>")).join("").replace(/<br>$/, "");   /* 27 Nov (user): a small break after CLARITY */
+  cl.innerHTML = ["possibilities", "probabilities", "actualities", "intelligence", "clarity", "solutions", "that work", "for you"].map(w => (w === "intelligence" ? `<span class="g">${lt(w)}</span>` : w === "that work" ? lt("that ") + `<span class="g">${lt("work")}</span>` : lt(w)).replace(/>&</g, ">&amp;<") + (w === "clarity" ? "<span class=\"gap\"></span>" : "<br>")).join("").replace(/<br>$/, "");   /* 27 Nov (user): a small break after CLARITY */
   const cis = cl.querySelectorAll(".ci");
   /* ---- typed like a person on a MacBook keyboard: uneven rhythm, a pause between words, a blinking cursor, and a soft key sound for every press ---- */
   const ac = null;   /* sound removed (27 Nov): no audio is created, so keySound() stays silent */
