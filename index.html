@@ -36,6 +36,7 @@ img { display: block; max-width: 100%; }
 .nav-in { max-width: 1388px !important; }
 .nav::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--band-top, 0px) - env(safe-area-inset-top, 0px)); height: calc(var(--band-h, 0px) + env(safe-area-inset-top, 0px)); background: rgb(102 102 102 / .8); opacity: 0;   /* band hidden at the very top; shows once the page scrolls, and stays pinned at the top */ transition: opacity .25s; pointer-events: none; z-index: -1; }
 .nav.scrolled::before { opacity: 1; }
+@media (max-width: 700px) { .nav::before { height: calc(var(--band-h, 0px) + 2 * env(safe-area-inset-top, 0px)); } }   /* phones: equal space above and below ONLINE / WILLING TO TRAVEL, counting the strip behind the clock */
 .nav nav a { transition: color .25s; }
 .nav.scrolled nav a { color: #fff; }   /* menu links white once scrolled */   /* once scrolled: full-width 60% gray band, see-through, exactly the height of the capital letters */
 .nav-in { max-width: 1360px; margin: 14px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 16px; border: 0; background: none; border-radius: 999px; }
@@ -234,7 +235,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap hero-copy"><div>
       <h1 class="name">Timothy <span class="l2">M Howard</span></h1>
       <div class="mono tagline">Brand identity · Visual design · Web &amp; app design &amp; development</div>
-      <p class="greek">You bring the situation; together we turn your problems into possibilities, probabilities and actualities that deliver stellar results. Your identity, branding, packaging, website or app will be clean, clear and built to work, shaped by principled design trusted by Abercrombie &amp; Fitch, the U.S. Navy and museums since the first graphics computers at Bell Laboratories. Let&rsquo;s solve yours, thoughtfully and together.</p>
+      <p class="greek">You bring the situation. Together we&rsquo;ll turn your problems into possibilities, probabilities and actualities that deliver stellar results. Your identity, branding, packaging, website or app will be clean, clear and built to work for you. Principled design for Abercrombie &amp; Fitch, Lands&rsquo; End, ESPN, Revlon and museums. I have done an incredible breadth of work. Let&rsquo;s solve yours with experience and intelligence together.</p>
     </div></div>
   </div>
 
@@ -611,7 +612,7 @@ function sizeBand() {   // band = cap height of ONLINE, sitting exactly on the l
   bandH += 15;   /* 15px taller; still centred on the middle of the menu letters */
   /* 27 Nov (user): the grey band always touches the top of the screen, with the same space below the menu letters as above them */
   const mid = base - cap / 2;
-  navEl.style.setProperty("--band-top", "0px"); navEl.style.setProperty("--band-h", (mid * 2 - 5) + "px");   /* 27 Nov (user): 5px shorter */
+  navEl.style.setProperty("--band-top", "0px"); navEl.style.setProperty("--band-h", (mid * 2 - (innerWidth <= 700 ? 0 : 5)) + "px");   /* 27 Nov (user): 5px shorter on computers; on phones the same space below the words as above */
 }
 
 // ---- the dot + ONLINE in the menu bar line up with the left edge of the T in Timothy ----
