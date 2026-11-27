@@ -1,0 +1,773 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Timothy M. Howard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>/* titles: the E: left side one gentle curve through a centre point with equal handles, instead of the point (27 Nov); Unbounded 800, E only */
+@font-face { font-family: "Unbounded"; font-weight: 800; font-style: normal; font-display: swap; unicode-range: U+0045; src: url(data:font/woff2;base64,d09GMgABAAAAAAKMAA8AAAAABYAAAAI3AAGzdQAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbIBwwBmA/U1RBVCoANBEICkBXATYCJAMICwYABCAFhGoHIBuMBACuBmxjKPZhEzUsS1mT2x5Ozrb2ixjB137ovrsLICpyKQCoNLLEDl3H1+hqdlGdjgeWwApIf/+/td8d1POeiejs4ppEdFbs/TEkUhqUQgokMpHTf6oVOjahLnKz3Dxe7n8AXs6Tt3QvwWub0AhntBtaz+vwaxpY1m/aBWIBU25jz24UiIY1CDQDAtNoNMzDdu7ePkaTApUAHDFHqL2v79S7zuFdfrAlPP44KHkxc/WkW+kcHJhZHDUWBkBjzeDwtl3gETZt5k9VK+VHeCAgbUpVMK5WCPUC3RiG1dw4F1tWkAREUx4HJGR0qxXoVmccFEVgVwXf5xgIUakTJFAQ6AADAAogOq6gbblF69u38fFmpVPzkafd1uHX6m/aVo/edq7W3zz2DgAE4uG1r6af5bvOjf+bavN34N3yAN9EG4b0N1VBrQSCWHw+zQDBojAAQMqnreYpwxiSDgwEAAAa3VQrSgPuwK7CrG+VtHqlsvX+i4WnaqzEsKo1G1q2WopPLYrmePKDR5PO+LOOVLzTEpGYxY0JjBnDHYtJ3InSI+KUnknPuH0aSUlPLG6VY8WIZnD9YpZVYczx+SIJK+Y8Ep6Qgi9CSCQnhUjJMnzOt37glifa9MbSHqwhuWeHpIiTe6CNEqYFRs3btWrXvJZtBJ5e1YwEKfF68ZGQRUjOuBIQZgljZgjPpBeThkSkZ2NmTZv17IZ/dH7zGU+0RIVlCEYiJxAt4tuzZdsZ+cs43VCruaoZAw==) format("woff2"); }</style>
+<style>
+/* Layout: a spatial interface. A live 3D field of the business cards opens the page; every work section below uses the
+   same tilted wall of moving lanes, and every piece opens straight in the viewer. */
+:root {
+  --void: #04050a; --deep: #0a0c15; --glass: rgb(255 255 255 / .045); --line: rgb(160 190 255 / .14);
+  --text: #e9ecf5; --dim: #7d8499; --c: #19d3ff; --m: #ff2fa3; --y: #ffd94a;
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --f-title: "Helvetica Neue LT Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;   /* titles: Helvetica Black, natural width */
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --gl: max(36px, env(safe-area-inset-left, 0px)); --gr: max(36px, env(safe-area-inset-right, 0px));   /* 3/8" (36px) each side */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--void); color: var(--text); font: 400 17px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--void); }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 96px 96px; mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%); opacity: .5; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+.wrap { position: relative; z-index: 2; max-width: 1360px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); }
+.mono { font: 500 14px/1.3 var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--dim); }   /* same size and font as ONLINE */
+.glow { color: var(--c); text-shadow: 0 0 18px rgb(25 211 255 / .55); }
+
+/* nav */
+.nav { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 30; padding-left: max(4px, calc(var(--gl) - 14px)); padding-right: max(4px, calc(var(--gr) - 14px)); }   /* bar 14px wider each side than the name, so the dot and WILLING TO TRAVEL can reach the T and the D */
+.nav-in { max-width: 1388px !important; }
+.nav::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--band-top, 0px) - env(safe-area-inset-top, 0px)); height: calc(var(--band-h, 0px) + env(safe-area-inset-top, 0px)); background: rgb(102 102 102 / .8); opacity: 0;   /* band hidden at the very top; shows once the page scrolls, and stays pinned at the top */ transition: opacity .25s; pointer-events: none; z-index: -1; }
+.nav.scrolled::before { opacity: 1; }
+.nav nav a { transition: color .25s; }
+.nav.scrolled nav a { color: #fff; }   /* menu links white once scrolled */   /* once scrolled: full-width 60% gray band, see-through, exactly the height of the capital letters */
+.nav-in { max-width: 1360px; margin: 14px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 16px; border: 0; background: none; border-radius: 999px; }
+.nav-in .mono { font-size: 12px; line-height: 1; }   /* same line height as ONLINE so all menu type sits centred in the band */   /* menu bar type 2pt smaller */
+.nav-in .travel { color: hsl(141 48.5% 52%); font-size: 11px; }   /* the dot's green, desaturated */
+.nav b { font: 500 11px/1 var(--f-display); letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #2bdc6a; box-shadow: 0 0 12px #2bdc6a; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.nav nav { display: flex; gap: 20px; }
+.nav nav a { text-decoration: none; }
+.nav nav a:hover { color: var(--c); }
+@media (max-width: 760px) { .nav nav { display: none; } }
+
+/* hero */
+.hero { position: relative; padding-block: calc(env(safe-area-inset-top, 0px) + 94px) 0;   /* 40px under the menu bar (54px), same as between sections */ }
+#field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 30% 85%, rgb(4 5 10 / .92) 0%, rgb(4 5 10 / .55) 40%, transparent 70%), linear-gradient(to top, var(--void) 0%, transparent 30%); }
+.hud { position: absolute; z-index: 2; inset: calc(env(safe-area-inset-top, 0px) + 84px) var(--gr) 28px var(--gl); pointer-events: none; }
+.hud span { position: absolute; }
+.hud .tl { top: 0; left: 0; } .hud .tr { top: 0; right: 0; text-align: right; } .hud .br { bottom: 0; right: 0; text-align: right; }
+.hero-copy > div { width: fit-content; max-width: 100%; margin-inline: auto; text-align: center; }
+.hero-copy { position: relative; z-index: 3; }
+.name { margin: 0; width: max-content; text-align: center; white-space: nowrap; font: 800 var(--tsize, 24px) / .9 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; }   /* size set by fitType() */
+.name, .sh h2 { -webkit-text-stroke: 1pt #000; paint-order: stroke fill; }
+.name { letter-spacing: -.02em; }   /* Timothy M Howard: tracking +20 */
+#web .sh h2 { letter-spacing: -.03em; }
+#identity .sh h2 { letter-spacing: -.025em; }   /* "Power in identity": tracking +15 (+6, +4, +5) */   /* "30+ yrs of web": tracking +10 */   /* 1pt black stroke on the name and section titles */
+.name { position: relative; left: 50%; transform: translateX(-50%); }   /* always centred on the page */
+.name .l2 { display: inline; color: inherit; }
+/* intro: white jumbled letters + CLARITY, then letters fly in from every side and settle into the name, revealing the site */
+html:not(.intro-on) #intro { display: none; }
+html.intro-on { overflow: hidden; }
+html.intro-on .name { visibility: hidden; }
+#intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; cursor: pointer; }
+#intro .bg { position: absolute; inset: 0; background: #fff; }
+#intro .clarity .q { color: #666; opacity: 0; }
+#intro .caret { position: absolute; width: 3px; background: #000; opacity: 0; pointer-events: none; }
+#intro .caret.on { animation: blink 1.05s steps(1, end) infinite; }
+#intro .caret.typing { animation: none; opacity: 1; }   /* solid while typing, blinks while waiting */
+#intro .caret { display: none !important; }   /* no cursor: the words just type */
+@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+#intro .clarity .ci { opacity: 0; }
+#intro .clarity { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; white-space: nowrap; text-align: center; font: 800 var(--tsize, 24px)/.9 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; color: #000; }
+#intro .cs { position: absolute; left: 0; top: 0; white-space: pre; color: #000; opacity: 0; filter: blur(16px); pointer-events: none; transform-origin: 50% 50%; will-change: transform, opacity; }   /* cloud shadow under each falling letter */
+#intro .fl { position: absolute; left: 0; top: 0; white-space: pre; color: #fff; -webkit-text-stroke: 0 transparent; paint-order: stroke fill; transform-origin: 50% 50%; will-change: transform; }   /* each letter is drawn once, big, and only moved by the graphics card: no stutter */   /* no will-change: redrawn each frame so letters stay whole */   /* pure white, no outline, so the huge letters read as plain white */
+.tagline { margin-top: 31px; text-align: center; font-size: 13px; }
+.greek { margin: 24px auto 0; text-align: justify; hyphens: none; width: var(--greek-w, auto); max-width: 100%; font-size: 14px; font-weight: 400; color: #fff; text-wrap: pretty; }
+.hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; margin-top: 30px; }
+.hero-row p { margin: 0; max-width: 32em; font-size: clamp(17px, 1.5vw, 21px); color: #c9cfdf; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat { padding: 12px 16px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(10px); border-radius: 14px; min-width: 110px; }
+.stat b { display: block; font: 500 28px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.scrollcue { position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%); }
+
+/* ticker */
+.ticker { position: relative; z-index: 2; border-block: 1px solid var(--line); padding-block: 18px; overflow: hidden; background: rgb(10 12 21 / .6); }
+.ticker .track { display: flex; gap: 56px; width: max-content; animation: run 70s linear infinite; }
+.ticker span { font: 300 clamp(18px, 2.2vw, 26px)/1 var(--f-display); white-space: nowrap; color: #b9c0d4; }
+.ticker span::before { content: "◆"; font-size: .5em; margin-right: 56px; color: var(--m); vertical-align: middle; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* sections */
+section { position: relative; z-index: 2; padding-block: 33px 30px; }
+#identity { padding-top: 59px; }   /* +12px before the first title */   /* first section: 4px more space above */   /* space above a section = space under its title (40px) */
+.sh { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 20px 48px; margin-bottom: 20px; text-align: center; }   /* centred; 20px clear space before the images */
+.sh h2 { margin: 0; white-space: nowrap; font: 800 var(--tsize, 24px) / .9 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; }   /* one line, same size as the name (fitType) */
+.sh .sub { margin-top: 7px; font-size: 13px; text-align: center; }
+@media (max-width: 760px) { .sh .sub, .hero .tagline { font-size: 12px; } #web .sh .sub { font-size: 11px; } }   /* mobile: subheads and branding line 1px smaller */
+.sh p { margin: 0 auto; max-width: 34em; color: var(--dim); }
+.idx { color: var(--m); }
+
+/* ---------- the one work display: a tilted wall (from 04 Web), used by every work section ---------- */
+.wall { --pw: clamp(220px, 22vw, 320px); position: relative; z-index: 1; height: 600px; overflow-x: clip; overflow-y: visible; }   /* no box: height is set from the pieces so nothing is cut off */
+.plane { position: absolute; left: -20%; right: -20%; top: var(--dy, 0px); display: grid; gap: 15px;   /* space between rows = space between images */ transform: rotate(-3.5deg); }   /* rows rise 3.5° to the right; no tilt back, so every image stays a true rectangle */
+.lane { display: flex; align-items: flex-start; gap: 15px; width: max-content; animation: lane var(--sp, 80s) linear infinite; will-change: transform; }
+.lane:nth-child(2) { animation-direction: reverse; }
+@keyframes lane { to { transform: translateX(-50%); } }
+@media (hover: hover) { .wall:has(.piece:hover) .lane, .wall:focus-within .lane { animation-play-state: paused; } }   /* touch screens: a tap no longer leaves the rows stuck paused */
+.piece { position: relative; flex: 0 0 auto; width: var(--pw); border-radius: 0; overflow: visible; background: none; border: 0; box-shadow: none; cursor: zoom-in; padding: 0; color: inherit; font: inherit; text-align: left; transition: transform .15s cubic-bezier(.2,.8,.2,1), border-color .15s, box-shadow .15s; }
+.piece:hover, .piece:focus-visible { z-index: 2; }   /* no zoom on rollover, only the green outline */
+.piece:hover .art, .piece:focus-visible .art { box-shadow: 0 0 0 3px #2bdc6a, 0 20px 40px rgb(0 0 0 / .5); }   /* green border, no glow */
+.piece .bar3 { display: flex; gap: 5px; padding: 7px 0; background: none; }
+.piece .bar3 i { width: 7px; height: 7px; border-radius: 50%; background: #3a4058; }
+.piece .bar3 i:first-child { background: var(--m); }
+.piece .art { position: relative; aspect-ratio: var(--ar, 4 / 3); background: var(--bg, transparent); overflow: hidden; border-radius: 0; box-shadow: 0 20px 40px rgb(0 0 0 / .5); transition: box-shadow .15s; }
+.piece .art img { position: absolute; inset: 0; width: 100%; height: 100%; padding: var(--pad, 0); object-fit: var(--fit, cover); object-position: top; }
+.piece .nm { position: relative; display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .06em; color: var(--dim); }
+.piece .nm > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.piece .nm em { position: absolute; right: 8px; top: 50%; translate: 0 -50%; padding: 2px 6px; border-radius: 999px; background: var(--void); font-style: normal; color: var(--c); opacity: 0; transition: opacity .3s; white-space: nowrap; }
+.piece:hover .nm em, .piece:focus-visible .nm em { opacity: 1; }
+/* the standard is 04 Web: 18px between pieces and 18px between rows. Each piece keeps its own shape and fills its frame. */
+.wall.id .art { aspect-ratio: 7 / 4; background: #fff; }
+.wall.id .art img { object-fit: cover; object-position: center; }
+.wall.id .plane { gap: 12px; }   /* identity rows */
+.wall.id .lane { gap: 12px; }    /* identity: images 3px closer */
+.wall.id .piece { width: calc(var(--pw) * .88); }   /* business cards -12% */
+.wall.id .piece.v { width: calc(var(--pw) * .5625 * .88); }
+.wall.id .piece.v .art { aspect-ratio: 4 / 7; }
+.wall.lh .piece { width: calc(var(--pw) * .5625 * 7 / 4 * 8.5 / 11 * 1.12 * 1.12 * .92 * .95); }   /* then -8%, then -5% */   /* sheet: +12%, then +12% again */
+.wall.web .piece { width: calc(var(--pw) * 1.12 * 1.2); }   /* websites: +12%, then +20% */
+.wall.lh .art { aspect-ratio: 8.5 / 11; background: #fff; }
+.wall.lh .art img { object-position: center; }
+/* 27 Nov (user): top row = the sammyluv.com banners, whole, not moving across; they slide one to the next every 2 s */
+.lane.sl-still { display: block; animation: none; width: var(--slw, 90vw); margin-left: var(--slm, 25vw); }   /* 27 Nov (user): just past both screen edges, as small as that allows, centred */   /* angled like the other rows, as wide as the screen, does not move across */
+.sl-banner { position: relative; width: 100%; aspect-ratio: 2000 / 533; overflow: hidden; background: #000; box-shadow: 0 20px 40px rgb(0 0 0 / .5); }
+.sl-track { display: flex; height: 100%; transition: transform 1.2s cubic-bezier(.4,0,.2,1); }
+.sl-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; display: block; }
+.wall.sl .art { aspect-ratio: 1; background: #fff; }
+.wall.sl .piece:not(.w) { width: calc(var(--pw) * 1.12 * 1.2 * 3 / 4); }   /* 27 Nov (user): product squares exactly as tall as the website pictures (the banner row keeps its own size) */
+.wall.sl .art img[src*="reindeer-sticker"] { transform: scale(.8); }   /* 27 Nov (user): reindeer sticker 20% smaller */
+.wall.sl .art img[src*="samoyed-magnet"] { transform: scale(.82); }   /* 27 Nov (user): other stickers 18% smaller */
+.wall.sl .piece, .sl-banner { cursor: pointer; }
+.wall.sl .art img { object-fit: contain; object-position: center; }   /* 27 Nov: every product whole, same size, like sammyluv.com */
+.wall.sl .piece.w { width: calc(var(--pw) * 2000 / 562); }
+.wall.sl .piece.w .art { aspect-ratio: 2000 / 562; }
+.probes { position: absolute; inset: 0; pointer-events: none; }
+.probes i { position: absolute; width: 0; height: 0; }
+.wall-ui { display: flex; justify-content: center; margin-top: 6px; }
+
+.now-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.panel { border: 0; background: none; border-radius: 18px; padding: 18px 20px; }
+.panel p { margin: 8px 0 0; color: #c3c9d9; }
+.panel a { color: var(--c); }
+@media (max-width: 900px) { .now-meta { grid-template-columns: 1fr; } }
+
+/* timeline */
+.tl { position: relative; display: grid; gap: 6px; padding-left: 0; }
+.node { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; padding: 20px 22px; border: 0; border-radius: 18px; background: none; }
+.node + .node::before { content: ""; position: absolute; left: 50%; top: -5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--dim); box-shadow: -8px 0 0 var(--dim), 8px 0 0 var(--dim); pointer-events: none; }   /* ellipsis: three dots, each half the size of the green dot (8px), centred in the gap; spacing unchanged */   /* small ellipsis sitting in the gap; spacing unchanged */
+.node > .mono { font-size: 13px; }   /* date */
+.node h3 { margin: 0; font: 500 13px/1.2 var(--f-display); text-transform: uppercase; color: #fff; }
+.node .where { color: var(--dim); font: 500 13px/1.3 var(--f-display); letter-spacing: .04em; text-transform: uppercase; margin-top: 6px; }
+.node p { margin: 0; color: #c3c9d9; }
+.node ul { margin: 0; padding-left: 18px; color: #c3c9d9; }
+.node li + li { margin-top: 4px; }
+@media (max-width: 860px) { .node { grid-template-columns: 1fr; gap: 8px; } }
+.giving { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.giving h3 { margin: 8px 0 6px; font: 500 19px/1.25 var(--f-display); }
+.giving .panel { text-align: center; }
+@media (max-width: 860px) { .giving { grid-template-columns: 1fr; } }
+
+/* contact */
+.contact { position: relative; z-index: 2; padding-block: 40px 100px; }
+.contact h2 { margin: 0 0 30px; text-align: center; font: 800 clamp(40px, 8.5vw, 130px)/.86 var(--f-display); letter-spacing: -.045em; text-transform: uppercase; }
+.contact h2 span { background: linear-gradient(100deg, var(--c), var(--m) 55%, var(--y)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; text-decoration: none; font: 500 15px/1 var(--f-body); border: 1px solid var(--line); background: var(--glass); }
+.btn.hot { background: linear-gradient(100deg, var(--c), var(--m)); border: 0; color: #050610; font-weight: 600; box-shadow: 0 10px 40px rgb(255 47 163 / .35); }
+.btn:hover { transform: translateY(-2px); }
+.btn-ghost { font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+.btn-ghost:hover { border-color: var(--c); color: var(--c); }
+footer { position: relative; z-index: 2; border-top: 1px solid var(--line); padding-block: 22px 44px; }
+footer .wrap.mono { font: 500 12px/1.3 var(--f-display); letter-spacing: .04em; }   /* same font and size as ONLINE */
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* cursor */
+.cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid var(--c); border-radius: 50%; mix-blend-mode: screen; transition: width .2s, height .2s, margin .2s, border-color .2s; }
+.cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: var(--m); }
+@media (hover: none) { .cursor { display: none; } }
+
+/* viewer: the straight, flat version of a piece */
+.lb { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 16px) var(--gr) calc(env(safe-area-inset-bottom, 0px) + 16px) var(--gl); background: rgb(4 5 10 / .92); backdrop-filter: blur(16px); }
+.lb[hidden] { display: none; }
+.lb-top, .lb-bot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lb-stage { display: grid; place-items: center; min-height: 0; }
+.lb-stage.two { grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 700px) { .lb-stage.two { grid-template-columns: 1fr; } }
+.lb-stage img { max-width: 50%; max-height: 50%;   /* clicked view at half size */ object-fit: contain; border-radius: 0; box-shadow: 0 30px 80px rgb(0 0 0 / .7); animation: pop .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes pop { from { transform: scale(.96) translateY(10px); opacity: 0; } }
+.lb-cap { font: 500 16px/1.3 var(--f-body); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker .track, .dot { animation: none !important; }
+  .lane { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+
+
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro-on");</script>
+<div id="intro" aria-hidden="true"><div class="bg"></div></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <b id="brand"><span class="dot" aria-hidden="true"></span>ONLINE</b>
+    <nav class="mono" aria-label="Sections"><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#print">Print</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
+    <span class="mono travel">Willing to travel</span>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-copy"><div>
+      <h1 class="name">Timothy <span class="l2">M Howard</span></h1>
+      <div class="mono tagline">Brand identity · Visual design · Web &amp; app design &amp; development</div>
+      <p class="greek">You bring the problem. I bring nearly fifty years of turning problems into possibilities, and possibilities into results. From the first graphics computers at Bell Laboratories to today&rsquo;s AI, I have given Abercrombie &amp; Fitch, the U.S. Navy, museums and growing businesses identities, packaging, websites and apps that people understand at a glance. I listen first, cut to what matters and build it to last. Clear thinking, principled design, real solutions. Let&rsquo;s build yours.</p>
+    </div></div>
+  </div>
+
+
+  <section id="identity">
+    <div class="wrap">
+      <div class="sh">
+        <div><h2>Power in identity</h2><div class="mono sub track-title">Strong, powerful identity paves the way, it comes from clarity, simplicity &amp; principled design.</div></div>
+      </div>
+      </div>
+    <div class="wall id"><div class="plane" id="cards-id"></div></div>
+    <div class="wrap">
+    </div>
+  </section>
+
+  <section id="stationery">
+    <div class="wrap">
+      <div class="sh">
+        <div><h2>Letterhead</h2><div class="mono sub lineup">Letterhead might be dead, but good design will never cease to inspire</div></div>
+      </div>
+      </div>
+    <div class="wall lh"><div class="plane" id="cards-lh"></div></div>
+    <div class="wrap">
+    </div>
+  </section>
+
+  <section id="web">
+    <div class="wrap">
+      <div class="sh">
+        <div><h2>30<span style="margin-left:2px">+</span> yrs of web</h2><div class="mono sub lineup">From the first graphics computer at Bell Laboratories to AI, never stop learning</div></div>
+      </div>
+      </div>
+    <div class="wall web"><div class="plane" id="cards-web"></div></div>
+    <div class="wrap">
+    </div>
+  </section>
+
+  <section id="now">
+    <div class="wrap">
+      <div class="sh">
+        <div><h2>SammyLuv</h2><div class="mono sub">🐾 Introducing SammyLuv.com • For The Love of Samoyeds &amp; fur 🐾</div></div>
+      </div>
+      </div>
+    <div class="wall sl"><div class="plane" id="cards-sl"></div></div>
+    <div class="wrap">
+      <div class="now-meta">
+        <div class="panel"><div class="mono">Brand</div><p>Mark, type and colour system across tees, hoodies, embroidered hats, mugs, stickers and cards.</p></div>
+        <div class="panel"><div class="mono">Build</div><p>A custom Shopify theme with colour pickers, a wishlist, holiday campaigns and the photo pipeline behind every product picture.</p></div>
+        <div class="panel"><div class="mono">Visit</div><p><a href="https://sammyluv.com" target="_blank" rel="noopener">sammyluv.com</a> · <a href="https://www.instagram.com/sammyluv2u/" target="_blank" rel="noopener">@sammyluv2u</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="print">
+    <div class="wrap">
+      <div class="sh">
+        <div><h2>Built for print</h2><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
+      </div>
+      </div>
+    <div class="wall col"><div class="plane" id="cards-col"></div></div>
+    <div class="wrap">
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="sh">
+        <div><h2>A life of art &amp;<br>an art to life</h2><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
+      </div>
+      <div class="tl" id="tl"></div>
+    </div>
+  </section>
+
+  <section id="giving">
+    <div class="wrap">
+      <div class="sh">
+        <div><h2>Always a student</h2><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
+      </div>
+      <div class="giving">
+        <div class="panel"><div class="mono">2021 – now</div><h3>Belle Haven Marina</h3><p>Instructor, part-time.</p></div>
+        <div class="panel"><div class="mono">2005 – now</div><h3>ROCCS</h3><p>Identity, website, uniforms, apparel and banners for the Rowing Organization of Citrus County Students.</p></div>
+        <div class="panel"><div class="mono">2014 – now</div><h3>The 296 Project</h3><p>Identity redesign, collateral and apparel for a veteran service nonprofit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let's build<br><span>what's next.</span></h2>
+      <div class="cta">
+        <a class="btn hot" href="https://www.linkedin.com/in/timothymhoward" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+        <a class="btn" href="https://sammyluv.com" target="_blank" rel="noopener">See SammyLuv live</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap mono"><span>© 2026 Timothy M Howard</span><span>All work shown designed by Timothy M. Howard for the clients named</span></div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Flat view of the work">
+  <div class="lb-top"><span class="mono" id="lbCount"></span><button class="btn-ghost" type="button" id="lbClose">Close · Esc</button></div>
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-bot"><button class="btn-ghost" type="button" id="lbPrev">← Prev</button><span class="lb-cap" id="lbCap"></span><button class="btn-ghost" type="button" id="lbNext">Next →</button></div>
+</div>
+
+<script>
+// mobile: the address bar showing/hiding fires resize while scrolling; only re-measure when the width really changes,
+// so the moving rows don't jump and the titles don't re-fit mid-scroll
+let _lastW = innerWidth;
+addEventListener("resize", e => { if (innerWidth === _lastW) e.stopImmediatePropagation(); else _lastW = innerWidth; });
+const CLIENTS = ["Abercrombie & Fitch","Banana Republic","Lands' End","National Geographic","AT&T","United Media","Big Apple Circus","Booz Allen Hamilton","Grand Central Terminal","A&E","Starter","The Appleton Museum","New Brunswick Scientific","Fermilab","Princeton Mint","Pusser's","Doyle Sailmakers","Fairfax County Public Schools","Beggars Banquet / 4AD"];
+// [file, client, line, letterhead, group]
+const ID = [
+  ["stellogix","Stellogix","STEM toy store · Fairfax, VA","stellogix","trade"],["roccs","ROCCS","Youth rowing · Citrus County, FL","roccs","arts"],
+  ["atg","Against the Grain","Swords & armour · New Hope, PA","atg","trade"],["art_massage","Art Massage","The joy of massage","art_massage","health"],
+  ["kododojo_1","Kododojo","Martial arts","kododojo_1","health"],["kododojo_2","Kododojo","Martial arts, alternate","","health"],
+  ["eyeshine_front","Eyeshine Design","Design studio","eyeshine","pro"],["eyeshine_back","Eyeshine Design","Card back","","pro"],
+  ["dino","Dino Custom Woodworking","Cabinetry","dino","trade"],["gem","GEMM Team","Real estate","gem","pro"],
+  ["mystical_rose_1","Mystical Rose","Floral design","mystical_rose_1","trade"],["mystical_rose_2","Mystical Rose","Floral design, alternate","","trade"],
+  ["realzenergy","RealZenergy","Energy","real_zeneregy","pro"],["cco_chamber","Capitol Chamber Orchestra","Orchestra","cco_chamber","arts"],
+  ["cpfo","Central Florida Philharmonic","Orchestra · Ocala, FL","","arts"],["296_project","The 296 Project","Veteran service nonprofit","296","arts"],
+  ["vikor_roofing","Vikor Roofing","Artisan roofing","vikor","trade"],["ags","Garden State Garden & Antiques","Holmdel, NJ","ags","trade"],
+  ["perspectives_grp","The Perspectives Group","Public involvement consultants","perspectives_group","pro"],["hudson_point","Hudson Point","Tarrytown, NY","hudson_point","pro"],
+  ["ao_front","artwork | orange","By the artist, for the artist","","arts"],["ao_back","artwork | orange","Card back","","arts"],
+  ["uk_sail","UK Sailmakers","St. Petersburg, FL","","trade"],["parts_and_power","Parts & Power","British Virgin Islands","","trade"],
+  ["smile_dental","Smile Dental Care","Woodbridge, VA","","health"],["gaya","Yvette Gaya","Lasting image dentistry","","health"],
+  ["embridge","Embridge","Communications development","","pro"],["laura_kluthe","Laura Kluthe","Executive search","","pro"],
+  ["eisenhour","Eisenhour","Loss prevention solutions","","pro"],["bemoss","BEMOSS","Building energy software, Virginia Tech","","pro"],
+  ["computer_and_cell_front","Computer & Cellular","Repair & sales · Alexandria, VA","","trade"],["computer_and_cell_back","Computer & Cellular","Card back","","trade"],
+  ["dmv_unlocked","DMV Unlocked Wireless","Springfield, VA","","trade"],["maverick","Maverick Studios","Ocala, FL","","arts"],
+  ["merritt","Merritt Naturals","Natural products","","health"],["nov_kitch","Nova Kitchen & Bath","Centreville, VA","","trade"],
+  ["crs","CRS Facility Services","Ocala, FL","","pro"],["signup","Sign Up","Signage · Ocala, FL","","trade"],
+  ["stacey_sauter","Stacey Sauter","Wax-seal identity","","pro"],["patti_cakes","Patti Cakes","Exceptional events in taste","","trade"]
+];
+// [file, client, line, group]
+const COL = [
+  ["cgctc","Grand Central Terminal","Holiday fair campaign","camp"],["nbs_v5d","New Brunswick Scientific","2004 annual report","pub"],
+  ["zoom01","Grand Central × A&E","Time of the Century","camp"],["the_menu_cover_v3","The Menu, DSCP","Magazine cover","pub"],["zoom20","Starter","Apparel graphics & catalog","promo"],
+  ["zoom15","DECA Vision","Daewoo racing promotion","promo"],["zoom03","Grand Central","In-Motion festival","camp"],
+  ["zoom27","A&E Dossier","Newsletter","pub"],["zoom02","Grand Central","Next Stop dining guide","pub"],["retina_display_temp_gumshoe","Tech Titans: Gumshoe","Research fluency poster","camp"],
+  ["2TMH_alexcomp_portfolio_081","City of Alexandria","Recreation & cultural activities","pub"],["cdp","Debbie Payer Interiors","Fleet graphics","promo"],
+  ["ckit","Comic Kit","Retail promotion","promo"],["cetien","Essentials","Direct-mail series","camp"],["zoom14","Promotional kit","Gift bag & inserts","promo"]
+];
+// [file, site, group]
+/* rows ordered so the 70/80/90%-black backgrounds sit apart (27 Nov) */
+const WEB = [["29","The Appleton Museum","arts"],["26","Central Florida Philharmonic","arts"],["31","Stellogix","trade"],["25","ROCCS","arts"],["22","Marion Cultural Alliance","arts"],["7","OpSail 2000","arts"],["24","artwork | orange","arts"],["6","Against the Grain","trade"],["16","Parts & Power","trade"],["28","Haamonii","pro"],["18","Natural Pharmacy","trade"],["21","Maverick Studios","arts"],["5","Red Bank","pro"],["13","Town & Country Planning","pro"],["17","Patti Cakes","trade"],["23","Joommunity","pro"],["15","Kats","trade"],["27","La Rosa","trade"],["steadman","Steadman","pro"]];
+const SL = [   // a mix from the whole collection: hoodies, tees, hats, beanies, mugs, bottle, sticker, magnet, socks
+  ["tokyo-vintage-hoodie","Tokyo Samoyed hoodie","Hoodie"],["got-heart-mug","Got Heart mug","Mug"],["tokyo-hat","Tokyo Sammie hat","Hat"],["reindeer-sticker","Reindeer sticker","Sticker"],["pawlidays-green-tee","Happy Pawlidays tee","Tee"],
+  ["reindeer-tee","Reindeer Herder tee","Tee"],["reindeer-hoodie","Reindeer Herder hoodie","Hoodie"],["eatmofur-cord-hat","Eat Mo Fur corduroy hat","Hat"],["fur-bottle","Fur Infused bottle","Bottle"],["pawlidays-gold-hoodie","Happy Pawlidays hoodie","Hoodie"],["samoyed-magnet","Samoyed magnet","Magnet"],["awwoo-mug","AWWOO mug","Mug"],
+  ["peace-luv-tee","Peace Luv & Samoyed tee","Tee"],["heart-fisherman-beanie","Sammy Heart beanie","Beanie"],["woodcut-hoodie","Samoyed Woodcut hoodie","Hoodie"],["sammy-socks","Sammy socks","Socks"]];
+/* 27 Nov (user): hoodies, tees and hats cycle through the same colour pictures as sammyluv.com, 1 s per colour */
+const SL_CYC = {"tokyo-vintage-hoodie": ["black", "navy-blazer", "purple", "forest-green", "latte", "khaki", "carolina-blue", "lavender", "light-pink"], "pawlidays-gold-hoodie": ["black", "team-gold"], "woodcut-hoodie": ["black", "navy-blazer", "purple", "forest-green", "latte", "khaki", "carolina-blue", "lavender", "light-pink"], "pawlidays-green-tee": ["black", "turf-green"], "reindeer-tee": ["black", "true-navy", "sage", "denim", "berry", "espresso", "moss", "khaki", "blossom"], "peace-luv-tee": ["black", "true-navy", "sage", "denim", "berry", "espresso", "moss", "khaki", "blossom"], "tokyo-hat": ["black", "navy", "spruce", "khaki", "pink"], "eatmofur-cord-hat": ["black", "oxford-navy", "dark-olive", "camel"], "reindeer-hoodie": ["black", "navy-blazer", "purple", "forest-green", "latte", "khaki", "carolina-blue", "lavender", "light-pink"]};
+const TL = [
+  ["2026 – now","SammyLuv","Founder & designer","Samoyed apparel brand: identity, product graphics, photography, Shopify build and campaigns."],
+  ["2021 – now","Belle Haven Marina","Instructor · part-time",""],
+  ["2019 – 2021","Booz Allen Hamilton","Visual Designer · Washington, DC","Visual design for the Civilian Services Group."],
+  ["2014 – 2017","Stellogix","Partner & Creative Director · Merrifield, VA",["Rebranded the company; designed the retail store, signage and collateral","Redesigned the website","Launched a second store at Pentagon City Mall","Represented the brand at the DC Science Fair and the NYC Toy Fair"]],
+  ["2012 – 2013","Fairfax County Public Schools","Senior Graphic Designer & Developer",["Identities, posters, banners, calendars, newsletters, signage and teaching aids","Mobile apps and websites for instructional programs"]],
+  ["2008 – 2009","Janson Communications","Senior Designer","Identity packages, websites and collateral for Janson, R4, Hunter, HDT Engineered Technologies, Advatis, Inovex and BlueSky."],
+  ["2003","The Perspectives Group","Creative Director",["Led the firm's rebrand, including IAP2 training materials","Brought in Cuisine Solutions; advised the CEOs on pricing and design strategy","Work for Arlington Independent Media, Fermilab, PBS&J and Defense Supply Center Philadelphia"]],
+  ["2002 – 2003","Princeton Mint","Creative Director","Rebranded and relaunched the website; trade-show displays, collateral and annual reports."],
+  ["2002","Coconut Graphics","Manager / Art Director · British Virgin Islands","Ran the studio; branding and collateral for Pusser's, Nanny Cay, Doyle Sailmakers, Zodiac and The BVI Beacon."],
+  ["1995 – 2019","Howard Design","Founder & Principal · Fairfax Station, VA",["Identity, packaging, signage, displays, apparel, collateral, and website design and development","Built Codedna, a user-definable image database for web and email","Clients including Abercrombie & Fitch, Banana Republic, Lands' End, National Geographic, AT&T, United Media and the Big Apple Circus"]],
+  ["Before 1995","London & the West Coast","Early work","Streetwear, album packaging, movie posters and magazine layouts; Beggars Banquet/4AD with Vaughan Oliver and Chris Bigg."]
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const NO_LH = new Set(["vikor_roofing","gem","realzenergy","roccs"]);   /* letterheads taken out (27 Nov) */
+const LH = ID.filter(d => d[3] && !NO_LH.has(d[0]));
+/* cards taken out of Power in identity (27 Nov); their letterheads stay in Letterhead */
+const NO_ID = new Set(["stacey_sauter","gem","realzenergy","dmv_unlocked","vikor_roofing","eisenhour","ao_back","nov_kitch","computer_and_cell_back","patti_cakes","bemoss","smile_dental","roccs","296_project"]);
+const VERT = new Set(["atg", "dmv_unlocked", "eyeshine_back", "eyeshine_front", "kododojo_1", "merritt", "mystical_rose_1", "mystical_rose_2", "signup", "uk_sail"]);
+
+// One item shape for every section: { src, alt, name, tag, group, extra (second flat image), cap }
+const SETS = {
+  id:  ID.filter(d => !NO_ID.has(d[0])).map(d => ({ v: VERT.has(d[0]), src: `img/id/${d[0]}.webp`, alt: `${d[1]} business card`, name: d[1], tag: d[3] ? "+ LH" : "", group: d[4], l: !!d[3], imgs: [`img/id/${d[0]}.webp`].concat(d[3] ? [`img/lh/${d[3]}.webp`] : []), cap: `${d[1]} · ${d[2]}` })),
+  lh:  LH.map(d => ({ src: `img/lh/t/${d[3]}.jpg`, alt: `${d[1]} letterhead`, name: d[1], tag: "8.5 × 11", group: d[4], imgs: [`img/lh/${d[3]}.webp`], cap: `${d[1]} · letterhead, 8.5 × 11 in` })),
+  col: COL.map(d => ({ src: `img/col/${d[0]}.webp`, alt: `${d[1]}: ${d[2]}`, name: d[1], tag: d[2], group: d[3], imgs: [`img/col/${d[0]}.webp`], cap: `${d[1]} · ${d[2]}` })),
+  web: WEB.map(d => ({ src: `img/web/${d[0]}.webp`, alt: `${d[1]} website`, name: d[1], tag: "Website", group: d[2], imgs: [`img/web/${d[0]}.webp`], cap: `${d[1]} · website` })),
+  sl:  SL.map(d => ({ w: d[0] === "zeus-boat", cyc: SL_CYC[d[0]] ? SL_CYC[d[0]].map(c => `img/sl/ct/${d[0]}-${c}.jpg`) : null, src: d[0] === "zeus-boat" ? `img/sl/t/${d[0]}.jpg` : SL_CYC[d[0]] ? `img/sl/ct/${d[0]}-${SL_CYC[d[0]][0]}.jpg` : `img/sl/nt/${d[0]}.jpg`, alt: `SammyLuv: ${d[1]}`, name: d[1], tag: d[2], group: "", imgs: [d[0] === "zeus-boat" ? `img/sl/${d[0]}.jpg` : SL_CYC[d[0]] ? `img/sl/c/${d[0]}-${SL_CYC[d[0]][0]}.jpg` : `img/sl/n/${d[0]}.jpg`], cap: `SammyLuv · ${d[1]}` }))
+};
+
+// ---- build ----
+// each section is a tilted wall of moving lanes; every piece is a button that opens the straight version
+const MIN_PER_LANE = 7;                                                    // enough pieces for a lane to span the screen
+const fillTo = arr => { let f = arr; while (f.length < MIN_PER_LANE) f = f.concat(arr); return f; };
+for (const k of Object.keys(SETS)) {
+  const items = SETS[k].map((d, i) => ({ d, i }));
+  let lanes;
+  if (k === "id") {                                                       // horizontal cards in two rows, vertical cards in their own row
+    const h = items.filter(x => !x.d.v), v = items.filter(x => x.d.v), half = Math.ceil(h.length / 2);
+    /* black cards (27 Nov): never two side by side, spread evenly through each row */
+    const DARK = ["atg", "kododojo_1", "art_massage"], dark = x => DARK.some(n => x.d.src.endsWith("/" + n + ".webp"));
+    const spread = l => { const d = l.filter(dark), o = l.filter(x => !dark(x)); if (!d.length) return l; const step = l.length / d.length, out = []; let di = 0, oi = 0; for (let p = 0; p < l.length; p++) out.push(di < d.length && p >= Math.round(di * step) ? d[di++] : o[oi++]); return out; };
+    lanes = [h.slice(0, half), h.slice(half), v].map(spread);
+  } else if (k === "lh" || k === "sl") {                                   // letterhead: two rows (27 Nov); SammyLuv: two product rows under the banner row (27 Nov)
+    const half = Math.ceil(items.length / 2);
+    lanes = [items.slice(0, half), items.slice(half)];
+  } else {
+    const per = Math.ceil(items.length / 3);
+    lanes = items.length < 9                                                // a short set: every row shows all of it, each starting at a different piece
+      ? [0, 1, 2].map(l => items.slice(l * 2).concat(items.slice(0, l * 2)))
+      : [0, 1, 2].map(l => items.slice(l * per, (l + 1) * per));
+  }
+  $("cards-" + k).innerHTML = lanes.map(l => `<div class="lane">${[...fillTo(l), ...fillTo(l)].map(({ d, i }) => `<button class="piece${d.v ? " v" : ""}${d.w ? " w" : ""}" type="button" data-lb="${k}" data-i="${i}" aria-label="${esc(d.cap)}: ${k === "sl" ? "open sammyluv.com" : "view straight"}"><div class="art">${k === "id" ? `<img src="${d.src}" alt="${esc(d.alt)}" decoding="async">` : `<img src="${d.src}" alt="${esc(d.alt)}" decoding="async">`}</div></button>`).join("")}</div>`).join("");
+}
+$("tl").innerHTML = TL.map(r => `<div class="node"><div class="mono">${esc(r[0])}</div><div><h3>${esc(r[1])}</h3><div class="where">${esc(r[2])}</div></div><div>${Array.isArray(r[3]) ? "<ul>" + r[3].map(x => `<li>${esc(x)}</li>`).join("") + "</ul>" : r[3] ? `<p>${esc(r[3])}</p>` : ""}</div></div>`).join("");
+
+// ---- SammyLuv banners: slide to the next every 2 s, back to the first after the last ----
+{ $("cards-sl").insertAdjacentHTML("afterbegin", `<div class="lane sl-still"><div class="sl-banner" aria-label="SammyLuv home-page banners"><div class="sl-track" id="sl-track"></div></div></div>`);
+  const setW = () => { const pl = $("cards-sl"), ww = pl.parentElement.offsetWidth, vw = Math.min(ww, document.documentElement.clientWidth), still = pl.querySelector(".sl-still"), pad = ww < 700 ? 12 : 24;
+    const a = 3.5 * Math.PI / 180, W = Math.ceil(vw / (Math.cos(a) - 533 / 2000 * Math.sin(a))) + 2;   /* 27 Nov (user): the smallest size that still runs off both screen edges (corners cut, no gap at the sides) */
+    pl.style.setProperty("--slw", W + "px"); pl.style.setProperty("--slm", (ww * .2 + (vw - W) / 2) + "px");
+    const r = still.getBoundingClientRect(), wr = pl.parentElement.getBoundingClientRect(), off = (r.left + r.right) / 2 - vw / 2;
+    pl.style.setProperty("--slm", (ww * .2 + (vw - W) / 2 - off) + "px"); };
+  requestAnimationFrame(setW); addEventListener("load", setW); addEventListener("resize", () => requestAnimationFrame(setW));
+  const tr = $("sl-track"), N = 7; tr.innerHTML = [...Array(N + 1)].map((_, i) => `<img src="img/sl/slides/slide-${i % N + 1}.jpg" alt="SammyLuv banner ${i % N + 1}" decoding="async">`).join("");
+  /* 27 Nov (user): the banners keep pace with the rows: the next banner each time a product moves one place along (piece + gap at the rows' 42 px/s) */
+  const slideMs = () => { const p = document.querySelector("#cards-sl .piece"); return p ? Math.round((p.offsetWidth + 15) / 42 * 1000) : 8000; };
+  let at = 0; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (document.hidden) return; at++; tr.style.transition = ''; tr.style.transform = `translateX(${-100 * at}%)`;
+    if (at === N) setTimeout(() => { tr.style.transition = 'none'; at = 0; tr.style.transform = 'translateX(0)'; }, 1250); }, slideMs()); }
+// ---- SammyLuv: colour cycling, like the shop ----
+{ const cy = [...document.querySelectorAll('#cards-sl .piece')].map(b => ({ img: b.querySelector('img'), list: SETS.sl[+b.dataset.i].cyc })).filter(x => x.list && x.img);
+  cy.forEach(x => x.list.forEach(u => { new Image().src = u; }));
+  let t = 0; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (document.hidden) return; t++; cy.forEach(x => { x.img.src = x.list[t % x.list.length]; }); }, 1000); }
+// ---- clock ----
+
+
+// ---- each wall takes exactly the height of its rows across the screen, so no card is ever cut off ----
+// Fixed marker dots sit along the top edge of the first row and the bottom edge of the last row (they don't move with the cards).
+function fitWalls() {
+  document.querySelectorAll(".wall").forEach(w => {
+    const pl = w.querySelector(".plane"), lanes = pl.querySelectorAll(".lane");
+    let pr = pl.querySelector(".probes"); if (pr) pr.remove();
+    pr = document.createElement("div"); pr.className = "probes"; pr.setAttribute("aria-hidden", "true");
+    const y0 = lanes[0].offsetTop, y1 = lanes[lanes.length - 1].offsetTop + lanes[lanes.length - 1].offsetHeight;
+    for (let x = 0; x <= pl.offsetWidth; x += 24) pr.insertAdjacentHTML("beforeend", `<i style="left:${x}px;top:${y0}px"></i><i style="left:${x}px;top:${y1}px"></i>`);
+    pl.appendChild(pr);
+    for (let pass = 0; pass < 3; pass++) {
+      const wr = w.getBoundingClientRect(); let top = Infinity, bot = -Infinity;
+      pr.querySelectorAll("i").forEach(d => { const r = d.getBoundingClientRect(); if (r.left >= 0 && r.left <= innerWidth) { top = Math.min(top, r.top); bot = Math.max(bot, r.top); } });
+      if (!isFinite(top)) return;
+      pl.style.setProperty("--dy", ((parseFloat(pl.style.getPropertyValue("--dy")) || 0) + wr.top - top) + "px");
+      w.style.height = Math.ceil(bot - top) + "px";
+    }
+  });
+}
+fitWalls(); addEventListener("load", fitWalls); addEventListener("resize", () => requestAnimationFrame(fitWalls));
+if (document.fonts) document.fonts.ready.then(fitWalls);
+
+// ---- every row moves at the same speed (pixels per second), whatever its length ----
+const SPEED = 42;
+function setSpeeds() { document.querySelectorAll(".lane").forEach(l => { l.style.animationDuration = (l.scrollWidth / 2 / SPEED) + "s"; }); }
+setSpeeds(); addEventListener("resize", () => requestAnimationFrame(setSpeeds));
+// web subtitle: when it wraps, the first line's letters are spaced out (tracked) so it lines up exactly with the second line
+function spreadTitle(h, target) {   // space out the title's letters so it is as wide as the subtitle lines under it
+  const base = parseFloat(getComputedStyle(h).letterSpacing) || 0, r = document.createRange();
+  const w = ls => { h.style.letterSpacing = ls + "px"; h.style.marginRight = -ls + "px"; r.selectNodeContents(h); return r.getBoundingClientRect().width - ls; };
+  let lo = base, hi = base + 40;
+  for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (w(m) <= target) lo = m; else hi = m; }
+  w(lo + .01 * parseFloat(getComputedStyle(h).fontSize));             // then +10 tracking on top, as asked
+}
+function lineUpWebSub() { document.querySelectorAll(".sub.lineup").forEach(lineUp); document.querySelectorAll(".sub.track-title").forEach(trackToTitle); }
+// subtitle tracked to its title: every full line is letter-spaced to exactly the title's width; a short last line stays centred
+function trackToTitle(el) {
+  const h = el.previousElementSibling, r = document.createRange(); r.selectNodeContents(h);
+  const tw = r.getBoundingClientRect().width - (parseFloat(getComputedStyle(h).letterSpacing) || 0);   // title ink width
+  const txt = el.dataset.t || (el.dataset.t = el.textContent), base = parseFloat(getComputedStyle(el).letterSpacing) || 0;
+  el.style.width = Math.ceil(tw) + "px"; el.style.marginInline = "auto";
+  el.innerHTML = txt.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+  const ws = [...el.querySelectorAll(".w")], tops = [...new Set(ws.map(w => w.offsetTop))];
+  const lines = tops.map(t => ws.filter(w => w.offsetTop === t).map(w => w.textContent).join(" "));
+  el.innerHTML = lines.map(l => `<span class="ln" style="display:block;white-space:nowrap">${l}</span>`).join("");
+  const spans = [...el.querySelectorAll(".ln")], last = spans.length - 1;
+  spans.forEach((s, i) => {
+    if (i === last && last > 0) return;                                 // last line of several: left as is, centred
+    const inner = document.createElement("span"); inner.textContent = s.textContent; s.textContent = ""; s.appendChild(inner);
+    const w = ls => { inner.style.letterSpacing = ls + "px"; inner.style.marginRight = -ls + "px"; return inner.getBoundingClientRect().width - ls; };
+    let lo = base - 4, hi = base + 30;
+    for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (w(m) <= tw) lo = m; else hi = m; }
+    w(lo + .005 * parseFloat(getComputedStyle(el).fontSize));         // then +5 tracking on top (+10, then -5)
+  });
+}
+function lineUp(el) {
+  const h = el.classList.contains("lineup-title") ? el.previousElementSibling : null; if (h) { h.style.letterSpacing = ""; h.style.marginRight = ""; }
+  const txt = el.dataset.t || (el.dataset.t = el.textContent);
+  el.style.width = ""; el.textContent = txt; el.style.width = Math.ceil(el.getBoundingClientRect().width + 1) + "px";   // lock the box so the lines break the same way
+  el.innerHTML = txt.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+  const ws = [...el.querySelectorAll(".w")], tops = [...new Set(ws.map(w => w.offsetTop))];
+  if (tops.length < 2) { const w = ws[ws.length - 1].getBoundingClientRect().right - ws[0].getBoundingClientRect().left; el.textContent = txt; if (h) spreadTitle(h, w); return; }   // one line (computer): title spans that line
+  const l1 = ws.filter(w => w.offsetTop === tops[0]), l2 = ws.filter(w => w.offsetTop === tops[1]);
+  const span = a => a[a.length - 1].getBoundingClientRect().right - a[0].getBoundingClientRect().left;
+  const target = span(l2);
+  if (h) spreadTitle(h, Math.max(span(l1), target));
+  const t1 = l1.map(w => w.textContent).join(" "), rest = txt.slice(t1.length + 1);
+  el.innerHTML = `<span class="l1">${t1}</span> ${rest}`;
+  const s = el.querySelector(".l1"), base = parseFloat(getComputedStyle(el).letterSpacing) || 0;
+  const fits = ls => { s.style.letterSpacing = ls + "px"; s.style.marginRight = (base - ls) + "px"; const r = s.getClientRects(); return r.length === 1 && r[0].width - (ls - base) <= target; };
+  let lo = base - 4, hi = base + 20;                                   // tracking (tighter or looser) that makes line 1 as wide as line 2; widest that keeps line 1 whole and no wider than line 2
+  for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+  fits(lo);
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(lineUpWebSub); addEventListener("load", lineUpWebSub);
+{ let lastW = 0; const ws = document.querySelector(".sub.lineup");   // redo whenever the page width changes
+  if (ws && window.ResizeObserver) new ResizeObserver(en => { const w = Math.round(en[0].contentRect.width); if (w !== lastW) { lastW = w; requestAnimationFrame(lineUpWebSub); } }).observe(ws.closest(".sh")); }
+
+// ---- name and section titles: one size, the largest that lets every one of them fit on one line (max 78px) ----
+function fitType() {
+  const els = [document.querySelector(".name"), ...document.querySelectorAll(".sh h2")];
+  const root = document.documentElement; root.style.setProperty("--tsize", "100px"); root.style.setProperty("--nsize", "100px"); els[0].style.marginLeft = "0px";
+  const wrap = document.querySelector(".hero .wrap"), cs = getComputedStyle(wrap);
+  const avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+  let widest = 0;
+  els.forEach(e => { const r = document.createRange(); r.selectNodeContents(e); widest = Math.max(widest, r.getBoundingClientRect().width); });
+  root.style.setProperty("--tsize", (Math.min(78, Math.floor(100 * avail / widest * 10) / 10) + 1) + "px");   // +1px
+  // the name uses the same size as the section titles (--tsize), centred
+}
+fitType(); addEventListener("resize", () => requestAnimationFrame(fitType));
+
+// ---- full-width gray behind the menu bar once the page is scrolled ----
+const navEl = document.querySelector(".nav");
+const navBg = () => navEl.classList.toggle("scrolled", scrollY > 0);
+navBg(); addEventListener("scroll", navBg, { passive: true });
+const GREEK = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.";
+function sizeGreek() {   // intro paragraph: a justified box exactly as wide as the "Power in identity" title
+  const h2 = document.querySelector("#identity .sh h2"), r = document.createRange(); r.selectNodeContents(h2);
+  document.documentElement.style.setProperty("--greek-w", r.getBoundingClientRect().width + "px");
+  // greeking: as many words as fill exactly three lines at the current width
+  /* 27 Nov (user): the real intro paragraph replaces the greeking; it is never cut short */
+  const p = document.querySelector(".greek");
+  // line up the ink of the L in Lorem with the ink of the P in Power
+  try {
+    const box = r.getBoundingClientRect(), hs = getComputedStyle(h2), ps = getComputedStyle(p);
+    _cv.letterSpacing = "0px";
+    _cv.font = `${hs.fontWeight} ${hs.fontSize} ${hs.fontFamily}`; const pInk = box.left - _cv.measureText("P").actualBoundingBoxLeft;
+    _cv.letterSpacing = hs.letterSpacing; const yInk = box.left + _cv.measureText(h2.textContent.toUpperCase()).actualBoundingBoxRight; _cv.letterSpacing = "0px";
+    _cv.font = `${ps.fontWeight} ${ps.fontSize} ${ps.fontFamily}`; const lBear = -_cv.measureText(p.textContent.trim()[0] || "S").actualBoundingBoxLeft;
+    const boxLeft = pInk - lBear + 1;                                   // L sits 1px right of the P
+    p.style.width = (yInk - boxLeft) + "px";                            // box runs to the end of the Y
+    p.style.position = "relative"; p.style.left = "0px";
+    p.style.left = (boxLeft - p.getBoundingClientRect().left) + "px";
+    /* 27 Nov (user): justified, exactly as wide as the subtitle under the name (its widest line) */
+    const tg = document.querySelector(".hero .tagline"), tr2 = document.createRange(); tr2.selectNodeContents(tg);
+    const rs = [...tr2.getClientRects()], tl = Math.min(...rs.map(x => x.left)), trr = Math.max(...rs.map(x => x.right));
+    p.style.width = (trr - tl) + "px"; p.style.left = "0px"; p.style.left = (tl - p.getBoundingClientRect().left) + "px";
+  } catch (e) {}
+}
+addEventListener("resize", () => requestAnimationFrame(() => requestAnimationFrame(sizeGreek)));
+function sizeBand() {   // band = cap height of ONLINE, sitting exactly on the letters
+  const b = document.querySelector(".nav-in .travel"), cs = getComputedStyle(b), mark = document.createElement("span");
+  mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; b.appendChild(mark);
+  const base = mark.getBoundingClientRect().top - navEl.getBoundingClientRect().top; mark.remove();
+  let cap = parseFloat(cs.fontSize) * .72;
+  try { _cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m = _cv.measureText("ONLINE"); if (m.actualBoundingBoxAscent) cap = m.actualBoundingBoxAscent; } catch (e) {}
+  // band height = cap height of the "Power in identity" title, centred on the menu letters
+  const h2 = document.querySelector("#identity .sh h2"), hs = getComputedStyle(h2);
+  let bandH = parseFloat(hs.fontSize) * .72;
+  try { _cv.font = `${hs.fontWeight} ${hs.fontSize} ${hs.fontFamily}`; const m2 = _cv.measureText(h2.textContent.toUpperCase()); if (m2.actualBoundingBoxAscent) bandH = m2.actualBoundingBoxAscent; } catch (e) {}
+  bandH += 15;   /* 15px taller; still centred on the middle of the menu letters */
+  /* 27 Nov (user): the grey band always touches the top of the screen, with the same space below the menu letters as above them */
+  const mid = base - cap / 2;
+  navEl.style.setProperty("--band-top", "0px"); navEl.style.setProperty("--band-h", (mid * 2 - 5) + "px");   /* 27 Nov (user): 5px shorter */
+}
+
+// ---- the dot + ONLINE in the menu bar line up with the left edge of the T in Timothy ----
+// Edges are measured on the ink of the letters (the T's crossbar and the D's bowl), not the type's side spacing.
+const _cv = document.createElement("canvas").getContext("2d");
+function nameInk() {
+  const name = document.querySelector(".name"), cs = getComputedStyle(name);
+  const r = document.createRange(); r.selectNodeContents(name); const box = r.getBoundingClientRect();
+  try {
+    _cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    if ("letterSpacing" in _cv) _cv.letterSpacing = cs.letterSpacing;
+    const m = _cv.measureText(name.textContent.toUpperCase().replace(/\s+/g, " ").trim());
+    if (m.actualBoundingBoxRight) return { left: box.left - m.actualBoundingBoxLeft, right: box.left + m.actualBoundingBoxRight };
+  } catch (e) {}
+  return { left: box.left, right: box.right };
+}
+function alignBrand() {
+  const b = $("brand"), t = document.querySelector(".nav-in .travel"), bar = document.querySelector(".nav-in");
+  b.style.marginLeft = "0px"; t.style.marginRight = "0px";
+  const ink = nameInk(), br = bar.getBoundingClientRect();
+  b.style.marginLeft = (ink.left - b.getBoundingClientRect().left) + "px";     // dot flush with the T
+  const tr = document.createRange(); tr.selectNodeContents(t);
+  t.style.marginRight = (tr.getBoundingClientRect().right - ink.right) + "px"; // WILLING TO TRAVEL flush with the D
+}
+alignBrand(); addEventListener("resize", () => requestAnimationFrame(() => { fitType(); alignBrand(); }));
+if (document.fonts) document.fonts.ready.then(() => { fitType(); fitWalls(); alignBrand(); sizeBand(); });
+addEventListener("resize", () => requestAnimationFrame(() => requestAnimationFrame(sizeBand)));   // after the titles resize
+addEventListener("load", () => { alignBrand(); sizeBand(); sizeGreek(); }); sizeBand(); sizeGreek();
+if (document.fonts) document.fonts.ready.then(sizeGreek); addEventListener("resize", () => requestAnimationFrame(sizeBand));
+
+// ---- cursor ----
+
+
+// ---- viewer: the straight, flat version; arrows step through the visible pieces of that section ----
+const lb = $("lb"), stage = $("lbStage"); let list = [], pos = 0, set = null, opener = null;
+function show() { const it = SETS[set][list[pos]]; stage.className = "lb-stage" + (it.imgs.length > 1 ? " two" : ""); stage.innerHTML = it.imgs.map(s => `<img src="${s}" alt="">`).join(""); $("lbCap").textContent = it.cap; $("lbCount").textContent = `${String(pos + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`; }
+document.addEventListener("click", e => {
+  /* 27 Nov (user): SammyLuv pictures and banners open sammyluv.com in a new window */
+  if (e.target.closest("#cards-sl")) { e.preventDefault(); window.open("https://sammyluv.com", "_blank", "noopener"); return; }
+  const t = e.target.closest("[data-lb]"); if (!t) return;
+  opener = t; set = t.dataset.lb;
+  list = SETS[set].map((_, i) => i);
+  pos = +t.dataset.i;
+  show(); lb.hidden = false; document.documentElement.style.overflow = "hidden"; $("lbClose").focus();
+});
+function close() { lb.hidden = true; document.documentElement.style.overflow = ""; opener && opener.focus(); }
+const step = d => { pos = (pos + d + list.length) % list.length; show(); };
+$("lbClose").onclick = close; $("lbPrev").onclick = () => step(-1); $("lbNext").onclick = () => step(1);
+lb.addEventListener("click", e => { if (e.target === lb || e.target === stage) close(); });
+addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+// ---- intro: the letters of the name start so huge and close that the screen is pure white, with CLARITY in the
+// centre; then they fall from the sky onto the page and form the name, revealing the site. Tap, click or any key skips it. ----
+(function intro() {
+  const root = document.documentElement, box = $("intro");
+  if (!root.classList.contains("intro-on") || !box) return;
+  const bg = box.querySelector(".bg");
+  const cl = document.createElement("div"); cl.className = "clarity"; const lt = s => [...s].map(c => c === " " ? " " : `<span class="ci">${c}</span>`).join("");
+  cl.innerHTML = lt("Looking for") + "<br>" + lt("clarity") + "<span class=\"q\">?</span>";
+  const cis = cl.querySelectorAll(".ci");
+  /* ---- typed like a person on a MacBook keyboard: uneven rhythm, a pause between words, a blinking cursor, and a soft key sound for every press ---- */
+  const ac = null;   /* sound removed (27 Nov): no audio is created, so keySound() stays silent */
+  const wake = () => { try { ac && ac.state !== "running" && ac.resume(); } catch (e) {} };   /* browsers only allow sound once the visitor has touched the page */
+  const noise = (dur, shape) => { const n = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, shape); return b; };
+  const burst = (t, dur, shape, type, freq, q, vol) => { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise(dur, shape); f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); };
+  const keySound = space => {   /* MacBook key: a soft low "thock" as it bottoms out, a tiny tick on top, then a quieter release */
+    if (!ac || ac.state !== "running") return;
+    const t = ac.currentTime, v = .8 + Math.random() * .4, lo = space ? 320 : 480 + Math.random() * 180;   /* softer touch: lower, quieter, rounder */
+    burst(t, space ? .05 : .035, 3, "lowpass", lo, .7, .42 * v);                                     /* thock */
+    burst(t, .01, 9, "bandpass", 2400 + Math.random() * 900, 1.1, .08 * v);                    /* tick */
+    burst(t + .07 + Math.random() * .05, .02, 6, "bandpass", 1200 + Math.random() * 400, 1, .06 * v);   /* key coming back up */
+  };
+  box.appendChild(cl);
+  const caret = document.createElement("span"); caret.className = "caret"; box.appendChild(caret);
+  const placeCaret = el => { const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); caret.style.left = (r.right - b.left + 2) + "px"; caret.style.top = (r.top - b.top + r.height * .12) + "px"; caret.style.height = (r.height * .76) + "px"; };
+  let started = false;
+  function start() {
+    if (started || done) return; started = true;
+    const items = [...cl.querySelectorAll(".ci, .q")], words = cl.innerHTML;   /* the ? is typed too, after a thinking pause */
+    placeCaret(items[0]); caret.style.left = (parseFloat(caret.style.left) - items[0].getBoundingClientRect().width - 2) + "px"; caret.classList.add("on");
+    let t = 700;                                                       /* a beat with the cursor blinking before typing starts */
+    items.forEach((el, i) => {
+      const prev = items[i - 1], gapWord = prev && prev.parentNode === el.parentNode && el.previousSibling && el.previousSibling.nodeType === 3;
+      const newLine = prev && el.previousElementSibling && el.previousElementSibling.tagName === "BR";
+      if (el.classList.contains("q")) t += 40 + Math.random() * 45;      /* the ? follows right after, no pause */
+      else if (i > 0) t += 40 + Math.random() * 45 + (Math.random() < .1 ? 60 : 0);   /* uneven, human rhythm */
+      if (gapWord) { const at = t; setTimeout(() => keySound(true), at); t += 50 + Math.random() * 30; }   /* space bar */
+      if (newLine) t += 170;                                           /* small pause at the line break */
+      setTimeout(() => { el.style.opacity = 1; placeCaret(el); caret.classList.add("typing"); keySound(false); clearTimeout(caret._b); caret._b = setTimeout(() => caret.classList.remove("typing"), 260); }, t);
+    });
+    setTimeout(fade, t + 3200);                                        /* a pause after the ?, then straight to the site */
+  }
+  let done = false;
+  function finish() { if (done) return; done = true; root.classList.remove("intro-on"); box.remove(); }
+  function play() {
+    if (done) return;
+    const nm = document.querySelector(".name"), ns = getComputedStyle(nm), W = innerWidth, H = innerHeight;
+    const chars = [], walk = n => {                                   // where every letter of the name sits
+      if (n.nodeType === 3) { for (let i = 0; i < n.data.length; i++) if (n.data[i].trim()) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); chars.push({ ch: n.data[i].toUpperCase(), r: r.getBoundingClientRect() }); } }
+      else n.childNodes.forEach(walk);
+    };
+    walk(nm);
+    // the colour the letters land in: the name's own, so nothing changes when the real name takes over
+    const cv = document.createElement("canvas").getContext("2d"), fillC = ns.webkitTextFillColor && ns.webkitTextFillColor !== "rgba(0, 0, 0, 0)" ? ns.webkitTextFillColor : ns.color;
+    cv.fillStyle = (fillC && fillC !== "rgba(0, 0, 0, 0)") ? fillC : (getComputedStyle(root).getPropertyValue("--text").trim() || "#e9ecf5");
+    const hex = cv.fillStyle.length === 7 ? cv.fillStyle : "#e9ecf5", ec = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    // the pile: every letter so huge and close that together they turn the screen white, heaped and overlapping at its own
+    // angle like puzzle pieces; then each falls like a leaf from the sky on its own route, whole and readable, rocking side to
+    // side, overlapping the others, and slows all the way down as it settles to the ground in its place
+    // one by one, in no set order, each letter leaves the white pile and falls from the sky onto the page; every letter that
+    // leaves opens the pile a little more, so the site slowly peeks through the letters as they fall
+    const R = Math.random, order = chars.map((_, i) => i).sort(() => R() - .5), GAP = 500;
+    const QUICK = "YR";                                                // these letters never leave late: they go in the first half
+    chars.forEach((c, yi) => { if (QUICK.includes(c.ch)) { order.splice(order.indexOf(yi), 1); order.splice(Math.floor(R() * order.length / 2), 0, yi); } });
+    const KB = 8;
+    const L = chars.map((c, i) => {
+      const s = document.createElement("span"); s.className = "fl"; s.textContent = c.ch;
+      s.style.font = `${ns.fontWeight} ${parseFloat(ns.fontSize) * KB}px/${c.r.height * KB}px ${ns.fontFamily}`;   // drawn 8x big, shown scaled
+      box.insertBefore(s, cl);
+      const sh = document.createElement("span"); sh.className = "cs"; sh.textContent = c.ch; sh.style.font = s.style.font;
+      box.insertBefore(sh, box.querySelector(".fl"));                  // shadows sit under every letter
+      const ox = s.offsetWidth * (1 - 1 / KB) / 2, oy = s.offsetHeight * (1 - 1 / KB) / 2;   // keep the centre where the small letter's centre was
+      return { s, sh, c, ox, oy, S: 2.6 * Math.max(W, H) / c.r.height,
+        sx: QUICK.includes(c.ch) ? c.r.left + (R() - .5) * W * .5 : (R() * 1.1 - .05) * W - c.r.width / 2, sy: (QUICK.includes(c.ch) ? R() / 4 : R() < .75 ? R() / 3 : R()) * H - c.r.height / 2,   // Y and R start in the top quarter, near its spot   // edge to edge across the screen, mostly the upper third, so they settle neatly into the name   // heaped across the page
+        cx: (R() * 1.2 - .1) * W, cy: (R() * 1.1 - .3) * H,          // a random bend, so every route curves its own way
+        r0: R() * 360 - 180, amp: (60 + R() * 110) * (R() < .5 ? -1 : 1), cyc: 1.5 + R(), ph: R() * Math.PI * 2, tip: 12 + R() * 12,
+        delay: order.indexOf(i) * GAP + R() * 200 };
+    });
+    const LAND = (L.length - 1) * GAP + 200 + 4500;                     // every letter reaches its spot at this same moment
+    for (const l of L) l.dur = LAND - l.delay;
+    const end = LAND, t0 = performance.now();
+    // the pile shrinks as it empties, so the site shows between the letters the whole way down, not only at the end
+    const pileK = ms => 1 - .7 * Math.min(1, ms / (end * .45));
+    for (const l of L) l.Se = Math.pow(l.S, pileK(l.delay));
+    bg.style.opacity = 0;                                               // from here the white is the pile of letters itself
+    function frame(now) {                                             // drawn fresh every frame, so the letters stay crisp and whole at every size
+      if (done) return;
+      const e0 = now - t0, x = e0 / end, e = e0 + 3 * end * x * x * x * x;   // speeds up smoothly, no jump: about 2.5x by the middle, faster still at the end
+      for (const l of L) {
+        // floats gently at first, then the sway dies away so each letter takes a clear path to its place and settles softly
+        const u = Math.min(1, Math.max(0, (e - l.delay) / l.dur)), t = .5 - .5 * Math.cos(Math.PI * u), left = 1 - t;
+        const a = u * Math.PI * 2 * l.cyc + l.ph, damp = Math.pow(Math.max(0, 1 - u / .55), 2);
+        const b0 = left * left, b1 = 2 * left * t, b2 = t * t;
+        const x = left * l.sx + t * l.c.r.left;                          // straight line from its spot to its place in the name
+        const y = left * l.sy + t * l.c.r.top;
+        const lv = Math.min(1, u / .8), rot = l.r0 * (1 - lv * lv * (3 - 2 * lv)) /* level and still well before it lands */, ls = 1 - Math.min(1, Math.max(0, (e - l.delay) / 3500)), sc = u > 0 ? Math.pow(l.Se, ls * ls * ls) : Math.pow(l.S, pileK(e));   // waits huge in the pile, then shrinks as it falls from the sky
+        l.s.style.transform = `translate(${(x - l.ox).toFixed(2)}px, ${(y - l.oy).toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${(sc / KB).toFixed(5)})`;
+        const z = u > 0 ? "2" : "0"; if (l.s.style.zIndex !== z) l.s.style.zIndex = z;                                // a falling letter passes in front of the pile
+        // cloud shadow: thrown down-right onto the ground, soft and far while the letter is high, closing in and sharpening as it lands
+        const hgt = left, ss = 1 + (sc - 1) * .55;
+        l.sh.style.transform = `translate(${(x - l.ox + 70 * hgt).toFixed(2)}px, ${(y - l.oy + 110 * hgt).toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${(ss / KB).toFixed(5)})`;
+        l.sh.style.opacity = u > 0 && u < 1 ? (.35 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.15)), .6)).toFixed(3) : 0;
+      }
+      const f = Math.min(1, e / (end * .18));   // gone before the site starts showing through                           // CLARITY fades gently the whole time the letters fall
+      cl.style.opacity = (.5 + .5 * Math.cos(Math.PI * f)).toFixed(3);
+      if (e < end + 150) requestAnimationFrame(frame);
+      else {                                                           // hand over to the real name with a soft cross-fade, no snap
+        done = true; root.classList.remove("intro-on");
+        box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: "ease-out", fill: "forwards" }).onfinish = () => box.remove();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  box.addEventListener("pointerdown", () => { wake(); finish(); }); addEventListener("keydown", () => { wake(); finish(); }, { once: true });   /* a tap or key skips to the site */
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (done) return; fitType(); alignBrand(); start(); });   /* starts on its own, no tap needed */
+  // white screen with CLARITY; CLARITY fades away first, then the white fades into the site (the falling letters, play(), are kept but not used)
+  function fade() {
+    if (done) return;
+    done = true; root.classList.remove("intro-on"); box.remove();   /* cut straight to the site: no fade */
+  }
+})();
+
+</script>
+
+</body></html>
