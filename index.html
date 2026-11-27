@@ -78,6 +78,7 @@ html.intro-on .name { visibility: hidden; }
 #intro .caret { display: none !important; }   /* no cursor: the words just type */
 @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 #intro .clarity .ci { opacity: 0; }
+#intro .clarity .gap { display: block; height: .35em; }
 #intro .clarity { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; white-space: nowrap; text-align: center; font: 800 var(--tsize, 24px)/.9 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; color: #000; }
 #intro .cs { position: absolute; left: 0; top: 0; white-space: pre; color: #000; opacity: 0; filter: blur(16px); pointer-events: none; transform-origin: 50% 50%; will-change: transform, opacity; }   /* cloud shadow under each falling letter */
 #intro .fl { position: absolute; left: 0; top: 0; white-space: pre; color: #fff; -webkit-text-stroke: 0 transparent; paint-order: stroke fill; transform-origin: 50% 50%; will-change: transform; }   /* each letter is drawn once, big, and only moved by the graphics card: no stutter */   /* no will-change: redrawn each frame so letters stay whole */   /* pure white, no outline, so the huge letters read as plain white */
@@ -232,7 +233,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap hero-copy"><div>
       <h1 class="name">Timothy <span class="l2">M Howard</span></h1>
       <div class="mono tagline">Brand identity · Visual design · Web &amp; app design &amp; development</div>
-      <p class="greek">You bring the situation. I bring nearly fifty years of turning problems into possibilities, and possibilities into results. From the first graphics computers at Bell Laboratories to today&rsquo;s AI, I have given Abercrombie &amp; Fitch, the U.S. Navy, museums and growing businesses identities, packaging, websites and apps that people understand at a glance. I listen first, cut to what matters and build it to last. Clear thinking, principled design, real solutions. Let&rsquo;s solve yours together.</p>
+      <p class="greek">You bring the situation. I&rsquo;ll bring years of extensive experience in turning problems into possibilities, possibilities into probabilities, and probabilities into actualities that deliver stellar results. From the first graphics computers at Bell Laboratories to AI, I have given Abercrombie &amp; Fitch, the U.S. Navy, museums and growing businesses distinctive identity, branding, packaging, websites and apps: clean, clear and built to work. Clear thinking, incredible drive, principled design, solutions that last. Let&rsquo;s solve yours with an intelligent, thoughtful and caring approach together.</p>
     </div></div>
   </div>
 
@@ -582,6 +583,20 @@ function sizeGreek() {   // intro paragraph: a justified box exactly as wide as 
   } catch (e) {}
 }
 addEventListener("resize", () => requestAnimationFrame(() => requestAnimationFrame(sizeGreek)));
+/* 27 Nov (user): the space from the intro paragraph to POWER IN IDENTITY = the space from the name to the subtitle under it (letter to letter) */
+function equalGap() {
+  try {
+    const base = el => { const m = document.createElement("span"); m.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; el.appendChild(m); const y = m.getBoundingClientRect().top; m.remove(); return y; };
+    const cap = el => { const s = getComputedStyle(el); _cv.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; return _cv.measureText("H").actualBoundingBoxAscent; };
+    const firstBase = el => { const m = document.createElement("span"); m.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; el.insertBefore(m, el.firstChild); const y = m.getBoundingClientRect().top; m.remove(); return y; };
+    const nm = document.querySelector(".name"), tg = document.querySelector(".hero .tagline"), p = document.querySelector(".greek"), h2 = document.querySelector("#identity .sh h2"), sec = document.querySelector("#identity");
+    const want = (firstBase(tg) - cap(tg)) - base(nm);
+    sec.style.marginTop = "0px";
+    const have = (firstBase(h2) - cap(h2)) - base(p);
+    sec.style.marginTop = (want - have) + "px";
+  } catch (e) {}
+}
+addEventListener("resize", () => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(equalGap))));
 function sizeBand() {   // band = cap height of ONLINE, sitting exactly on the letters
   const b = document.querySelector(".nav-in .travel"), cs = getComputedStyle(b), mark = document.createElement("span");
   mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; b.appendChild(mark);
@@ -623,7 +638,7 @@ function alignBrand() {
 alignBrand(); addEventListener("resize", () => requestAnimationFrame(() => { fitType(); alignBrand(); }));
 if (document.fonts) document.fonts.ready.then(() => { fitType(); fitWalls(); alignBrand(); sizeBand(); });
 addEventListener("resize", () => requestAnimationFrame(() => requestAnimationFrame(sizeBand)));   // after the titles resize
-addEventListener("load", () => { alignBrand(); sizeBand(); sizeGreek(); }); sizeBand(); sizeGreek();
+addEventListener("load", () => { alignBrand(); sizeBand(); sizeGreek(); equalGap(); }); sizeBand(); sizeGreek(); equalGap(); if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(equalGap));
 if (document.fonts) document.fonts.ready.then(sizeGreek); addEventListener("resize", () => requestAnimationFrame(sizeBand));
 
 // ---- cursor ----
@@ -654,7 +669,8 @@ addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape"
   if (!root.classList.contains("intro-on") || !box) return;
   const bg = box.querySelector(".bg");
   const cl = document.createElement("div"); cl.className = "clarity"; const lt = s => [...s].map(c => c === " " ? " " : `<span class="ci">${c}</span>`).join("");
-  cl.innerHTML = lt("Looking for") + "<br>" + lt("clarity") + "<span class=\"q\">?</span>";
+  /* 27 Nov (user): the opening words, one per line, centred */
+  cl.innerHTML = ["possibilities", "probabilities", "actualities", "intelligence", "clarity", "solutions", "that work", "for you"].map(w => lt(w).replace(/>&</g, ">&amp;<") + (w === "clarity" ? "<span class=\"gap\"></span>" : "<br>")).join("").replace(/<br>$/, "");   /* 27 Nov (user): a small break after CLARITY */
   const cis = cl.querySelectorAll(".ci");
   /* ---- typed like a person on a MacBook keyboard: uneven rhythm, a pause between words, a blinking cursor, and a soft key sound for every press ---- */
   const ac = null;   /* sound removed (27 Nov): no audio is created, so keySound() stays silent */
@@ -676,14 +692,14 @@ addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape"
     if (started || done) return; started = true;
     const items = [...cl.querySelectorAll(".ci, .q")], words = cl.innerHTML;   /* the ? is typed too, after a thinking pause */
     placeCaret(items[0]); caret.style.left = (parseFloat(caret.style.left) - items[0].getBoundingClientRect().width - 2) + "px"; caret.classList.add("on");
-    let t = 700;                                                       /* a beat with the cursor blinking before typing starts */
+    let t = 400;                                                       /* a beat with the cursor blinking before typing starts */
     items.forEach((el, i) => {
       const prev = items[i - 1], gapWord = prev && prev.parentNode === el.parentNode && el.previousSibling && el.previousSibling.nodeType === 3;
       const newLine = prev && el.previousElementSibling && el.previousElementSibling.tagName === "BR";
       if (el.classList.contains("q")) t += 40 + Math.random() * 45;      /* the ? follows right after, no pause */
-      else if (i > 0) t += 40 + Math.random() * 45 + (Math.random() < .1 ? 60 : 0);   /* uneven, human rhythm */
-      if (gapWord) { const at = t; setTimeout(() => keySound(true), at); t += 50 + Math.random() * 30; }   /* space bar */
-      if (newLine) t += 170;                                           /* small pause at the line break */
+      else if (i > 0) t += 20 + Math.random() * 22 + (Math.random() < .1 ? 30 : 0);   /* 27 Nov (user): faster */   /* uneven, human rhythm */
+      if (gapWord) { const at = t; setTimeout(() => keySound(true), at); t += 25 + Math.random() * 15; }   /* space bar */
+      if (newLine) t += 90;                                           /* small pause at the line break */
       setTimeout(() => { el.style.opacity = 1; placeCaret(el); caret.classList.add("typing"); keySound(false); clearTimeout(caret._b); caret._b = setTimeout(() => caret.classList.remove("typing"), 260); }, t);
     });
     setTimeout(fade, t + 3200);                                        /* a pause after the ?, then straight to the site */
