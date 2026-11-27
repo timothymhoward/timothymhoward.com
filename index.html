@@ -612,7 +612,7 @@ function sizeBand() {   // band = cap height of ONLINE, sitting exactly on the l
   bandH += 15;   /* 15px taller; still centred on the middle of the menu letters */
   /* 27 Nov (user): the grey band always touches the top of the screen, with the same space below the menu letters as above them */
   const mid = base - cap / 2;
-  navEl.style.setProperty("--band-top", "0px"); navEl.style.setProperty("--band-h", (mid * 2 - (innerWidth <= 700 ? 0 : 5)) + "px");   /* 27 Nov (user): 5px shorter on computers; on phones the same space below the words as above */
+  navEl.style.setProperty("--band-top", "0px"); navEl.style.setProperty("--band-h", (mid * 2) + "px");   /* 27 Nov (user): the space below ONLINE equals the space above it, on computers and phones */
 }
 
 // ---- the dot + ONLINE in the menu bar line up with the left edge of the T in Timothy ----
