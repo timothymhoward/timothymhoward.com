@@ -141,6 +141,7 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 .wall.web .piece { width: calc(var(--pw) * 1.12 * 1.2); }   /* websites: +12%, then +20% */
 .wall.lh .art { aspect-ratio: 8.5 / 11; background: #fff; }
 .wall.lh .art img { object-position: center; }
+.wall.prod .art { aspect-ratio: 383 / 306; } .wall.prod .art img { object-position: center; } /* 28 Nov (user): product design photos shown whole */
 /* 27 Nov (user): top row = the sammyluv.com banners, whole, not moving across; they slide one to the next every 2 s */
 .lane.sl-still { display: block; animation: none; width: var(--slw, 90vw); margin-left: var(--slm, 25vw); }   /* 27 Nov (user): just past both screen edges, as small as that allows, centred */   /* angled like the other rows, as wide as the screen, does not move across */
 .sl-banner { position: relative; width: 100%; aspect-ratio: 2000 / 533; overflow: hidden; background: #000; box-shadow: 0 20px 40px rgb(0 0 0 / .5); }
@@ -229,7 +230,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <header class="nav">
   <div class="nav-in">
     <b id="brand"><span class="dot" aria-hidden="true"></span>ONLINE</b>
-    <nav class="mono" aria-label="Sections"><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#print">Print</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
+    <nav class="mono" aria-label="Sections"><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#print">Print</a><a href="#product">Product</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
     <span class="mono travel">Willing to travel</span>
   </div>
 </header>
@@ -303,7 +304,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </div>
   </section>
 
-  <section id="path">
+  <section id="product">
+<div class="wrap">
+<div class="sh">
+<div><h2>Product design</h2><div class="mono sub">Abercrombie &amp; Fitch fragrance &amp; bath lines</div></div>
+</div>
+</div>
+<div class="wall prod"><div class="plane" id="cards-prod"></div></div>
+<div class="wrap">
+</div>
+</section>
+
+<section id="path">
     <div class="wrap">
       <div class="sh">
         <div><h2>A life of art &amp;<br>an art to life</h2><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
@@ -382,6 +394,8 @@ const COL = [
   ["2TMH_alexcomp_portfolio_081","City of Alexandria","Recreation & cultural activities","pub"],["cdp","Debbie Payer Interiors","Fleet graphics","promo"],
   ["ckit","Comic Kit","Retail promotion","promo"],["cetien","Essentials","Direct-mail series","camp"],["zoom14","Promotional kit","Gift bag & inserts","promo"]
 ];
+// [file, client, line] (28 Nov, user: product design)
+const PROD = [["af_04","Abercrombie & Fitch","Bath & body line"],["af_05","Abercrombie & Fitch","Cologne & bath for men"],["af_06","Abercrombie & Fitch","Wild Rose perfume gift set"],["af_07","Abercrombie & Fitch","Fragrance gift collection"],["af_08","Abercrombie & Fitch","A&F Sport bath line"]];
 // [file, site, group]
 /* rows ordered so the 70/80/90%-black backgrounds sit apart (27 Nov) */
 const WEB = [["29","The Appleton Museum","arts"],["26","Central Florida Philharmonic","arts"],["31","Stellogix","trade"],["25","ROCCS","arts"],["22","Marion Cultural Alliance","arts"],["7","OpSail 2000","arts"],["24","artwork | orange","arts"],["6","Against the Grain","trade"],["16","Parts & Power","trade"],["28","Haamonii","pro"],["18","Natural Pharmacy","trade"],["21","Maverick Studios","arts"],["5","Red Bank","pro"],["13","Town & Country Planning","pro"],["17","Patti Cakes","trade"],["23","Joommunity","pro"],["15","Kats","trade"],["27","La Rosa","trade"],["steadman","Steadman","pro"]];
@@ -418,7 +432,8 @@ const SETS = {
   id:  ID.filter(d => !NO_ID.has(d[0])).map(d => ({ v: VERT.has(d[0]), src: `img/id/${d[0]}.webp`, alt: `${d[1]} business card`, name: d[1], tag: d[3] ? "+ LH" : "", group: d[4], l: !!d[3], imgs: [`img/id/${d[0]}.webp`].concat(d[3] ? [`img/lh/${d[3]}.webp`] : []), cap: `${d[1]} · ${d[2]}` })),
   lh:  LH.map(d => ({ src: `img/lh/t/${d[3]}.jpg`, alt: `${d[1]} letterhead`, name: d[1], tag: "8.5 × 11", group: d[4], imgs: [`img/lh/${d[3]}.webp`], cap: `${d[1]} · letterhead, 8.5 × 11 in` })),
   col: COL.map(d => ({ src: `img/col/${d[0]}.webp`, alt: `${d[1]}: ${d[2]}`, name: d[1], tag: d[2], group: d[3], imgs: [`img/col/${d[0]}.webp`], cap: `${d[1]} · ${d[2]}` })),
-  web: WEB.map(d => ({ src: `img/web/${d[0]}.webp`, alt: `${d[1]} website`, name: d[1], tag: "Website", group: d[2], imgs: [`img/web/${d[0]}.webp`], cap: `${d[1]} · website` })),
+  prod: PROD.map(d => ({ src: `img/prod/${d[0]}.webp`, alt: `${d[1]}: ${d[2]}`, name: d[1], tag: d[2], group: "", imgs: [`img/prod/${d[0]}.webp`], cap: `${d[1]} · ${d[2]}` })),
+web: WEB.map(d => ({ src: `img/web/${d[0]}.webp`, alt: `${d[1]} website`, name: d[1], tag: "Website", group: d[2], imgs: [`img/web/${d[0]}.webp`], cap: `${d[1]} · website` })),
   sl:  SL.map(d => ({ w: d[0] === "zeus-boat", cyc: SL_CYC[d[0]] ? SL_CYC[d[0]].map(c => `img/sl/ct/${d[0]}-${c}.jpg`) : null, src: d[0] === "zeus-boat" ? `img/sl/t/${d[0]}.jpg` : SL_CYC[d[0]] ? `img/sl/ct/${d[0]}-${SL_CYC[d[0]][0]}.jpg` : `img/sl/nt/${d[0]}.jpg`, alt: `SammyLuv: ${d[1]}`, name: d[1], tag: d[2], group: "", imgs: [d[0] === "zeus-boat" ? `img/sl/${d[0]}.jpg` : SL_CYC[d[0]] ? `img/sl/c/${d[0]}-${SL_CYC[d[0]][0]}.jpg` : `img/sl/n/${d[0]}.jpg`], cap: `SammyLuv · ${d[1]}` }))
 };
 
