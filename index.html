@@ -459,9 +459,12 @@ $("tl").innerHTML = TL.map(r => `<div class="node"><div class="mono">${esc(r[0])
   let at = 0; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (document.hidden) return; at++; tr.style.transition = ''; tr.style.transform = `translateX(${-100 * at}%)`;
     if (at === N) setTimeout(() => { tr.style.transition = 'none'; at = 0; tr.style.transform = 'translateX(0)'; }, 1250); }, slideMs()); }
 // ---- SammyLuv: colour cycling, like the shop ----
-{ const cy = [...document.querySelectorAll('#cards-sl .piece')].map(b => ({ img: b.querySelector('img'), list: SETS.sl[+b.dataset.i].cyc })).filter(x => x.list && x.img);
-  cy.forEach(x => x.list.forEach(u => { new Image().src = u; }));
-  let t = 0; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (document.hidden) return; t++; cy.forEach(x => { x.img.src = x.list[t % x.list.length]; }); }, 1000); }
+/* 28 Nov (user): no flash. Every colour picture is loaded and decoded once and kept in memory; the swap waits until the next picture is ready, then changes instantly, as on sammyluv.com */
+{ const ready = new Map(), prep = u => { if (!ready.has(u)) { const im = new Image(); im.decoding = 'async'; im.src = u; ready.set(u, (im.decode ? im.decode() : Promise.resolve()).then(() => im, () => im)); } return ready.get(u); };
+  const cy = [...document.querySelectorAll('#cards-sl .piece')].map(b => ({ img: b.querySelector('img'), list: SETS.sl[+b.dataset.i].cyc })).filter(x => x.list && x.img);
+  cy.forEach(x => { x.img.loading = 'eager'; x.img.decoding = 'sync'; x.list.forEach(prep); });
+  let t = 0; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (document.hidden) return; t++;
+    cy.forEach(x => { const u = x.list[t % x.list.length]; prep(u).then(() => { if (x.img.getAttribute('src') !== u) x.img.src = u; }); }); }, 1000); }
 // ---- clock ----
 
 
