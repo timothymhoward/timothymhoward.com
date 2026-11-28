@@ -23,7 +23,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--void); color: var(--text); font: 400 17px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--void); }
-body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 96px 96px; mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%); opacity: .5; }
+/* background grid removed 28 Nov (user) */
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
