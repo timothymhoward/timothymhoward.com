@@ -277,6 +277,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </div>
   </section>
 
+  <section id="product">
+<div class="wrap">
+<div class="sh">
+<div><h2>Product design</h2><div class="mono sub">Abercrombie &amp; Fitch fragrance &amp; bath lines</div></div>
+</div>
+</div>
+<div class="wall prod"><div class="plane" id="cards-prod"></div></div>
+<div class="wrap">
+</div>
+</section>
+
   <section id="now">
     <div class="wrap">
       <div class="sh">
@@ -302,17 +313,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap">
     </div>
   </section>
-
-  <section id="product">
-<div class="wrap">
-<div class="sh">
-<div><h2>Product design</h2><div class="mono sub">Abercrombie &amp; Fitch fragrance &amp; bath lines</div></div>
-</div>
-</div>
-<div class="wall prod"><div class="plane" id="cards-prod"></div></div>
-<div class="wrap">
-</div>
-</section>
 
 <section id="path">
     <div class="wrap">
@@ -453,7 +453,7 @@ for (const k of Object.keys(SETS)) {
     const half = Math.ceil(items.length / 2);
     lanes = [items.slice(0, half), items.slice(half)];
   } else if (k === "prod") {                                               // 28 Nov (user): product design in two rows; each row shows all five, starting at a different piece
-    lanes = [items, items.slice(2).concat(items.slice(0, 2))];
+    lanes = [items];                                                      // 29 Nov (user): product design in one row
   } else {
     const per = Math.ceil(items.length / 3);
     lanes = items.length < 9                                                // a short set: every row shows all of it, each starting at a different piece
