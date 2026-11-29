@@ -216,15 +216,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .lb-cap { font: 500 16px/1.3 var(--f-body); text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker .track, .dot { animation: none !important; }
-  /* 29 Nov (user): the work rows and SammyLuv banners keep moving even with Reduce Motion on */
+  /* 29 Nov (user): everything keeps moving even with Reduce Motion on */
   html { scroll-behavior: auto; }
 }
 </style>
 
 
 
-<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro-on");</script>
+<script>document.documentElement.classList.add("intro-on");</script>
 <div id="intro" aria-hidden="true"><div class="bg"></div></div>
 
 <header class="nav">
