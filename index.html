@@ -482,11 +482,15 @@ $("tl").innerHTML = TL.map(r => `<div class="node"><div class="mono">${esc(r[0])
 { const ready = new Map(), prep = u => { if (!ready.has(u)) { const im = new Image(); im.decoding = 'async'; im.src = u; ready.set(u, (im.decode ? im.decode() : Promise.resolve()).then(() => im, () => im)); } return ready.get(u); };
   const cy = [...document.querySelectorAll('#cards-sl .piece')].map(b => ({ img: b.querySelector('img'), list: SETS.sl[+b.dataset.i].cyc, key: SL[+b.dataset.i][0] })).filter(x => x.list && x.img);
   cy.forEach(x => { x.img.loading = 'eager'; x.img.decoding = 'sync'; x.list.forEach(prep); });
-  /* 29 Nov (user): each product starts on a different colour, so fewer tiles show the same colour at once (worst moment 9 -> 4) */
-  const OFF = {"tokyo-vintage-hoodie": 8, "tokyo-hat": 4, "pawlidays-green-tee": 0, "reindeer-tee": 3, "reindeer-hoodie": 6, "eatmofur-cord-hat": 2, "pawlidays-gold-hoodie": 1, "peace-luv-tee": 5, "woodcut-hoodie": 1};
-  cy.forEach(x => { x.off = OFF[x.key] || 0; });
-  const show = t => cy.forEach(x => { const u = x.list[(t + x.off) % x.list.length]; prep(u).then(() => { if (x.img.getAttribute('src') !== u) x.img.src = u; }); });
-  let t = 0; show(t); setInterval(() => { if (document.hidden) return; t++; show(t); }, 1000); }
+  /* 29 Nov (user): colours are random and never change at the same time. Each product keeps 1 s per colour
+     (27 Nov rule) on its own clock, started at a random moment within the second; it picks a random colour
+     from its range, never the one it just showed and, where possible, not one another product is showing */
+  const name = u => u.slice(u.lastIndexOf('-', u.length - 5) + 1).replace('.jpg', '');
+  const pick = x => { const used = new Set(cy.filter(y => y !== x && y.cur).map(y => name(y.cur)));
+    const opts = x.list.filter(u => u !== x.cur), fresh = opts.filter(u => !used.has(name(u)));
+    const pool = fresh.length ? fresh : opts.length ? opts : x.list, u = pool[Math.floor(Math.random() * pool.length)];
+    x.cur = u; prep(u).then(() => { if (x.cur === u && x.img.getAttribute('src') !== u) x.img.src = u; }); };
+  cy.forEach(x => { pick(x); setTimeout(() => setInterval(() => { if (!document.hidden) pick(x); }, 1000), Math.random() * 1000); }); }
 // ---- clock ----
 
 
