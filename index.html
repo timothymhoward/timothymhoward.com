@@ -185,7 +185,7 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 .node ul { margin: 0; padding-left: 18px; color: #c3c9d9; }
 .node li + li { margin-top: 4px; }
 @media (max-width: 860px) { .node { grid-template-columns: 1fr; gap: 8px; } }
-.giving { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.giving { display: grid; grid-template-columns: repeat(2, calc((100% - 28px) / 3)); justify-content: center; gap: 14px; }   /* two panels, same width as before (a third of the row), centred */
 .giving h3 { margin: 8px 0 6px; font: 500 19px/1.25 var(--f-display); }
 .giving .panel { text-align: center; }
 @media (max-width: 860px) { .giving { grid-template-columns: 1fr; } }
@@ -334,7 +334,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div><h2>Always a student</h2><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
       </div>
       <div class="giving">
-        <div class="panel"><div class="mono">2021 – now</div><h3>Belle Haven Marina</h3><p>Instructor, part-time.</p></div>
         <div class="panel"><div class="mono">2005 – now</div><h3>ROCCS</h3><p>Identity, website, uniforms, apparel and banners for the Rowing Organization of Citrus County Students.</p></div>
         <div class="panel"><div class="mono">2014 – now</div><h3>The 296 Project</h3><p>Identity redesign, collateral and apparel for a veteran service nonprofit.</p></div>
       </div>
