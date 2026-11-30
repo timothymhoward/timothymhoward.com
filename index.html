@@ -733,7 +733,7 @@ addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape"
       if (newLine) t += 90;                                           /* small pause at the line break */
       setTimeout(() => { el.style.opacity = 1; placeCaret(el); caret.classList.add("typing"); keySound(false); clearTimeout(caret._b); caret._b = setTimeout(() => caret.classList.remove("typing"), 260); }, t);
     });
-    setTimeout(fade, t + 3200);                                        /* a pause after the ?, then straight to the site */
+    setTimeout(fade, t + 2400);                                        /* a pause after the ?, then straight to the site (29 Nov, user: 3.2 s -> 2.4 s) */
   }
   let done = false;
   function finish() { if (done) return; done = true; root.classList.remove("intro-on"); box.remove(); }
