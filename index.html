@@ -174,6 +174,7 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 .now-visit .social svg { width: 28.8px; height: 28.8px; }   /* 24 px + 20% */
 
 /* timeline */
+.tl-rule { height: 1px; margin-top: 20px; background: var(--line); }   /* 1 px line, as wide as the A LIFE OF ART title */
 .tl { position: relative; display: grid; gap: 6px; padding-left: 0; }
 .node { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; padding: 20px 22px; border: 0; border-radius: 18px; background: none; }
 .node + .node::before { content: ""; position: absolute; left: 50%; top: -5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--dim); box-shadow: -8px 0 0 var(--dim), 8px 0 0 var(--dim); pointer-events: none; }   /* ellipsis: three dots, each half the size of the green dot (8px), centred in the gap; spacing unchanged */   /* small ellipsis sitting in the gap; spacing unchanged */
@@ -321,7 +322,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <section id="path">
     <div class="wrap">
       <div class="sh">
-        <div><h2>A life of art &amp;<br>an art to life</h2><div class="mono sub">Résumé</div></div>
+        <div><h2>A life of art &amp;<br>an art to life</h2><div class="mono sub">Résumé</div><div class="tl-rule"></div></div>
       </div>
       <div class="tl" id="tl"></div>
     </div>
@@ -409,8 +410,6 @@ const SL = [   // a mix from the whole collection: hoodies, tees, hats, beanies,
 /* 27 Nov (user): hoodies, tees and hats cycle through the same colour pictures as sammyluv.com, 1 s per colour */
 const SL_CYC = {"tokyo-vintage-hoodie": ["black", "navy-blazer", "purple", "forest-green", "latte", "khaki", "carolina-blue", "lavender", "light-pink"], "pawlidays-gold-hoodie": ["black", "team-gold"], "woodcut-hoodie": ["black", "navy-blazer", "purple", "forest-green", "latte", "khaki", "carolina-blue", "lavender", "light-pink"], "pawlidays-green-tee": ["black", "turf-green"], "reindeer-tee": ["black", "true-navy", "sage", "denim", "berry", "espresso", "moss", "khaki", "blossom"], "peace-luv-tee": ["black", "true-navy", "sage", "denim", "berry", "espresso", "moss", "khaki", "blossom"], "tokyo-hat": ["black", "navy", "spruce", "khaki", "pink"], "eatmofur-cord-hat": ["black", "oxford-navy", "dark-olive", "camel"], "reindeer-hoodie": ["black", "navy-blazer", "purple", "forest-green", "latte", "khaki", "carolina-blue", "lavender", "light-pink"]};
 const TL = [
-  ["2026 – now","SammyLuv","Founder & designer","Samoyed apparel brand: identity, product graphics, photography, Shopify build and campaigns."],
-  ["2021 – now","Belle Haven Marina","Instructor · part-time",""],
   ["2019 – 2021","Booz Allen Hamilton","Visual Designer · Washington, DC","Visual design for the Civilian Services Group."],
   ["2014 – 2017","Stellogix","Partner & Creative Director · Merrifield, VA",["Rebranded the company; designed the retail store, signage and collateral","Redesigned the website","Launched a second store at Pentagon City Mall","Represented the brand at the DC Science Fair and the NYC Toy Fair"]],
   ["2012 – 2013","Fairfax County Public Schools","Senior Graphic Designer & Developer",["Identities, posters, banners, calendars, newsletters, signage and teaching aids","Mobile apps and websites for instructional programs"]],
