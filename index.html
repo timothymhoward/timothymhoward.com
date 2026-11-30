@@ -480,10 +480,13 @@ $("tl").innerHTML = TL.map(r => `<div class="node"><div class="mono">${esc(r[0])
 // ---- SammyLuv: colour cycling, like the shop ----
 /* 28 Nov (user): no flash. Every colour picture is loaded and decoded once and kept in memory; the swap waits until the next picture is ready, then changes instantly, as on sammyluv.com */
 { const ready = new Map(), prep = u => { if (!ready.has(u)) { const im = new Image(); im.decoding = 'async'; im.src = u; ready.set(u, (im.decode ? im.decode() : Promise.resolve()).then(() => im, () => im)); } return ready.get(u); };
-  const cy = [...document.querySelectorAll('#cards-sl .piece')].map(b => ({ img: b.querySelector('img'), list: SETS.sl[+b.dataset.i].cyc })).filter(x => x.list && x.img);
+  const cy = [...document.querySelectorAll('#cards-sl .piece')].map(b => ({ img: b.querySelector('img'), list: SETS.sl[+b.dataset.i].cyc, key: SL[+b.dataset.i][0] })).filter(x => x.list && x.img);
   cy.forEach(x => { x.img.loading = 'eager'; x.img.decoding = 'sync'; x.list.forEach(prep); });
-  let t = 0; setInterval(() => { if (document.hidden) return; t++;
-    cy.forEach(x => { const u = x.list[t % x.list.length]; prep(u).then(() => { if (x.img.getAttribute('src') !== u) x.img.src = u; }); }); }, 1000); }
+  /* 29 Nov (user): each product starts on a different colour, so fewer tiles show the same colour at once (worst moment 9 -> 4) */
+  const OFF = {"tokyo-vintage-hoodie": 8, "tokyo-hat": 4, "pawlidays-green-tee": 0, "reindeer-tee": 3, "reindeer-hoodie": 6, "eatmofur-cord-hat": 2, "pawlidays-gold-hoodie": 1, "peace-luv-tee": 5, "woodcut-hoodie": 1};
+  cy.forEach(x => { x.off = OFF[x.key] || 0; });
+  const show = t => cy.forEach(x => { const u = x.list[(t + x.off) % x.list.length]; prep(u).then(() => { if (x.img.getAttribute('src') !== u) x.img.src = u; }); });
+  let t = 0; show(t); setInterval(() => { if (document.hidden) return; t++; show(t); }, 1000); }
 // ---- clock ----
 
 
