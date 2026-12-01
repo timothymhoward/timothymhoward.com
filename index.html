@@ -533,25 +533,13 @@ function spreadTitle(h, target) {   // space out the title's letters so it is as
   w(lo + .01 * parseFloat(getComputedStyle(h).fontSize));             // then +10 tracking on top, as asked
 }
 function lineUpWebSub() { document.querySelectorAll(".sub.lineup").forEach(lineUp); document.querySelectorAll(".sub.track-title").forEach(trackToTitle); }
-// subtitle tracked to its title: every full line is letter-spaced to exactly the title's width; a short last line stays centred
+// 30 Nov (user): the subtitle under POWER IN IDENTITY is centred, not justified: same box (the title's width), lines at their normal tracking
 function trackToTitle(el) {
   const h = el.previousElementSibling, r = document.createRange(); r.selectNodeContents(h);
   const tw = r.getBoundingClientRect().width - (parseFloat(getComputedStyle(h).letterSpacing) || 0);   // title ink width
-  const txt = el.dataset.t || (el.dataset.t = el.textContent), base = parseFloat(getComputedStyle(el).letterSpacing) || 0;
-  el.style.width = Math.ceil(tw) + "px"; el.style.marginInline = "auto";
-  el.innerHTML = txt.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
-  const ws = [...el.querySelectorAll(".w")], tops = [...new Set(ws.map(w => w.offsetTop))];
-  const lines = tops.map(t => ws.filter(w => w.offsetTop === t).map(w => w.textContent).join(" "));
-  el.innerHTML = lines.map(l => `<span class="ln" style="display:block;white-space:nowrap">${l}</span>`).join("");
-  const spans = [...el.querySelectorAll(".ln")], last = spans.length - 1;
-  spans.forEach((s, i) => {
-    if (i === last && last > 0) return;                                 // last line of several: left as is, centred
-    const inner = document.createElement("span"); inner.textContent = s.textContent; s.textContent = ""; s.appendChild(inner);
-    const w = ls => { inner.style.letterSpacing = ls + "px"; inner.style.marginRight = -ls + "px"; return inner.getBoundingClientRect().width - ls; };
-    let lo = base - 4, hi = base + 30;
-    for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (w(m) <= tw) lo = m; else hi = m; }
-    w(lo + .005 * parseFloat(getComputedStyle(el).fontSize));         // then +5 tracking on top (+10, then -5)
-  });
+  const txt = el.dataset.t || (el.dataset.t = el.textContent);
+  el.style.width = Math.ceil(tw) + "px"; el.style.marginInline = "auto"; el.style.textAlign = "center";
+  el.textContent = txt;
 }
 function lineUp(el) {
   const h = el.classList.contains("lineup-title") ? el.previousElementSibling : null; if (h) { h.style.letterSpacing = ""; h.style.marginRight = ""; }
