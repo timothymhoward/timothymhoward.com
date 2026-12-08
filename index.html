@@ -197,7 +197,6 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 /* contact */
 .contact { position: relative; z-index: 2; padding-block: 40px 100px; }
 .contact h2 { margin: 0 0 30px; text-align: center; font: 800 clamp(40px, 8.5vw, 130px)/.86 var(--f-display); letter-spacing: -.045em; text-transform: uppercase; }
-.contact h2 span { background: linear-gradient(100deg, var(--c), var(--m) 55%, var(--y)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .contact .wrap { container-type: inline-size; }
 .contact h2 { white-space: nowrap; font-size: min(130px, calc(100cqi / 13.9)); }   /* 8 Dec (user): ALWAYS THE TEACHER / ALWAYS THE STUDENT, always two lines: each line as wide as the page allows, never above the old 130px */
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -337,7 +336,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <section id="giving">
     <div class="wrap">
       <div class="sh">
-        <div><h2>Always a student</h2><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
+        <div><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
       </div>
       <div class="giving">
         <div class="panel"><div class="mono">2005 – now</div><h3>ROCCS</h3><p>Identity, website, uniforms, apparel and banners for the Rowing Organization of Citrus County Students.</p></div>
@@ -348,7 +347,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   <div class="contact" id="contact">
     <div class="wrap">
-      <h2>Always the teacher<br><span>always the student</span></h2>
+      <h2>Always the teacher<br>always the student</h2>
       <div class="cta">
         <a class="btn hot" href="https://www.linkedin.com/in/timothymhoward" target="_blank" rel="noopener">Connect on LinkedIn →</a>
         <a class="btn" href="https://sammyluv.com" target="_blank" rel="noopener">See SammyLuv live</a>
