@@ -198,6 +198,8 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 .contact { position: relative; z-index: 2; padding-block: 40px 100px; }
 .contact h2 { margin: 0 0 30px; text-align: center; font: 800 clamp(40px, 8.5vw, 130px)/.86 var(--f-display); letter-spacing: -.045em; text-transform: uppercase; }
 .contact h2 span { background: linear-gradient(100deg, var(--c), var(--m) 55%, var(--y)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.contact .wrap { container-type: inline-size; }
+.contact h2 { white-space: nowrap; font-size: min(130px, calc(100cqi / 13.9)); }   /* 8 Dec (user): ALWAYS THE TEACHER / ALWAYS THE STUDENT, always two lines: each line as wide as the page allows, never above the old 130px */
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; text-decoration: none; font: 500 15px/1 var(--f-body); border: 1px solid var(--line); background: var(--glass); }
 .btn.hot { background: linear-gradient(100deg, var(--c), var(--m)); border: 0; color: #050610; font-weight: 600; box-shadow: 0 10px 40px rgb(255 47 163 / .35); }
@@ -346,7 +348,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   <div class="contact" id="contact">
     <div class="wrap">
-      <h2>Let's build<br><span>what's next.</span></h2>
+      <h2>Always the teacher<br><span>always the student</span></h2>
       <div class="cta">
         <a class="btn hot" href="https://www.linkedin.com/in/timothymhoward" target="_blank" rel="noopener">Connect on LinkedIn →</a>
         <a class="btn" href="https://sammyluv.com" target="_blank" rel="noopener">See SammyLuv live</a>
