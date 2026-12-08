@@ -527,6 +527,7 @@ if (document.fonts) document.fonts.ready.then(fitWalls);
 const SPEED = 42;
 function setSpeeds() { document.querySelectorAll(".lane").forEach(l => { l.style.animationDuration = (l.scrollWidth / 2 / SPEED) + "s"; }); }
 setSpeeds(); addEventListener("resize", () => requestAnimationFrame(setSpeeds));
+addEventListener("load", setSpeeds);   /* 8 Dec: Print rows take their width from their pictures, so measure again once they have loaded (they raced at 500+ px/s) */
 // web subtitle: when it wraps, the first line's letters are spaced out (tracked) so it lines up exactly with the second line
 function spreadTitle(h, target) {   // space out the title's letters so it is as wide as the subtitle lines under it
   const base = parseFloat(getComputedStyle(h).letterSpacing) || 0, r = document.createRange();
