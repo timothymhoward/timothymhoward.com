@@ -457,6 +457,9 @@ for (const k of Object.keys(SETS)) {
   } else if (k === "lh" || k === "sl") {                                   // letterhead: two rows (27 Nov); SammyLuv: two product rows under the banner row (27 Nov)
     const half = Math.ceil(items.length / 2);
     lanes = [items.slice(0, half), items.slice(half)];
+  } else if (k === "col") {                                                // 8 Dec (user): Print in two rows, not three (first half on top, second half below)
+    const half = Math.ceil(items.length / 2);
+    lanes = [items.slice(0, half), items.slice(half)].map(l => l.concat(l));   // each row's set twice, so the row always runs past both screen edges
   } else if (k === "prod") {                                               // 28 Nov (user): product design in two rows; each row shows all five, starting at a different piece
     lanes = [items];                                                      // 29 Nov (user): product design in one row
   } else {
