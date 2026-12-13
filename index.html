@@ -126,6 +126,7 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 section.dim { z-index: 3; }
 section::after { content: ""; position: absolute; inset: 0; z-index: 6; background: rgb(0 0 0 / .8); opacity: 0; pointer-events: none; transition: opacity .4s cubic-bezier(.4,0,.2,1); }
 section.dim::after { opacity: 1; }
+#print .sh { transition: opacity .4s cubic-bezier(.4,0,.2,1); } #product.dim + #print .sh { opacity: .2; }   /* 13 Dec (user): while a Product picture is up, BUILT FOR PRINT and its subtitle are greyed like the pictures (80% black = 20% left), until the picture goes back */
 #now::after { clip-path: var(--hole, none); }   /* 12 Dec (user): SammyLuv: the black screen never covers the first row, the banner */
 .wall.dim .lane { animation-play-state: paused; }
 /* size of the centred picture, one line per section (2 = 200%). 12 Dec (user): each section gets its own size, and phones get their own */
