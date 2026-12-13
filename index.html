@@ -62,6 +62,7 @@ img { display: block; max-width: 100%; }
 .hero-copy { position: relative; z-index: 3; }
 .name { margin: 0; width: max-content; text-align: center; white-space: nowrap; font: 800 var(--tsize, 24px) / .9 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; }   /* size set by fitType() */
 .name, .sh h2 { -webkit-text-stroke: 1pt #000; paint-order: stroke fill; }
+@media (hover: hover) { section[id] h2, #contact h2, #contact h2 span { transition: color .25s; } section[id] h2.lit, section[id] h2.lit span, #contact h2.lit, #contact h2.lit span { color: hsl(141 48.5% 52%); } }   /* 13 Dec (user): titles turn the WILLING TO TRAVEL green on rollover, otherwise white */
 .name { letter-spacing: -.02em; }   /* Timothy M Howard: tracking +20 */
 #web .sh h2 { letter-spacing: -.03em; }
 #identity .sh h2 { letter-spacing: -.025em; }   /* "Power in identity": tracking +15 (+6, +4, +5) */   /* "30+ yrs of web": tracking +10 */   /* 1pt black stroke on the name and section titles */
@@ -590,6 +591,13 @@ if (matchMedia("(hover: hover)").matches) {
     const to = Math.max(0, Math.min(scrollY + ink - bar - 10, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - scrollY) >= 1; scrollTo({ top: to }); return far; };
   document.querySelectorAll('.nav nav a[href^="#"]').forEach(a => a.addEventListener("mouseenter", () => { if (a.hash === "#top") scrollTo({ top: 0 }); else toSection(document.querySelector(a.hash)); }));   /* 13 Dec (user): the name is the home button */
   let until = 0;                                                                                    // one title at a time: titles passing under the pointer while the page moves do not start another scroll
+  /* 13 Dec (user): the title of the section the pointer is in is green, whether or not the title itself was rolled over; white again once the pointer leaves that section */
+  let lit = null, lx = -1, ly = -1, lt = 0;
+  const light = () => { lt = 0; if (lx < 0) return; const e = document.elementFromPoint(lx, ly), sec = e && e.closest("section[id], #contact"), h = sec && sec.querySelector("h2") || null;
+    if (h === lit) return; if (lit) lit.classList.remove("lit"); lit = h; if (h) h.classList.add("lit"); };
+  addEventListener("mousemove", e => { if (e.clientX === lx && e.clientY === ly) return; lx = e.clientX; ly = e.clientY; light(); }, { passive: true });
+  addEventListener("scroll", () => { if (!lt) lt = requestAnimationFrame(light); }, { passive: true });   // the page moved under a still pointer: follow the section it is in now
+  document.documentElement.addEventListener("mouseleave", () => { lx = ly = -1; if (lit) { lit.classList.remove("lit"); lit = null; } });
   document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseenter", () => { if (Date.now() < until) return;
     if (toSection(h.closest("section"))) until = Date.now() + 1000; }));
 }
