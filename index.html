@@ -48,6 +48,7 @@ img { display: block; max-width: 100%; }
 .nav nav { display: flex; gap: 20px; }
 .nav nav a { text-decoration: none; }
 .nav nav a:hover { color: var(--c); }
+.nav nav a.here, .nav.scrolled nav a.here { color: hsl(141 48.5% 52%); }   /* 12 Dec (user): the name of the section on screen is the WILLING TO TRAVEL green */
 @media (max-width: 760px) { .nav nav { display: none; } }
 
 /* hero */
@@ -117,9 +118,21 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 .lane:nth-child(2) { animation-direction: reverse; }
 @keyframes lane { to { transform: translateX(-50%); } }
 @media (hover: hover) { .wall:has(.piece:hover) .lane, .wall:focus-within .lane { animation-play-state: paused; } }   /* touch screens: a tap no longer leaves the rows stuck paused */
-.piece { position: relative; flex: 0 0 auto; width: var(--pw); border-radius: 0; overflow: visible; background: none; border: 0; box-shadow: none; cursor: zoom-in; padding: 0; color: inherit; font: inherit; text-align: left; transition: transform .15s cubic-bezier(.2,.8,.2,1), border-color .15s, box-shadow .15s; }
+.piece { position: relative; flex: 0 0 auto; width: var(--pw); border-radius: 0; overflow: visible; background: none; border: 0; box-shadow: none; cursor: pointer; padding: 0; color: inherit; font: inherit; text-align: left; transition: transform .15s cubic-bezier(.2,.8,.2,1), border-color .15s, box-shadow .15s; }
 .piece:hover, .piece:focus-visible { z-index: 2; }   /* no zoom on rollover, only the green outline */
-.piece:hover .art, .piece:focus-visible .art { box-shadow: 0 0 0 3px #2bdc6a, 0 20px 40px rgb(0 0 0 / .5); }   /* green border, no glow */
+.piece:focus-visible .art { box-shadow: 0 0 0 3px #2bdc6a, 0 20px 40px rgb(0 0 0 / .5); }   /* 12 Dec (user): no green outline on rollover; kept only for keyboard focus */   /* green border, no glow */
+/* 12 Dec (user): on rollover the picture comes to the centre of its section, straight, at 200%; an 80% black screen covers the rest of that section */
+section.dim { z-index: 3; }
+section::after { content: ""; position: absolute; inset: 0; z-index: 6; background: rgb(0 0 0 / .8); opacity: 0; pointer-events: none; transition: opacity .4s cubic-bezier(.4,0,.2,1); }
+section.dim::after { opacity: 1; }
+#now::after { clip-path: var(--hole, none); }   /* 12 Dec (user): SammyLuv: the black screen never covers the first row, the banner */
+.wall.dim .lane { animation-play-state: paused; }
+/* size of the centred picture, one line per section (2 = 200%). 12 Dec (user): each section gets its own size, and phones get their own */
+.wall.id { --zoom: 1.6; } .wall.lh { --zoom: 1.6; } .wall.web { --zoom: 1.6; } .wall.prod { --zoom: 1.6; } .wall.sl { --zoom: 1.6; } .wall.col { --zoom: 1.6; }
+.wall.dim .on { visibility: hidden; }
+.zoom { position: absolute; z-index: 7; overflow: hidden; cursor: pointer; box-shadow: 0 10px 20px rgb(0 0 0 / .5); transition: transform .4s cubic-bezier(.4,0,.2,1); }   /* 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
+.zoom.ban { cursor: pointer; box-shadow: 0 20px 40px rgb(0 0 0 / .5); }
+.zoom > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .piece .bar3 { display: flex; gap: 5px; padding: 7px 0; background: none; }
 .piece .bar3 i { width: 7px; height: 7px; border-radius: 50%; background: #3a4058; }
 .piece .bar3 i:first-child { background: var(--m); }
@@ -240,7 +253,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <header class="nav">
   <div class="nav-in">
     <b id="brand"><span class="dot" aria-hidden="true"></span>ONLINE</b>
-    <nav class="mono" aria-label="Sections"><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#product">Product</a><a href="#now">SammyLuv</a><a href="#print">Print</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
+    <nav class="mono" aria-label="Sections"><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#product">Product</a><a href="#print">Print</a><a href="#now">SammyLuv</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
     <span class="mono travel">Willing to travel</span>
   </div>
 </header>
@@ -299,6 +312,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 </div>
 </section>
 
+  <section id="print">
+    <div class="wrap">
+      <div class="sh">
+        <div><h2>Built for print</h2><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
+      </div>
+      </div>
+    <div class="wall col"><div class="plane" id="cards-col"></div></div>
+    <div class="wrap">
+    </div>
+  </section>
+
   <section id="now">
     <div class="wrap">
       <div class="sh">
@@ -311,17 +335,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="panel"><p><a href="https://sammyluv.com" target="_blank" rel="noopener">sammyluv.com</a> <a href="https://www.instagram.com/sammyluv2u/" target="_blank" rel="noopener">@sammyluv2u</a></p>
         <p class="social"><a href="https://www.instagram.com/sammyluv2u/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.23 3.492c-.84-.037-1.096-.046-3.23-.046-2.144 0-2.39.01-3.238.055-.776.027-1.195.164-1.487.273a2.43 2.43 0 0 0-.912.593 2.486 2.486 0 0 0-.602.922c-.11.282-.238.702-.274 1.486-.046.84-.046 1.095-.046 3.23 0 2.134.01 2.39.046 3.229.004.51.097 1.016.274 1.495.145.365.319.639.602.913.282.282.538.456.92.602.474.176.974.268 1.479.273.848.046 1.103.046 3.238.046 2.134 0 2.39-.01 3.23-.046.784-.036 1.203-.164 1.486-.273.374-.146.648-.329.921-.602.283-.283.447-.548.602-.922.177-.476.27-.979.274-1.486.037-.84.046-1.095.046-3.23 0-2.134-.01-2.39-.055-3.229-.027-.784-.164-1.204-.274-1.495a2.43 2.43 0 0 0-.593-.913 2.604 2.604 0 0 0-.92-.602c-.284-.11-.703-.237-1.488-.273ZM6.697 2.05c.857-.036 1.131-.045 3.302-.045 1.1-.014 2.202.001 3.302.045.664.014 1.321.14 1.943.374a3.968 3.968 0 0 1 1.414.922c.41.397.728.88.93 1.414.23.622.354 1.279.365 1.942C18 7.56 18 7.824 18 10.005c0 2.17-.01 2.444-.046 3.292-.036.858-.173 1.442-.374 1.943-.2.53-.474.976-.92 1.423a3.896 3.896 0 0 1-1.415.922c-.51.191-1.095.337-1.943.374-.857.036-1.122.045-3.302.045-2.171 0-2.445-.009-3.302-.055-.849-.027-1.432-.164-1.943-.364a4.152 4.152 0 0 1-1.414-.922 4.128 4.128 0 0 1-.93-1.423c-.183-.51-.329-1.085-.365-1.943C2.009 12.45 2 12.167 2 10.004c0-2.161 0-2.435.055-3.302.027-.848.164-1.432.365-1.942a4.44 4.44 0 0 1 .92-1.414 4.18 4.18 0 0 1 1.415-.93c.51-.183 1.094-.33 1.943-.366Zm.427 4.806a4.105 4.105 0 1 1 5.805 5.805 4.105 4.105 0 0 1-5.805-5.805Zm1.882 5.371a2.668 2.668 0 1 0 2.042-4.93 2.668 2.668 0 0 0-2.042 4.93Zm5.922-5.942a.958.958 0 1 1-1.355-1.355.958.958 0 0 1 1.355 1.355Z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61595840027482" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M18 10.049C18 5.603 14.419 2 10 2c-4.419 0-8 3.603-8 8.049C2 14.067 4.925 17.396 8.75 18v-5.624H6.719v-2.328h2.03V8.275c0-2.017 1.195-3.132 3.023-3.132.874 0 1.79.158 1.79.158v1.98h-1.009c-.994 0-1.303.621-1.303 1.258v1.51h2.219l-.355 2.326H11.25V18c3.825-.604 6.75-3.933 6.75-7.951Z"/></svg></a><a href="https://www.tiktok.com/@sammyluv2u" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M10.511 1.705h2.74s-.157 3.51 3.795 3.768v2.711s-2.114.129-3.796-1.158l.028 5.606A5.073 5.073 0 1 1 8.213 7.56h.708v2.785a2.298 2.298 0 1 0 1.618 2.205L10.51 1.705Z"/></svg></a></p></div>
       </div>
-    </div>
-  </section>
-
-  <section id="print">
-    <div class="wrap">
-      <div class="sh">
-        <div><h2>Built for print</h2><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
-      </div>
-      </div>
-    <div class="wall col"><div class="plane" id="cards-col"></div></div>
-    <div class="wrap">
     </div>
   </section>
 
@@ -372,7 +385,7 @@ const CLIENTS = ["Abercrombie & Fitch","Banana Republic","Lands' End","National 
 const ID = [
   ["stellogix","Stellogix","STEM toy store · Fairfax, VA","stellogix","trade"],["roccs","ROCCS","Youth rowing · Citrus County, FL","roccs","arts"],
   ["atg","Against the Grain","Swords & armour · New Hope, PA","atg","trade"],["art_massage","Art Massage","The joy of massage","art_massage","health"],
-  ["kododojo_1","Kododojo","Martial arts","kododojo_1","health"],["kododojo_2","Kododojo","Martial arts, alternate","","health"],
+  ["kododojo_1","Kododojo","Martial arts","kododojo_1","health"],["walkforpeace","Walk for Peace","Thank you","","arts"],["kododojo_2","Kododojo","Martial arts, alternate","","health"],
   ["eyeshine_front","Eyeshine Design","Design studio","eyeshine","pro"],["eyeshine_back","Eyeshine Design","Card back","","pro"],
   ["dino","Dino Custom Woodworking","Cabinetry","dino","trade"],["gem","GEMM Team","Real estate","gem","pro"],
   ["mystical_rose_1","Mystical Rose","Floral design","mystical_rose_1","trade"],["mystical_rose_2","Mystical Rose","Floral design, alternate","","trade"],
@@ -392,13 +405,17 @@ const ID = [
   ["stacey_sauter","Stacey Sauter","Wax-seal identity","","pro"],["patti_cakes","Patti Cakes","Exceptional events in taste","","trade"]
 ];
 // [file, client, line, group]   8 Dec (user): 7 pictures replaced from Downloads/portfolio_2026_print (etienne_vert_page2 to come)
+const COL_TOP = 9;
 const COL = [
-  ["gcsts_horiz","Grand Central Terminal","Holiday fair campaign","camp"],["nbs_v5d","New Brunswick Scientific","2004 annual report","pub"],
-  ["zoom01","Grand Central × A&E","Time of the Century","camp"],["the_menu_cover_v3","The Menu, DSCP","Magazine cover","pub"],["zoom20","Starter","Apparel graphics & catalog","promo"],
-  ["zoom15","DECA Vision","Daewoo racing promotion","promo"],["gcsim","Grand Central","In-Motion festival","camp"],
-  ["zoom27","A&E Dossier","Newsletter","pub"],["gcst_dou_square","Grand Central","Next Stop dining guide","pub"],["gcst_duo_vert","Grand Central","Next Stop dining guide","pub"],["retina_display_temp_gumshoe","Tech Titans: Gumshoe","Research fluency poster","camp"],
-  ["2TMH_alexcomp_portfolio_081","City of Alexandria","Recreation & cultural activities","pub"],
-  ["ckit_akira","Comic Kit","Retail promotion","promo"],["etienne_ad","Essentials","Direct-mail series","camp"],["big_apple_circus","Promotional kit","Gift bag & inserts","promo"]
+  ["nbs_v5d","New Brunswick Scientific","2004 annual report","pub"],
+  ["gc_ae_carousel_2","Grand Central × A&E","Time of the Century","camp"],["the_menu_cover_v3","The Menu, DSCP","Magazine cover","pub"],["starter_3","Starter","Apparel graphics & catalog","promo"],
+  ["gcsim","Grand Central","In-Motion festival","camp"],
+  ["ad_dossier_3","A&D Dossier","Newsletter","pub"],["gcst_dou_square","Grand Central","Next Stop dining guide","pub"],["take5_boutique","Take 5 Boutique","Advertisement","camp"],["yaixyai_bodytype","YAI X YAI","Bodytype","camp"],   /* 13 Dec (user): Take 5 and YAI in the top row; the top row ends here (COL_TOP) */
+  ["gc_holiday_poster","Grand Central Terminal","Holiday fair campaign","camp"],["gcst_duo_vert","Grand Central","Next Stop dining guide","pub"],
+  ["2TMH_alexcomp_portfolio_081","City of Alexandria","Recreation & cultural activities","pub"],["deca_vision_3","DECA Vision","Daewoo racing promotion","promo"],
+  ["ckit_akira","Comic Kit","Retail promotion","promo"],["etienne_ad","Essentials","Direct-mail series","camp"],["big_apple_circus","Promotional kit","Gift bag & inserts","promo"],
+  /* 13 Dec (user): four new pieces; Tech Titans removed; Carousel, Starter, DECA and A&D Dossier are his new, larger pictures */
+  ["warparts_2nine6","The 2Nine6 Project","Warparts","promo"],["stellogix_steam_poster","Stellogix","Built for STEAM poster","camp"]
 ];
 // [file, client, line] (28 Nov, user: product design)
 const PROD = [["prod_01","Abercrombie & Fitch","Bath & body line"],["prod_02","Abercrombie & Fitch","A&F Sport bath line"],["prod_03","Abercrombie & Fitch","Fragrance gift collection"],["prod_04","Abercrombie & Fitch","Wild Rose perfume gift set"],["prod_05","Abercrombie & Fitch","Cologne & bath for men"]];
@@ -428,8 +445,8 @@ const $ = id => document.getElementById(id);
 const NO_LH = new Set(["vikor_roofing","gem","realzenergy","roccs"]);   /* letterheads taken out (27 Nov) */
 const LH = ID.filter(d => d[3] && !NO_LH.has(d[0]));
 /* cards taken out of Power in identity (27 Nov); their letterheads stay in Letterhead */
-const NO_ID = new Set(["stacey_sauter","gem","realzenergy","dmv_unlocked","vikor_roofing","eisenhour","ao_back","nov_kitch","computer_and_cell_back","patti_cakes","bemoss","smile_dental","roccs","296_project"]);
-const VERT = new Set(["atg", "dmv_unlocked", "eyeshine_back", "eyeshine_front", "kododojo_1", "merritt", "mystical_rose_1", "mystical_rose_2", "signup", "uk_sail"]);
+const NO_ID = new Set(["kododojo_2",   /* 13 Dec (user): Kododojo out of the top row; its tall card stays in the tall row */ "stacey_sauter","gem","realzenergy","dmv_unlocked","vikor_roofing","eisenhour","ao_back","nov_kitch","computer_and_cell_back","patti_cakes","bemoss","smile_dental","roccs","296_project"]);
+const VERT = new Set(["walkforpeace", "atg", "dmv_unlocked", "eyeshine_back", "eyeshine_front", "kododojo_1", "merritt", "mystical_rose_1", "mystical_rose_2", "signup", "uk_sail"]);
 
 // One item shape for every section: { src, alt, name, tag, group, extra (second flat image), cap }
 const SETS = {
@@ -451,14 +468,14 @@ for (const k of Object.keys(SETS)) {
   if (k === "id") {                                                       // horizontal cards in two rows, vertical cards in their own row
     const h = items.filter(x => !x.d.v), v = items.filter(x => x.d.v), half = Math.ceil(h.length / 2);
     /* black cards (27 Nov): never two side by side, spread evenly through each row */
-    const DARK = ["atg", "kododojo_1", "art_massage"], dark = x => DARK.some(n => x.d.src.endsWith("/" + n + ".webp"));
+    const DARK = ["atg", "kododojo_1", "art_massage", "walkforpeace"], dark = x => DARK.some(n => x.d.src.endsWith("/" + n + ".webp"));
     const spread = l => { const d = l.filter(dark), o = l.filter(x => !dark(x)); if (!d.length) return l; const step = l.length / d.length, out = []; let di = 0, oi = 0; for (let p = 0; p < l.length; p++) out.push(di < d.length && p >= Math.round(di * step) ? d[di++] : o[oi++]); return out; };
     lanes = [h.slice(0, half), h.slice(half), v].map(spread);
   } else if (k === "lh" || k === "sl") {                                   // letterhead: two rows (27 Nov); SammyLuv: two product rows under the banner row (27 Nov)
     const half = Math.ceil(items.length / 2);
     lanes = [items.slice(0, half), items.slice(half)];
   } else if (k === "col") {                                                // 8 Dec (user): Print in two rows, not three (first half on top, second half below)
-    const half = Math.ceil(items.length / 2);
+    const half = COL_TOP;   // 13 Dec (user): the top row is the first COL_TOP pictures of the list, the rest go below
     lanes = [items.slice(0, half), items.slice(half)].map(l => l.concat(l));   // each row's set twice, so the row always runs past both screen edges
   } else if (k === "prod") {                                               // 28 Nov (user): product design in two rows; each row shows all five, starting at a different piece
     lanes = [items];                                                      // 29 Nov (user): product design in one row
@@ -525,6 +542,64 @@ function fitWalls() {
 fitWalls(); addEventListener("load", fitWalls); addEventListener("resize", () => requestAnimationFrame(fitWalls));
 if (document.fonts) document.fonts.ready.then(fitWalls);
 
+// ---- 12 Dec (user): rollover brings the picture to the centre of its section, straight, at 200%; 80% black over the rest of that section ----
+if (matchMedia("(hover: hover)").matches) {
+  let on = null, z = null;
+  const clear = () => { if (!on) return; const o = on, c = z; on = z = null;
+    o.closest("section").classList.remove("dim"); if (c) c.style.transform = c.dataset.from;   // goes back the way it came
+    setTimeout(() => { if (c) c.remove(); if (o !== on) { o.classList.remove("on"); if (!on || on.closest(".wall") !== o.closest(".wall")) o.closest(".wall").classList.remove("dim"); } }, 400); };
+  const pick = p => {
+    if (window.slScrolling) return;   // the page is scrolling itself to a section (title rollover): nothing is picked while it moves; the moment it stops, the picture under the pointer is picked
+    clear();
+    const sec = p.closest("section"), w = p.closest(".wall"), ban = p.matches(".sl-banner"), art = ban ? p : p.querySelector(".art");
+    const r = art.getBoundingClientRect(), wr = w.getBoundingClientRect(), sr = sec.getBoundingClientRect(), W = art.offsetWidth, H = art.offsetHeight;
+    const bn = w.querySelector(".sl-banner");                                           // SammyLuv: cut the banner's own shape out of the black screen
+    if (bn) { const b = bn.getBoundingClientRect(), bx = b.left + b.width / 2 - sr.left, by = b.top + b.height / 2 - sr.top, hw = bn.offsetWidth / 2, hh = bn.offsetHeight / 2, co = Math.cos(-3.5 * Math.PI / 180), si = Math.sin(-3.5 * Math.PI / 180);
+      const q = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh], [-hw, -hh]].map(([x, y]) => `${(bx + x * co - y * si).toFixed(1)}px ${(by + x * si + y * co).toFixed(1)}px`).join(", ");
+      sec.style.setProperty("--hole", `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${q})`); } else sec.style.removeProperty("--hole");
+    if (ban) { on = p; z = null; w.classList.add("dim"); sec.classList.add("dim"); return; }   /* 12 Dec (user): the SammyLuv banner is never moved, copied, hidden or darkened: rolling over it only darkens the rest */
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2, tx = ban ? cx : wr.left + wr.width / 2; let ty = ban ? cy : document.documentElement.clientHeight / 2;   /* 12 Dec (user): centred in the window top to bottom, not in the section */   // the banner is full width and already centred: it stays where it is
+    const k = parseFloat(getComputedStyle(w).getPropertyValue("--zoom")) || 2;
+    const c = ban ? p.cloneNode(true) : document.createElement("div"); c.classList.add("zoom"); if (ban) { c.classList.add("ban"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); }
+    else { const im = art.querySelector("img"), cs = getComputedStyle(im), ci = im.cloneNode(); ci.style.cssText = `object-fit:${cs.objectFit};object-position:${cs.objectPosition};padding:${cs.padding};transform:${cs.transform}`; c.style.background = getComputedStyle(art).backgroundColor; c.appendChild(ci); }
+    c.style.width = W + "px"; c.style.height = H + "px"; c.style.left = (tx - sr.left - W / 2) + "px"; c.style.top = (ty - sr.top - H / 2) + "px";
+    c.dataset.from = `translate(${cx - tx}px, ${cy - ty}px) rotate(-3.5deg)`; c.style.transform = c.dataset.from;
+    c.addEventListener("click", e => { e.stopPropagation(); p.click(); });
+    sec.appendChild(c); c.getBoundingClientRect();                                               // start on the picture's own spot, then move
+    c.style.setProperty("--zoom", k);
+    c.style.transform = ban ? c.dataset.from : `scale(${k})`;
+    on = p; z = c; p.classList.add("on"); w.classList.add("dim"); sec.classList.add("dim");
+  };
+  window.slPickAt = (x, y) => { const e = document.elementFromPoint(x, y), p = e && !e.closest(".zoom") && e.closest(".piece, .sl-banner"); if (p && p !== on) pick(p); };
+  document.querySelectorAll(".wall").forEach(w => { const sec = w.closest("section");
+    sec.addEventListener("mouseover", e => { if (e.target.closest(".zoom")) return;
+      const p = e.target.closest(".piece, .sl-banner"); if (p) { if (p !== on) pick(p); } else if (!e.target.closest(".wall")) clear(); });
+    sec.addEventListener("mouseleave", clear);
+  });
+}
+// ---- 12 Dec (user): rolling over a section's name in the menu, or its title on the page, scrolls the page to that section: the top of the title's letters stops 10px below the grey bar ----
+if (matchMedia("(hover: hover)").matches) {
+  const cx = document.createElement("canvas").getContext("2d");
+  const toSection = sec => { const h = sec && sec.querySelector("h2"); if (!h) { if (sec) sec.scrollIntoView(); return true; }
+    const nav = document.querySelector("header.nav"), ns = getComputedStyle(nav), bar = nav.getBoundingClientRect().top + (parseFloat(ns.getPropertyValue("--band-top")) || 0) + (parseFloat(ns.getPropertyValue("--band-h")) || 0);   // bottom edge of the grey bar
+    const cs = getComputedStyle(h), r = document.createRange(); r.selectNodeContents(h); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = cx.measureText("H"), ink = r.getBoundingClientRect().top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;                       // top of the capital letters
+    const to = Math.max(0, Math.min(scrollY + ink - bar - 10, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - scrollY) >= 1; scrollTo({ top: to }); return far; };
+  document.querySelectorAll('.nav nav a[href^="#"]').forEach(a => a.addEventListener("mouseenter", () => toSection(document.querySelector(a.hash))));
+  let mx = -1, my = -1, tm = 0; addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  const stop = () => { if (!window.slScrolling) return; window.slScrolling = false; clearTimeout(tm); if (window.slPickAt && mx >= 0) window.slPickAt(mx, my); };   /* 13 Dec (user): no delay in being able to choose */
+  addEventListener("scrollend", stop);
+  document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseenter", () => { if (window.slScrolling) return;
+    if (!toSection(h.closest("section"))) return;                                             // already there: nothing to wait for
+    window.slScrolling = true; clearTimeout(tm); tm = setTimeout(stop, 1500); }));
+}
+// ---- 12 Dec (user): while scrolling, the menu name of the section on screen turns the WILLING TO TRAVEL green ----
+{ const links = [...document.querySelectorAll('.nav nav a[href^="#"]')].map(a => ({ a, s: document.querySelector(a.hash) })).filter(x => x.s);
+  let tick = 0;
+  const mark = () => { tick = 0; const mid = document.documentElement.clientHeight / 2;        // the section lying across the middle of the window
+    links.forEach(x => { const r = x.s.getBoundingClientRect(); x.a.classList.toggle("here", r.top <= mid && r.bottom > mid); }); };
+  const ask = () => { if (!tick) tick = requestAnimationFrame(mark); };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); addEventListener("load", mark); mark(); }
 // ---- every row moves at the same speed (pixels per second), whatever its length ----
 const SPEED = 42;
 function setSpeeds() { document.querySelectorAll(".lane").forEach(l => { l.style.animationDuration = (l.scrollWidth / 2 / SPEED) + "s"; }); }
