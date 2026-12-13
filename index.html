@@ -253,7 +253,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <header class="nav">
   <div class="nav-in">
     <b id="brand"><span class="dot" aria-hidden="true"></span>ONLINE</b>
-    <nav class="mono" aria-label="Sections"><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#product">Product</a><a href="#print">Print</a><a href="#now">SammyLuv</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
+    <nav class="mono" aria-label="Sections"><a href="#top" class="home here" aria-label="Timothy M Howard: back to the top">TMH</a><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#product">Product</a><a href="#print">Print</a><a href="#now">SammyLuv</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
     <span class="mono travel">Willing to travel</span>
   </div>
 </header>
@@ -315,7 +315,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <section id="print">
     <div class="wrap">
       <div class="sh">
-        <div><h2>Built for print</h2><div class="mono sub">Lorem ipsum dolor sit amet consectetur</div></div>
+        <div><h2>Built for print</h2><div class="mono sub">Years of incredible depth &amp; scope in print and packaging, with flawless precision.</div></div>
       </div>
       </div>
     <div class="wall col"><div class="plane" id="cards-col"></div></div>
@@ -549,7 +549,7 @@ if (matchMedia("(hover: hover)").matches) {
     o.closest("section").classList.remove("dim"); if (c) c.style.transform = c.dataset.from;   // goes back the way it came
     setTimeout(() => { if (c) c.remove(); if (o !== on) { o.classList.remove("on"); if (!on || on.closest(".wall") !== o.closest(".wall")) o.closest(".wall").classList.remove("dim"); } }, 400); };
   const pick = p => {
-    if (window.slScrolling) return;   // the page is scrolling itself to a section (title rollover): nothing is picked while it moves; the moment it stops, the picture under the pointer is picked
+    if (!moved) return;   /* 13 Dec (user): a picture is picked only when the pointer itself moves onto it, never because the page scrolled it under a still pointer (that darkened the title while the page was still moving) */
     clear();
     const sec = p.closest("section"), w = p.closest(".wall"), ban = p.matches(".sl-banner"), art = ban ? p : p.querySelector(".art");
     const r = art.getBoundingClientRect(), wr = w.getBoundingClientRect(), sr = sec.getBoundingClientRect(), W = art.offsetWidth, H = art.offsetHeight;
@@ -570,7 +570,10 @@ if (matchMedia("(hover: hover)").matches) {
     c.style.transform = ban ? c.dataset.from : `scale(${k})`;
     on = p; z = c; p.classList.add("on"); w.classList.add("dim"); sec.classList.add("dim");
   };
-  window.slPickAt = (x, y) => { const e = document.elementFromPoint(x, y), p = e && !e.closest(".zoom") && e.closest(".piece, .sl-banner"); if (p && p !== on) pick(p); };
+  let moved = true, mx = -1, my = -1;
+  addEventListener("scroll", () => { moved = false; clear(); }, { passive: true });               // any scrolling puts the picked picture back and lifts the black screen
+  addEventListener("mousemove", e => { if (e.clientX === mx && e.clientY === my) return; mx = e.clientX; my = e.clientY; if (moved) return; moved = true;   // the first real move after a scroll: pick at once, no wait
+    const t = document.elementFromPoint(mx, my), p = t && !t.closest(".zoom") && t.closest(".piece, .sl-banner"); if (p && p !== on) pick(p); }, { passive: true });
   document.querySelectorAll(".wall").forEach(w => { const sec = w.closest("section");
     sec.addEventListener("mouseover", e => { if (e.target.closest(".zoom")) return;
       const p = e.target.closest(".piece, .sl-banner"); if (p) { if (p !== on) pick(p); } else if (!e.target.closest(".wall")) clear(); });
@@ -585,19 +588,20 @@ if (matchMedia("(hover: hover)").matches) {
     const cs = getComputedStyle(h), r = document.createRange(); r.selectNodeContents(h); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const m = cx.measureText("H"), ink = r.getBoundingClientRect().top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;                       // top of the capital letters
     const to = Math.max(0, Math.min(scrollY + ink - bar - 10, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - scrollY) >= 1; scrollTo({ top: to }); return far; };
-  document.querySelectorAll('.nav nav a[href^="#"]').forEach(a => a.addEventListener("mouseenter", () => toSection(document.querySelector(a.hash))));
-  let mx = -1, my = -1, tm = 0; addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  const stop = () => { if (!window.slScrolling) return; window.slScrolling = false; clearTimeout(tm); if (window.slPickAt && mx >= 0) window.slPickAt(mx, my); };   /* 13 Dec (user): no delay in being able to choose */
-  addEventListener("scrollend", stop);
-  document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseenter", () => { if (window.slScrolling) return;
-    if (!toSection(h.closest("section"))) return;                                             // already there: nothing to wait for
-    window.slScrolling = true; clearTimeout(tm); tm = setTimeout(stop, 1500); }));
+  document.querySelectorAll('.nav nav a[href^="#"]').forEach(a => a.addEventListener("mouseenter", () => { if (a.hash === "#top") scrollTo({ top: 0 }); else toSection(document.querySelector(a.hash)); }));   /* 13 Dec (user): the name is the home button */
+  let until = 0;                                                                                    // one title at a time: titles passing under the pointer while the page moves do not start another scroll
+  document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseenter", () => { if (Date.now() < until) return;
+    if (toSection(h.closest("section"))) until = Date.now() + 1000; }));
 }
 // ---- 12 Dec (user): while scrolling, the menu name of the section on screen turns the WILLING TO TRAVEL green ----
-{ const links = [...document.querySelectorAll('.nav nav a[href^="#"]')].map(a => ({ a, s: document.querySelector(a.hash) })).filter(x => x.s);
+{ const links = [...document.querySelectorAll('.nav nav a[href^="#"]:not(.home)')].map(a => ({ a, s: document.querySelector(a.hash) })).filter(x => x.s);
+  const home = document.querySelector(".nav nav a.home"), big = document.querySelector(".name"), navEl = document.querySelector("header.nav");
   let tick = 0;
   const mark = () => { tick = 0; const mid = document.documentElement.clientHeight / 2;        // the section lying across the middle of the window
-    links.forEach(x => { const r = x.s.getBoundingClientRect(); x.a.classList.toggle("here", r.top <= mid && r.bottom > mid); }); };
+    const ns = getComputedStyle(navEl), bar = navEl.getBoundingClientRect().top + (parseFloat(ns.getPropertyValue("--band-top")) || 0) + (parseFloat(ns.getPropertyValue("--band-h")) || 0);
+    const top = big.getBoundingClientRect().bottom > bar;                                       /* 13 Dec (user): TIMOTHY M HOWARD is green on opening, while the big name is still in view below the grey bar */
+    home.classList.toggle("here", top);
+    links.forEach(x => { const r = x.s.getBoundingClientRect(); x.a.classList.toggle("here", !top && r.top <= mid && r.bottom > mid); }); };
   const ask = () => { if (!tick) tick = requestAnimationFrame(mark); };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); addEventListener("load", mark); mark(); }
 // ---- every row moves at the same speed (pixels per second), whatever its length ----
