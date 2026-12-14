@@ -58,6 +58,7 @@ img { display: block; max-width: 100%; }
 .nav .tmh-social svg { width: 28.8px; height: 28.8px; }
 /* 14 Dec (user): phones too; WILLING TO TRAVEL hidden on phones. Then (user): "put online back where it was, and put the social media icons on the right where willing to travel was ... about 8 pixels closer to each other". It stays in the layout, invisible,
    because the grey band is measured from it; alignBrand puts the icons at the T and the dot 18px after them */
+.nav.tight .nav-in .travel { visibility: hidden; } .nav.narrow nav { visibility: hidden; }   /* 14 Dec (user): "fix the icons": see alignBrand */
 @media (max-width: 760px) { .nav-in { position: relative; } .nav-in .travel { visibility: hidden; position: absolute; right: 16px; top: 10px; } .nav .tmh-social { gap: 10px; } .nav .tmh-social a[aria-label="LinkedIn"] { margin-left: 5px; } .nav .tmh-social a[aria-label="Instagram"] { margin-left: 3px; } }   /* phones: icons 8px closer together (18 -> 10); 14 Dec (user): "Add 5 pixels between Instagram and LinkedIn icons" (10 -> 15); "Add 2 pixels between the Facebook icon and the Instagram icon" (10 -> 12), then "2 more" (12 -> 14), then "Remove 1 pixel" (14 -> 13) */   /* out of the row, so the bar keeps its height */
 
 /* hero */
@@ -144,6 +145,10 @@ section.dim::after { opacity: 1; }
 /* 14 Dec (user): "debug the titles. There is still a gray line on the white titles." The front picture's shadow spilled onto the next section's title.
    The shadow is now drawn on a twin (.zsh) inside a frame the size of the picture's own section, so it never falls on another section */
 .zclip { position: absolute; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
+/* 14 Dec (user): seamless open DEMO (preview only): the clicked picture grows into the full view */
+::view-transition-group(work) { animation-duration: .5s; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+.lb.vt .lb-stage img { animation: none; }
 .zsh { position: absolute; box-shadow: calc(20.25px / var(--zoom, 1.6)) calc(20.25px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(6.75px / var(--zoom, 1.6)) rgb(0 0 0 / .42); transition: transform .5s cubic-bezier(.4,0,.2,1); }
 .zoom { position: absolute; z-index: 7; overflow: hidden; cursor: pointer;    /* 13 Dec (user): drop shadow under the picture brought to the front, cast at 135 degrees: 36px across and 36px down, 48px blur, 12px spread. 14 Dec (user): "change the drop shadow to 50%": one layer, black at 50% (was solid black laid six times plus a close layer). 14 Dec (user): "change to 35%": black at 35%. 14 Dec (user): "25% less spread and distance": 27px across and down (was 36), spread 9px (was 12). 14 Dec (user): "25% less again on both": 20.25px across and down, spread 6.75px. 14 Dec (user): "increase darkness by 20%": black at 42% (was 35) */ transition: transform .5s cubic-bezier(.4,0,.2,1); }   /* 14 Dec (user): smoother, .4s -> .6s, then "#2" faster: .5s. 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
 .zoom.ban { cursor: pointer; box-shadow: 0 20px 40px rgb(0 0 0 / .5); }
@@ -166,7 +171,7 @@ section.dim::after { opacity: 1; }
 .wall.id .piece.v { width: calc(var(--pw) * .5625 * .88); }
 .wall.id .piece.v .art { aspect-ratio: 4 / 7; }
 .wall.lh .piece { width: calc(var(--pw) * .5625 * 7 / 4 * 8.5 / 11 * 1.12 * 1.12 * .92 * .95); }   /* then -8%, then -5% */   /* sheet: +12%, then +12% again */
-.wall.web .piece { width: calc(var(--pw) * 1.12 * 1.2); }   /* websites: +12%, then +20% */
+.wall.web .piece { width: calc(var(--pw) * 1.12 * 1.2 * .94 * .94 * .94 * .9); }   /* websites: +12%, then +20%; 14 Dec (user): 6% smaller three times, then 10% smaller */
 .wall.lh .art { aspect-ratio: 8.5 / 11; background: #fff; }
 .wall.lh .art img { object-position: center; }
 #cards-col .piece { width: auto; }   /* 8 Dec (user): Print pictures never cropped, and 15px between them like the rest of the site: */
@@ -422,6 +427,10 @@ const ID = [
 ];
 // [file, client, line, group]   8 Dec (user): 7 pictures replaced from Downloads/portfolio_2026_print (etienne_vert_page2 to come)
 const COL_TOP = 9;
+/* 14 Dec (user): "reduce the page load strain on memory", 1 and 2. The rows show row-size copies (img/col/r: 480px tall; img/id/r: 564px long side,
+   twice their size on screen); the full files open in the viewer and in the front picture. COL_DIM = each Print row copy's width and height, so a
+   tile keeps its shape before its picture has loaded. A new or replaced Print or Identity picture needs its row copy (and its COL_DIM entry) too */
+const COL_DIM = {"2TMH_alexcomp_portfolio_081":[223,289],"ad_dossier_3":[652,480],"big_apple_circus":[601,480],"ckit_akira":[381,480],"deca_vision_3":[652,480],"etienne_ad":[363,480],"gc_ae_carousel_2":[652,480],"gc_holiday_poster":[311,480],"gcsim":[377,480],"gcst_dou_square":[458,480],"gcst_duo_vert":[304,480],"nbs_v5d":[371,480],"starter_3":[652,480],"stellogix_steam_poster":[313,480],"take5_boutique":[377,480],"the_menu_cover_v3":[371,480],"warparts_2nine6":[615,480],"yaixyai_bodytype":[306,480]};
 const COL = [
   ["nbs_v5d","New Brunswick Scientific","2004 annual report","pub"],
   ["gc_ae_carousel_2","Grand Central × A&E","Time of the Century","camp"],["the_menu_cover_v3","The Menu, DSCP","Magazine cover","pub"],["starter_3","Starter","Apparel graphics & catalog","promo"],
@@ -466,11 +475,11 @@ const VERT = new Set(["walkforpeace", "atg", "dmv_unlocked", "eyeshine_back", "e
 
 // One item shape for every section: { src, alt, name, tag, group, extra (second flat image), cap }
 const SETS = {
-  id:  ID.filter(d => !NO_ID.has(d[0])).map(d => ({ v: VERT.has(d[0]), src: `img/id/${d[0]}.webp`, alt: `${d[1]} business card`, name: d[1], tag: d[3] ? "+ LH" : "", group: d[4], l: !!d[3], imgs: [`img/id/${d[0]}.webp`].concat(d[3] ? [`img/lh/${d[3]}.webp`] : []), cap: `${d[1]} · ${d[2]}` })),
+  id:  ID.filter(d => !NO_ID.has(d[0])).map(d => ({ v: VERT.has(d[0]), src: `img/id/r/${d[0]}.webp`, alt: `${d[1]} business card`, name: d[1], tag: d[3] ? "+ LH" : "", group: d[4], l: !!d[3], imgs: [`img/id/${d[0]}.webp`].concat(d[3] ? [`img/lh/${d[3]}.webp`] : []), cap: `${d[1]} · ${d[2]}` })),
   lh:  LH.map(d => ({ src: `img/lh/t/${d[3]}.jpg`, alt: `${d[1]} letterhead`, name: d[1], tag: "8.5 × 11", group: d[4], imgs: [`img/lh/${d[3]}.webp`], cap: `${d[1]} · letterhead, 8.5 × 11 in` })),
-  col: COL.map(d => ({ src: `img/col/${d[0]}.webp`, alt: `${d[1]}: ${d[2]}`, name: d[1], tag: d[2], group: d[3], imgs: [`img/col/${d[0]}.webp`], cap: `${d[1]} · ${d[2]}` })),
+  col: COL.map(d => ({ dim: COL_DIM[d[0]], src: `img/col/r/${d[0]}.webp`, alt: `${d[1]}: ${d[2]}`, name: d[1], tag: d[2], group: d[3], imgs: [`img/col/${d[0]}.webp`], cap: `${d[1]} · ${d[2]}` })),
   prod: PROD.map(d => ({ src: `img/prod/${d[0]}.webp`, alt: `${d[1]}: ${d[2]}`, name: d[1], tag: d[2], group: "", imgs: [`img/prod/${d[0]}.webp`], cap: `${d[1]} · ${d[2]}` })),
-web: WEB.map(d => ({ src: `img/web/${d[0]}.webp`, alt: `${d[1]} website`, name: d[1], tag: "Website", group: d[2], imgs: [`img/web/${d[0]}.webp`], cap: `${d[1]} · website` })),
+web: WEB.map(d => ({ src: `img/web/f/${d[0]}.webp`,   /* 14 Dec (user): every Web picture the same size: whole, in a 4:3 frame, gaps filled with its own edge colours (img/web/f) */ alt: `${d[1]} website`, name: d[1], tag: "Website", group: d[2], imgs: [`img/web/${d[0]}.webp`], cap: `${d[1]} · website` })),
   sl:  SL.map(d => ({ w: d[0] === "zeus-boat", cyc: SL_CYC[d[0]] ? SL_CYC[d[0]].map(c => `img/sl/ct/${d[0]}-${c}.jpg`) : null, src: d[0] === "zeus-boat" ? `img/sl/t/${d[0]}.jpg` : SL_CYC[d[0]] ? `img/sl/ct/${d[0]}-${SL_CYC[d[0]][0]}.jpg` : `img/sl/nt/${d[0]}.jpg`, alt: `SammyLuv: ${d[1]}`, name: d[1], tag: d[2], group: "", imgs: [d[0] === "zeus-boat" ? `img/sl/${d[0]}.jpg` : SL_CYC[d[0]] ? `img/sl/c/${d[0]}-${SL_CYC[d[0]][0]}.jpg` : `img/sl/n/${d[0]}.jpg`], cap: `SammyLuv · ${d[1]}` }))
 };
 
@@ -501,11 +510,19 @@ for (const k of Object.keys(SETS)) {
       ? [0, 1, 2].map(l => items.slice(l * 2).concat(items.slice(0, l * 2)))
       : [0, 1, 2].map(l => items.slice(l * per, (l + 1) * per));
   }
-  $("cards-" + k).innerHTML = lanes.map(l => `<div class="lane">${[...fillTo(l), ...fillTo(l)].map(({ d, i }) => `<button class="piece${d.v ? " v" : ""}${d.w ? " w" : ""}" type="button" data-lb="${k}" data-i="${i}" aria-label="${esc(d.cap)}: ${k === "sl" ? "open sammyluv.com" : "view straight"}"><div class="art">${k === "id" ? `<img src="${d.src}" alt="${esc(d.alt)}" decoding="async">` : `<img src="${d.src}" alt="${esc(d.alt)}" decoding="async">`}</div></button>`).join("")}</div>`).join("");
+  $("cards-" + k).innerHTML = lanes.map(l => `<div class="lane">${[...fillTo(l), ...fillTo(l)].map(({ d, i }) => `<button class="piece${d.v ? " v" : ""}${d.w ? " w" : ""}" type="button" data-lb="${k}" data-i="${i}" aria-label="${esc(d.cap)}: ${k === "sl" ? "open sammyluv.com" : "view straight"}"><div class="art"><img src="${d.src}" alt="${esc(d.alt)}"${d.dim ? ` width="${d.dim[0]}" height="${d.dim[1]}"` : ""}${k === "sl" ? "" : ` loading="lazy"`} decoding="async"></div></button>`).join("")}</div>`).join("");
 }
 $("tl").innerHTML = TL.map(r => `<div class="node"><div class="mono">${esc(r[0])}</div><div><h3>${esc(r[1])}</h3><div class="where">${esc(r[2])}</div></div><div>${Array.isArray(r[3]) ? "<ul>" + r[3].map(x => `<li>${esc(x)}</li>`).join("") + "</ul>" : r[3] ? `<p>${esc(r[3])}</p>` : ""}</div></div>`).join("");
 { const t = document.querySelector(".tl-title"), tl = $("tl"); const rw = () => tl.style.setProperty("--rw", t.getBoundingClientRect().width + "px"); rw(); new ResizeObserver(rw).observe(t); }   /* timeline lines as wide as the title */
 
+// ---- 14 Dec (user): "fix load issues". Row pictures wait (loading="lazy") until their section is about two screens away; then the whole section
+//      loads at once, so a fast scroll never meets a blank picture. Once the page has settled, the remaining sections load quietly, one at a time ----
+{ const walls = [...document.querySelectorAll(".wall")], go = w => { if (w.dataset.ld) return; w.dataset.ld = 1; w.querySelectorAll('img[loading="lazy"]').forEach(i => i.loading = "eager"); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(e.target); io.unobserve(e.target); } }), { rootMargin: "200% 0px" });
+  walls.forEach(w => io.observe(w));
+  addEventListener("load", () => { let i = 0; const next = () => { while (i < walls.length && walls[i].dataset.ld) i++; if (i >= walls.length) return; go(walls[i]);
+    const im = [...walls[i].querySelectorAll("img")]; Promise.all(im.map(x => x.complete ? 0 : new Promise(r => { x.addEventListener("load", r, { once: true }); x.addEventListener("error", r, { once: true }); }))).then(() => (window.requestIdleCallback || setTimeout)(next, { timeout: 1500 })); };
+    setTimeout(next, 1500); }); }
 // ---- SammyLuv banners: slide to the next every 2 s, back to the first after the last ----
 { $("cards-sl").insertAdjacentHTML("afterbegin", `<div class="lane sl-still"><div class="sl-banner" aria-label="SammyLuv home-page banners"><div class="sl-track" id="sl-track"></div></div></div>`);
   const setW = () => { const pl = $("cards-sl"), ww = pl.parentElement.offsetWidth, vw = Math.min(ww, document.documentElement.clientWidth), still = pl.querySelector(".sl-still"), pad = ww < 700 ? 12 : 24;
@@ -561,7 +578,7 @@ if (document.fonts) document.fonts.ready.then(fitWalls);
 // ---- 12 Dec (user): rollover brings the picture to the centre of its section, straight, at 200%; 80% black over the rest of that section ----
 if (matchMedia("(hover: hover)").matches) {
   let on = null, z = null, zf = null;
-  const clear = () => { if (!on) return; const o = on, c = z, f = zf; on = z = zf = null; if (f) f.firstChild.style.transform = f.firstChild.dataset.from;
+  const clear = () => { if (!on) return; const o = on, c = z, f = zf; on = z = zf = null; if (f) { const sh = f.querySelector(".zsh"); sh.style.transform = sh.dataset.from; }
     o.closest("section").classList.remove("dim"); if (c) c.style.transform = c.dataset.from;   // goes back the way it came
     setTimeout(() => { if (c) c.remove(); if (f) f.remove(); if (o !== on) { o.classList.remove("on"); if (!on || on.closest(".wall") !== o.closest(".wall")) o.closest(".wall").classList.remove("dim"); } }, 500); };
   const pick = p => {
@@ -577,12 +594,15 @@ if (matchMedia("(hover: hover)").matches) {
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2, tx = ban ? cx : wr.left + wr.width / 2; let ty = ban ? cy : document.documentElement.clientHeight / 2;   /* 12 Dec (user): centred in the window top to bottom, not in the section */   // the banner is full width and already centred: it stays where it is
     const k = parseFloat(getComputedStyle(w).getPropertyValue("--zoom")) || 2;
     const c = ban ? p.cloneNode(true) : document.createElement("div"); c.classList.add("zoom"); if (ban) { c.classList.add("ban"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); }
-    else { const im = art.querySelector("img"), cs = getComputedStyle(im), ci = im.cloneNode(); ci.style.cssText = `object-fit:${cs.objectFit};object-position:${cs.objectPosition};padding:${cs.padding};transform:${cs.transform}`; c.style.background = cs.objectFit === "contain" ? getComputedStyle(art).backgroundColor : "none"; c.appendChild(ci); }   /* 13 Dec (user): a picture that fills its frame gets no white backing, so no white hairline shows at the edge of a dark card (Art Massage) */
+    else { const im = art.querySelector("img"), cs = getComputedStyle(im), ci = im.cloneNode(); ci.style.cssText = `object-fit:${cs.objectFit};object-position:${cs.objectPosition};padding:${cs.padding};transform:${cs.transform}`; c.style.background = cs.objectFit === "contain" ? getComputedStyle(art).backgroundColor : "none"; c.appendChild(ci);
+      const it = p.dataset.lb && SETS[p.dataset.lb] && SETS[p.dataset.lb][+p.dataset.i], full = it && /\/r\//.test(it.src) && it.imgs[0];   // row copy -> full file, sharp at the front
+      if (full) { const hi = new Image(); hi.src = full; (hi.decode ? hi.decode() : Promise.resolve()).then(() => { if (ci.isConnected) ci.src = full; }, () => {}); } }   /* 13 Dec (user): a picture that fills its frame gets no white backing, so no white hairline shows at the edge of a dark card (Art Massage) */
     c.style.width = W + "px"; c.style.height = H + "px"; c.style.left = (tx - sr.left - W / 2) + "px"; c.style.top = (ty - sr.top - H / 2) + "px";
     c.dataset.from = `translate(${cx - tx}px, ${cy - ty}px) rotate(-3.5deg)`; c.style.transform = c.dataset.from;
     c.addEventListener("click", e => { e.stopPropagation(); p.click(); });
     const f = document.createElement("div"), sh = document.createElement("div"); f.className = "zclip"; sh.className = "zsh";
-    sh.style.cssText = `width:${W}px;height:${H}px;left:${c.style.left};top:${c.style.top};transform:${c.dataset.from}`; sh.dataset.from = c.dataset.from; f.appendChild(sh);
+    sh.style.cssText = `width:${W}px;height:${H}px;left:${c.style.left};top:${c.style.top};transform:${c.dataset.from}`; sh.dataset.from = c.dataset.from;
+    f.appendChild(sh);
     sec.appendChild(f); sec.appendChild(c); c.getBoundingClientRect();                           // start on the picture's own spot, then move
     c.style.setProperty("--zoom", k); sh.style.setProperty("--zoom", k);
     c.style.transform = ban ? c.dataset.from : `scale(${k})`; sh.style.transform = c.style.transform; zf = f;
@@ -790,11 +810,18 @@ function alignBrand() {
   b.style.marginLeft = "0px"; t.style.marginRight = "0px";
   const ink = nameInk(), br = bar.getBoundingClientRect();
   b.style.marginLeft = (ink.left - b.getBoundingClientRect().left) + "px";     // dot flush with the T
-  /* 14 Dec (user): on phones ONLINE stays at the T and the social icons sit on the right, where WILLING TO TRAVEL was: their right end on the D */
-  const soc = document.querySelector(".nav .tmh-social");
-  if (soc) { if (innerWidth <= 760) soc.style.left = (ink.right - soc.getBoundingClientRect().width) + "px"; else soc.style.left = ""; }
   const tr = document.createRange(); tr.selectNodeContents(t);
   t.style.marginRight = (tr.getBoundingClientRect().right - ink.right) + "px"; // WILLING TO TRAVEL flush with the D
+  /* 14 Dec (user): on phones ONLINE stays at the T and the social icons sit on the right, where WILLING TO TRAVEL was: their right end on the D */
+  const soc = document.querySelector(".nav .tmh-social");
+  /* 14 Dec (user): "fix the icons". On windows too narrow for the icons left of ONLINE (they overlapped it at about 1200px), they take the phone
+     arrangement he chose: on the right, their right end on the D, where WILLING TO TRAVEL was (it hides) */
+  if (soc) { const nav = document.querySelector("header.nav"); nav.classList.remove("tight"); soc.style.left = "";
+    const tight = innerWidth > 760 && soc.getBoundingClientRect().right + 18 > b.getBoundingClientRect().left; nav.classList.toggle("tight", tight);
+    if (innerWidth <= 760 || tight) soc.style.left = (ink.right - soc.getBoundingClientRect().width) + "px";
+    /* still no room (the menu itself runs past the icons, about 1100px and narrower): the phone layout, menu names hidden as on phones */
+    nav.classList.remove("narrow"); const links = [...document.querySelectorAll(".nav nav a")], last = links[links.length - 1];
+    if (tight && last && last.getBoundingClientRect().right + 18 > soc.getBoundingClientRect().left) nav.classList.add("narrow"); }
 }
 alignBrand(); addEventListener("resize", () => requestAnimationFrame(() => { fitType(); alignBrand(); }));
 if (document.fonts) document.fonts.ready.then(() => { fitType(); fitWalls(); alignBrand(); sizeBand(); });
@@ -802,6 +829,17 @@ addEventListener("resize", () => requestAnimationFrame(() => requestAnimationFra
 addEventListener("load", () => { alignBrand(); sizeBand(); sizeGreek(); equalGap(); }); sizeBand(); sizeGreek(); equalGap(); if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(equalGap));
 if (document.fonts) document.fonts.ready.then(sizeGreek); addEventListener("resize", () => requestAnimationFrame(sizeBand));
 
+// ---- 14 Dec (user): focus as you scroll DEMO (preview only): rows sharpen and come forward as they reach the middle of the window,
+//      and soften (slight blur, a touch smaller and dimmer) as they move away from it, like a camera pulling focus ----
+if (!reduce) {
+  const lanes = [...document.querySelectorAll(".wall .lane:not(.sl-still)")]; let fq = 0;
+  const focus = () => { fq = 0; const mid = innerHeight / 2;
+    lanes.forEach(l => { const r = l.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      const d = Math.min(1, Math.abs(r.top + r.height / 2 - mid) / (innerHeight * .6)), b = Math.max(0, (d - .3) / .7);
+      l.style.filter = b > .01 ? `brightness(${(1 - b * .3).toFixed(3)})` : "";   /* 14 Dec (user): "remove blur" */ l.style.scale = (1 - .04 * d).toFixed(4); }); };
+  const askF = () => { if (!fq) fq = requestAnimationFrame(focus); };
+  addEventListener("scroll", askF, { passive: true }); addEventListener("resize", askF); addEventListener("load", focus); focus();
+}
 // ---- cursor ----
 
 
@@ -815,7 +853,13 @@ document.addEventListener("click", e => {
   opener = t; set = t.dataset.lb;
   list = SETS[set].map((_, i) => i);
   pos = +t.dataset.i;
-  show(); lb.hidden = false; document.documentElement.style.overflow = "hidden"; $("lbClose").focus();
+  const open = () => { show(); lb.hidden = false; document.documentElement.style.overflow = "hidden"; $("lbClose").focus(); };
+  /* 14 Dec (user): seamless open DEMO: the picture you clicked (the one in front, or the one in the row) grows into the full view */
+  const src = document.querySelector(".zoom img") || t.querySelector("img");
+  if (!document.startViewTransition || reduce || !src) { open(); return; }
+  src.style.viewTransitionName = "work"; lb.classList.add("vt");
+  const vt = document.startViewTransition(() => { src.style.viewTransitionName = ""; open(); const im = stage.querySelector("img"); if (im) im.style.viewTransitionName = "work"; });
+  vt.finished.finally(() => { lb.classList.remove("vt"); const im = stage.querySelector("img"); if (im) im.style.viewTransitionName = ""; });
 });
 function close() { lb.hidden = true; document.documentElement.style.overflow = ""; opener && opener.focus(); }
 const step = d => { pos = (pos + d + list.length) % list.length; show(); };
