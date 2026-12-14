@@ -51,12 +51,14 @@ img { display: block; max-width: 100%; }
 .nav nav a.here, .nav.scrolled nav a.here { color: hsl(141 48.5% 52%); }   /* 12 Dec (user): the name of the section on screen is the WILLING TO TRAVEL green */
 @media (max-width: 760px) { .nav nav { display: none; } }
 /* 14 Dec (user): "add social media icons top left facebook, instagram, linkedin in white and rollover green with my links to profiles"; size "same as SammyLuv icons" (28.8px, 18px apart, the same solid icons).
-   Top left of the window at the 36px page margin, centred on the menu line. Website only for now: phones not decided */
+   Top left of the window at the 36px page margin, centred on the menu line */
 .nav .tmh-social { position: absolute; left: 36px; top: calc(14px + 10px + 6px - 14.4px); z-index: 1; display: flex; gap: 18px; margin: 0; }
 .nav .tmh-social a { display: inline-flex; color: #fff; transition: color .25s; }
 .nav .tmh-social a:hover { color: hsl(141 48.5% 52%); }
 .nav .tmh-social svg { width: 28.8px; height: 28.8px; }
-@media (max-width: 760px) { .nav .tmh-social { display: none; } }
+/* 14 Dec (user): phones too, "before online dot", and (choice 2) WILLING TO TRAVEL hidden on phones. It stays in the layout, invisible,
+   because the grey band is measured from it; alignBrand puts the icons at the T and the dot 18px after them */
+@media (max-width: 760px) { .nav-in { position: relative; } .nav-in .travel { visibility: hidden; position: absolute; right: 16px; top: 10px; } }   /* out of the row, so the bar keeps its height */
 
 /* hero */
 .hero { position: relative; padding-block: calc(env(safe-area-inset-top, 0px) + 94px) 0;   /* 40px under the menu bar (54px), same as between sections */ }
@@ -761,6 +763,9 @@ function alignBrand() {
   b.style.marginLeft = "0px"; t.style.marginRight = "0px";
   const ink = nameInk(), br = bar.getBoundingClientRect();
   b.style.marginLeft = (ink.left - b.getBoundingClientRect().left) + "px";     // dot flush with the T
+  /* 14 Dec (user): on phones the social icons sit in the bar before the ONLINE dot: icons start at the T, the dot 18px after them */
+  const soc = document.querySelector(".nav .tmh-social");
+  if (soc) { if (innerWidth <= 760) { soc.style.left = ink.left + "px"; b.style.marginLeft = (parseFloat(b.style.marginLeft) + soc.getBoundingClientRect().width + 18) + "px"; } else soc.style.left = ""; }
   const tr = document.createRange(); tr.selectNodeContents(t);
   t.style.marginRight = (tr.getBoundingClientRect().right - ink.right) + "px"; // WILLING TO TRAVEL flush with the D
 }
