@@ -133,15 +133,15 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 .piece:focus-visible .art { box-shadow: 0 0 0 3px #2bdc6a, 0 20px 40px rgb(0 0 0 / .5); }   /* 12 Dec (user): no green outline on rollover; kept only for keyboard focus */   /* green border, no glow */
 /* 12 Dec (user): on rollover the picture comes to the centre of its section, straight, at 200%; an 80% black screen covers the rest of that section */
 section.dim { z-index: 3; }
-section::after { content: ""; position: absolute; inset: 0; z-index: 6; background: rgb(0 0 0 / .8); opacity: 0; pointer-events: none; transition: opacity .4s cubic-bezier(.4,0,.2,1); }
+section::after { content: ""; position: absolute; inset: 0; z-index: 6; background: rgb(0 0 0 / .8); opacity: 0; pointer-events: none; transition: opacity .6s cubic-bezier(.4,0,.2,1); }   /* 14 Dec (user): smoother, .4s -> .6s */
 section.dim::after { opacity: 1; }
-#print .sh { transition: opacity .4s cubic-bezier(.4,0,.2,1); } #product.dim + #print .sh { opacity: .2; }   /* 13 Dec (user): while a Product picture is up, BUILT FOR PRINT and its subtitle are greyed like the pictures (80% black = 20% left), until the picture goes back */
+#print .sh { transition: opacity .6s cubic-bezier(.4,0,.2,1); } #product.dim + #print .sh { opacity: .2; }   /* 13 Dec (user): while a Product picture is up, BUILT FOR PRINT and its subtitle are greyed like the pictures (80% black = 20% left), until the picture goes back */
 #now::after { clip-path: var(--hole, none); }   /* 12 Dec (user): SammyLuv: the black screen never covers the first row, the banner */
 .wall.dim .lane { animation-play-state: paused; }
 /* size of the centred picture, one line per section (2 = 200%). 12 Dec (user): each section gets its own size, and phones get their own */
 .wall.id { --zoom: 1.6; } .wall.lh { --zoom: 1.6; } .wall.web { --zoom: 1.6; } .wall.prod { --zoom: 1.6; } .wall.sl { --zoom: 1.6; } .wall.col { --zoom: 1.6; }
 .wall.dim .on { visibility: hidden; }
-.zoom { position: absolute; z-index: 7; overflow: hidden; cursor: pointer; box-shadow: calc(20.25px / var(--zoom, 1.6)) calc(20.25px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(6.75px / var(--zoom, 1.6)) rgb(0 0 0 / .42);   /* 13 Dec (user): drop shadow under the picture brought to the front, cast at 135 degrees: 36px across and 36px down, 48px blur, 12px spread. 14 Dec (user): "change the drop shadow to 50%": one layer, black at 50% (was solid black laid six times plus a close layer). 14 Dec (user): "change to 35%": black at 35%. 14 Dec (user): "25% less spread and distance": 27px across and down (was 36), spread 9px (was 12). 14 Dec (user): "25% less again on both": 20.25px across and down, spread 6.75px. 14 Dec (user): "increase darkness by 20%": black at 42% (was 35) */ transition: transform .4s cubic-bezier(.4,0,.2,1); }   /* 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
+.zoom { position: absolute; z-index: 7; overflow: hidden; cursor: pointer; box-shadow: calc(20.25px / var(--zoom, 1.6)) calc(20.25px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(6.75px / var(--zoom, 1.6)) rgb(0 0 0 / .42);   /* 13 Dec (user): drop shadow under the picture brought to the front, cast at 135 degrees: 36px across and 36px down, 48px blur, 12px spread. 14 Dec (user): "change the drop shadow to 50%": one layer, black at 50% (was solid black laid six times plus a close layer). 14 Dec (user): "change to 35%": black at 35%. 14 Dec (user): "25% less spread and distance": 27px across and down (was 36), spread 9px (was 12). 14 Dec (user): "25% less again on both": 20.25px across and down, spread 6.75px. 14 Dec (user): "increase darkness by 20%": black at 42% (was 35) */ transition: transform .6s cubic-bezier(.4,0,.2,1); }   /* 14 Dec (user): smoother, .4s -> .6s. 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
 .zoom.ban { cursor: pointer; box-shadow: 0 20px 40px rgb(0 0 0 / .5); }
 .zoom > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .piece .bar3 { display: flex; gap: 5px; padding: 7px 0; background: none; }
@@ -559,7 +559,7 @@ if (matchMedia("(hover: hover)").matches) {
   let on = null, z = null;
   const clear = () => { if (!on) return; const o = on, c = z; on = z = null;
     o.closest("section").classList.remove("dim"); if (c) c.style.transform = c.dataset.from;   // goes back the way it came
-    setTimeout(() => { if (c) c.remove(); if (o !== on) { o.classList.remove("on"); if (!on || on.closest(".wall") !== o.closest(".wall")) o.closest(".wall").classList.remove("dim"); } }, 400); };
+    setTimeout(() => { if (c) c.remove(); if (o !== on) { o.classList.remove("on"); if (!on || on.closest(".wall") !== o.closest(".wall")) o.closest(".wall").classList.remove("dim"); } }, 600); };
   const pick = p => {
     if (!moved) return;   /* 13 Dec (user): a picture is picked only when the pointer itself moves onto it, never because the page scrolled it under a still pointer (that darkened the title while the page was still moving) */
     clear();
@@ -582,25 +582,45 @@ if (matchMedia("(hover: hover)").matches) {
     c.style.transform = ban ? c.dataset.from : `scale(${k})`;
     on = p; z = c; p.classList.add("on"); w.classList.add("dim"); sec.classList.add("dim");
   };
-  let moved = true, mx = -1, my = -1;
-  addEventListener("scroll", () => { moved = false; clear(); }, { passive: true });               // any scrolling puts the picked picture back and lifts the black screen
+  let moved = true, mx = -1, my = -1, tw = 0;
+  /* 14 Dec (user): "smoother to navigate with less mistakes when the mouse moves". A picture comes forward only after the pointer
+     rests on it for REST_PIC ms; passing over pictures on the way somewhere else brings nothing forward */
+  const REST_PIC = 350;   /* 14 Dec (user): "a bit slower" (200 -> 350) */
+  const under = () => { const t = mx < 0 ? null : document.elementFromPoint(mx, my); return t && !t.closest(".zoom") && t.closest(".piece, .sl-banner"); };
+  const want = p => { clearTimeout(tw); if (p === on) return; tw = setTimeout(() => { if (under() === p && p !== on) pick(p); }, REST_PIC); };
+  addEventListener("scroll", () => { moved = false; clearTimeout(tw); clear(); }, { passive: true });               // any scrolling puts the picked picture back and lifts the black screen
   addEventListener("mousemove", e => { if (e.clientX === mx && e.clientY === my) return; mx = e.clientX; my = e.clientY; if (moved) return; moved = true;   // the first real move after a scroll: pick at once, no wait
-    const t = document.elementFromPoint(mx, my), p = t && !t.closest(".zoom") && t.closest(".piece, .sl-banner"); if (p && p !== on) pick(p); }, { passive: true });
+    const p = under(); if (p && p !== on) want(p); }, { passive: true });
   document.querySelectorAll(".wall").forEach(w => { const sec = w.closest("section");
     sec.addEventListener("mouseover", e => { if (e.target.closest(".zoom")) return;
-      const p = e.target.closest(".piece, .sl-banner"); if (p) { if (p !== on) pick(p); } else if (!e.target.closest(".wall")) clear(); });
-    sec.addEventListener("mouseleave", clear);
+      const p = e.target.closest(".piece, .sl-banner"); if (p) { if (p !== on) want(p); else clearTimeout(tw); } else if (!e.target.closest(".wall")) { clearTimeout(tw); clear(); } });
+    sec.addEventListener("mouseleave", () => { clearTimeout(tw); clear(); });
   });
 }
 // ---- 12 Dec (user): rolling over a section's name in the menu, or its title on the page, scrolls the page to that section: the top of the title's letters stops 10px below the grey bar ----
 if (matchMedia("(hover: hover)").matches) {
   const cx = document.createElement("canvas").getContext("2d");
+  /* 14 Dec (user): "make the transition smoother": the page glides to the section in GLIDE ms, easing in and out (was the browser's quick smooth scroll).
+     Turning the wheel, touching or pressing a key stops the glide where it is */
+  const GLIDE = 900; let gl = 0;
+  const glide = to => { cancelAnimationFrame(gl); const from = scrollY, d = to - from, t0 = performance.now(), root = document.documentElement; if (Math.abs(d) < 1) return;
+    root.style.scrollBehavior = "auto";
+    const step = now => { const t = Math.min(1, (now - t0) / GLIDE), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      scrollTo(0, from + d * e); if (t < 1) gl = requestAnimationFrame(step); else { gl = 0; root.style.scrollBehavior = ""; } };
+    gl = requestAnimationFrame(step); };
+  const stopGlide = () => { if (gl) { cancelAnimationFrame(gl); gl = 0; document.documentElement.style.scrollBehavior = ""; } };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => addEventListener(ev, stopGlide, { passive: true }));
   const toSection = sec => { const h = sec && sec.querySelector("h2"); if (!h) { if (sec) sec.scrollIntoView(); return true; }
     const nav = document.querySelector("header.nav"), ns = getComputedStyle(nav), bar = nav.getBoundingClientRect().top + (parseFloat(ns.getPropertyValue("--band-top")) || 0) + (parseFloat(ns.getPropertyValue("--band-h")) || 0);   // bottom edge of the grey bar
     const cs = getComputedStyle(h), r = document.createRange(); r.selectNodeContents(h); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const m = cx.measureText("H"), ink = r.getBoundingClientRect().top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;                       // top of the capital letters
-    const to = Math.max(0, Math.min(scrollY + ink - bar - 10, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - scrollY) >= 1; scrollTo({ top: to }); return far; };
-  document.querySelectorAll('.nav nav a[href^="#"]').forEach(a => a.addEventListener("mouseenter", () => { if (a.hash === "#top") scrollTo({ top: 0 }); else toSection(document.querySelector(a.hash)); }));   /* 13 Dec (user): the name is the home button */
+    const to = Math.max(0, Math.min(scrollY + ink - bar - 10, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - scrollY) >= 1; glide(to); return far; };
+  /* 14 Dec (user): "smoother to navigate". A menu name or title moves the page only after the pointer rests on it for REST_NAV ms,
+     so sliding along the menu to reach Contact, or passing over a title, no longer jumps the page */
+  const REST_NAV = 500; let tn = 0;   /* 14 Dec (user): "a bit slower" (350 -> 500) */
+  const rest = (el, go) => { el.addEventListener("mouseenter", e => { clearTimeout(tn); tn = setTimeout(() => { if (el.matches(":hover")) go(e); }, REST_NAV); });
+    el.addEventListener("mouseleave", () => clearTimeout(tn)); };
+  document.querySelectorAll('.nav nav a[href^="#"]').forEach(a => rest(a, () => { if (a.hash === "#top") glide(0); else toSection(document.querySelector(a.hash)); }));   /* 13 Dec (user): the name is the home button */
   let until = 0;                                                                                    // one title at a time: titles passing under the pointer while the page moves do not start another scroll
   /* 13 Dec (user): the title of the section the pointer is in is green, whether or not the title itself was rolled over; white again once the pointer leaves that section */
   let lit = null, lx = -1, ly = -1, lt = 0;
@@ -614,7 +634,8 @@ if (matchMedia("(hover: hover)").matches) {
      (the event's position differs from the last real pointer position), the same rule as the pictures (13 Dec) */
   document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseenter", e => { if (Date.now() < until) return;
     if (e.clientX === lx && e.clientY === ly) return;
-    if (toSection(h.closest("section"))) until = Date.now() + 1000; }));
+    clearTimeout(tn); tn = setTimeout(() => { if (h.matches(":hover") && Date.now() >= until && toSection(h.closest("section"))) until = Date.now() + GLIDE + 100; }, REST_NAV); }));
+  document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseleave", () => clearTimeout(tn)));
 }
 // ---- 12 Dec (user): while scrolling, the menu name of the section on screen turns the WILLING TO TRAVEL green ----
 { const links = [...document.querySelectorAll('.nav nav a[href^="#"]:not(.home)')].map(a => ({ a, s: document.querySelector(a.hash) })).filter(x => x.s);
