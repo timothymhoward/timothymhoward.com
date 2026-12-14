@@ -133,15 +133,19 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 .piece:focus-visible .art { box-shadow: 0 0 0 3px #2bdc6a, 0 20px 40px rgb(0 0 0 / .5); }   /* 12 Dec (user): no green outline on rollover; kept only for keyboard focus */   /* green border, no glow */
 /* 12 Dec (user): on rollover the picture comes to the centre of its section, straight, at 200%; an 80% black screen covers the rest of that section */
 section.dim { z-index: 3; }
-section::after { content: ""; position: absolute; inset: 0; z-index: 6; background: rgb(0 0 0 / .8); opacity: 0; pointer-events: none; transition: opacity .6s cubic-bezier(.4,0,.2,1); }   /* 14 Dec (user): smoother, .4s -> .6s */
+section::after { content: ""; position: absolute; inset: 0; z-index: 6; background: rgb(0 0 0 / .8); opacity: 0; pointer-events: none; transition: opacity .5s cubic-bezier(.4,0,.2,1); }   /* 14 Dec (user): smoother, .4s -> .6s, then "#2" faster: .5s */
 section.dim::after { opacity: 1; }
-#print .sh { transition: opacity .6s cubic-bezier(.4,0,.2,1); } #product.dim + #print .sh { opacity: .2; }   /* 13 Dec (user): while a Product picture is up, BUILT FOR PRINT and its subtitle are greyed like the pictures (80% black = 20% left), until the picture goes back */
+#print .sh { transition: opacity .5s cubic-bezier(.4,0,.2,1); } #product.dim + #print .sh { opacity: .2; }   /* 13 Dec (user): while a Product picture is up, BUILT FOR PRINT and its subtitle are greyed like the pictures (80% black = 20% left), until the picture goes back */
 #now::after { clip-path: var(--hole, none); }   /* 12 Dec (user): SammyLuv: the black screen never covers the first row, the banner */
 .wall.dim .lane { animation-play-state: paused; }
 /* size of the centred picture, one line per section (2 = 200%). 12 Dec (user): each section gets its own size, and phones get their own */
 .wall.id { --zoom: 1.6; } .wall.lh { --zoom: 1.6; } .wall.web { --zoom: 1.6; } .wall.prod { --zoom: 1.6; } .wall.sl { --zoom: 1.6; } .wall.col { --zoom: 1.6; }
 .wall.dim .on { visibility: hidden; }
-.zoom { position: absolute; z-index: 7; overflow: hidden; cursor: pointer; box-shadow: calc(20.25px / var(--zoom, 1.6)) calc(20.25px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(6.75px / var(--zoom, 1.6)) rgb(0 0 0 / .42);   /* 13 Dec (user): drop shadow under the picture brought to the front, cast at 135 degrees: 36px across and 36px down, 48px blur, 12px spread. 14 Dec (user): "change the drop shadow to 50%": one layer, black at 50% (was solid black laid six times plus a close layer). 14 Dec (user): "change to 35%": black at 35%. 14 Dec (user): "25% less spread and distance": 27px across and down (was 36), spread 9px (was 12). 14 Dec (user): "25% less again on both": 20.25px across and down, spread 6.75px. 14 Dec (user): "increase darkness by 20%": black at 42% (was 35) */ transition: transform .6s cubic-bezier(.4,0,.2,1); }   /* 14 Dec (user): smoother, .4s -> .6s. 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
+/* 14 Dec (user): "debug the titles. There is still a gray line on the white titles." The front picture's shadow spilled onto the next section's title.
+   The shadow is now drawn on a twin (.zsh) inside a frame the size of the picture's own section, so it never falls on another section */
+.zclip { position: absolute; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
+.zsh { position: absolute; box-shadow: calc(20.25px / var(--zoom, 1.6)) calc(20.25px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(6.75px / var(--zoom, 1.6)) rgb(0 0 0 / .42); transition: transform .5s cubic-bezier(.4,0,.2,1); }
+.zoom { position: absolute; z-index: 7; overflow: hidden; cursor: pointer;    /* 13 Dec (user): drop shadow under the picture brought to the front, cast at 135 degrees: 36px across and 36px down, 48px blur, 12px spread. 14 Dec (user): "change the drop shadow to 50%": one layer, black at 50% (was solid black laid six times plus a close layer). 14 Dec (user): "change to 35%": black at 35%. 14 Dec (user): "25% less spread and distance": 27px across and down (was 36), spread 9px (was 12). 14 Dec (user): "25% less again on both": 20.25px across and down, spread 6.75px. 14 Dec (user): "increase darkness by 20%": black at 42% (was 35) */ transition: transform .5s cubic-bezier(.4,0,.2,1); }   /* 14 Dec (user): smoother, .4s -> .6s, then "#2" faster: .5s. 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
 .zoom.ban { cursor: pointer; box-shadow: 0 20px 40px rgb(0 0 0 / .5); }
 .zoom > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .piece .bar3 { display: flex; gap: 5px; padding: 7px 0; background: none; }
@@ -556,10 +560,10 @@ if (document.fonts) document.fonts.ready.then(fitWalls);
 
 // ---- 12 Dec (user): rollover brings the picture to the centre of its section, straight, at 200%; 80% black over the rest of that section ----
 if (matchMedia("(hover: hover)").matches) {
-  let on = null, z = null;
-  const clear = () => { if (!on) return; const o = on, c = z; on = z = null;
+  let on = null, z = null, zf = null;
+  const clear = () => { if (!on) return; const o = on, c = z, f = zf; on = z = zf = null; if (f) f.firstChild.style.transform = f.firstChild.dataset.from;
     o.closest("section").classList.remove("dim"); if (c) c.style.transform = c.dataset.from;   // goes back the way it came
-    setTimeout(() => { if (c) c.remove(); if (o !== on) { o.classList.remove("on"); if (!on || on.closest(".wall") !== o.closest(".wall")) o.closest(".wall").classList.remove("dim"); } }, 600); };
+    setTimeout(() => { if (c) c.remove(); if (f) f.remove(); if (o !== on) { o.classList.remove("on"); if (!on || on.closest(".wall") !== o.closest(".wall")) o.closest(".wall").classList.remove("dim"); } }, 500); };
   const pick = p => {
     if (!moved) return;   /* 13 Dec (user): a picture is picked only when the pointer itself moves onto it, never because the page scrolled it under a still pointer (that darkened the title while the page was still moving) */
     clear();
@@ -577,9 +581,11 @@ if (matchMedia("(hover: hover)").matches) {
     c.style.width = W + "px"; c.style.height = H + "px"; c.style.left = (tx - sr.left - W / 2) + "px"; c.style.top = (ty - sr.top - H / 2) + "px";
     c.dataset.from = `translate(${cx - tx}px, ${cy - ty}px) rotate(-3.5deg)`; c.style.transform = c.dataset.from;
     c.addEventListener("click", e => { e.stopPropagation(); p.click(); });
-    sec.appendChild(c); c.getBoundingClientRect();                                               // start on the picture's own spot, then move
-    c.style.setProperty("--zoom", k);
-    c.style.transform = ban ? c.dataset.from : `scale(${k})`;
+    const f = document.createElement("div"), sh = document.createElement("div"); f.className = "zclip"; sh.className = "zsh";
+    sh.style.cssText = `width:${W}px;height:${H}px;left:${c.style.left};top:${c.style.top};transform:${c.dataset.from}`; sh.dataset.from = c.dataset.from; f.appendChild(sh);
+    sec.appendChild(f); sec.appendChild(c); c.getBoundingClientRect();                           // start on the picture's own spot, then move
+    c.style.setProperty("--zoom", k); sh.style.setProperty("--zoom", k);
+    c.style.transform = ban ? c.dataset.from : `scale(${k})`; sh.style.transform = c.style.transform; zf = f;
     on = p; z = c; p.classList.add("on"); w.classList.add("dim"); sec.classList.add("dim");
   };
   let moved = true, mx = -1, my = -1, tw = 0;
