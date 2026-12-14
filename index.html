@@ -166,6 +166,7 @@ section.dim::after { opacity: 1; }
 .wall.id .art { aspect-ratio: 7 / 4; background: #fff; }
 .wall.id .art img { object-fit: cover; object-position: center; }
 .wall.id .plane { gap: 12px; }   /* identity rows */
+.wall.web .plane { gap: 12px; }   /* 14 Dec (user): "In web, decrease the space between the rows by 2 pixels" (15 -> 13), then "1 pixel less" (13 -> 12) */
 .wall.id .lane { gap: 12px; }    /* identity: images 3px closer */
 .wall.id .piece { width: calc(var(--pw) * .88); }   /* business cards -12% */
 .wall.id .piece.v { width: calc(var(--pw) * .5625 * .88); }
@@ -479,7 +480,7 @@ const SETS = {
   lh:  LH.map(d => ({ src: `img/lh/t/${d[3]}.jpg`, alt: `${d[1]} letterhead`, name: d[1], tag: "8.5 × 11", group: d[4], imgs: [`img/lh/${d[3]}.webp`], cap: `${d[1]} · letterhead, 8.5 × 11 in` })),
   col: COL.map(d => ({ dim: COL_DIM[d[0]], src: `img/col/r/${d[0]}.webp`, alt: `${d[1]}: ${d[2]}`, name: d[1], tag: d[2], group: d[3], imgs: [`img/col/${d[0]}.webp`], cap: `${d[1]} · ${d[2]}` })),
   prod: PROD.map(d => ({ src: `img/prod/${d[0]}.webp`, alt: `${d[1]}: ${d[2]}`, name: d[1], tag: d[2], group: "", imgs: [`img/prod/${d[0]}.webp`], cap: `${d[1]} · ${d[2]}` })),
-web: WEB.map(d => ({ src: `img/web/f/${d[0]}.webp`,   /* 14 Dec (user): every Web picture the same size: whole, in a 4:3 frame, gaps filled with its own edge colours (img/web/f) */ alt: `${d[1]} website`, name: d[1], tag: "Website", group: d[2], imgs: [`img/web/${d[0]}.webp`], cap: `${d[1]} · website` })),
+web: WEB.map(d => ({ src: `img/web/g/${d[0]}.webp`,   /* 14 Dec (user): every Web picture the same size: whole, in a 4:3 frame. "Use the colors that are already present, top and bottom, and just extend that": its own first and last row of colour repeated exactly (no blending), any thin outline kept at the edge (img/web/g) */ alt: `${d[1]} website`, name: d[1], tag: "Website", group: d[2], imgs: [`img/web/${d[0]}.webp`], cap: `${d[1]} · website` })),
   sl:  SL.map(d => ({ w: d[0] === "zeus-boat", cyc: SL_CYC[d[0]] ? SL_CYC[d[0]].map(c => `img/sl/ct/${d[0]}-${c}.jpg`) : null, src: d[0] === "zeus-boat" ? `img/sl/t/${d[0]}.jpg` : SL_CYC[d[0]] ? `img/sl/ct/${d[0]}-${SL_CYC[d[0]][0]}.jpg` : `img/sl/nt/${d[0]}.jpg`, alt: `SammyLuv: ${d[1]}`, name: d[1], tag: d[2], group: "", imgs: [d[0] === "zeus-boat" ? `img/sl/${d[0]}.jpg` : SL_CYC[d[0]] ? `img/sl/c/${d[0]}-${SL_CYC[d[0]][0]}.jpg` : `img/sl/n/${d[0]}.jpg`], cap: `SammyLuv · ${d[1]}` }))
 };
 
