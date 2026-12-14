@@ -58,7 +58,7 @@ img { display: block; max-width: 100%; }
 .nav .tmh-social svg { width: 28.8px; height: 28.8px; }
 /* 14 Dec (user): phones too; WILLING TO TRAVEL hidden on phones. Then (user): "put online back where it was, and put the social media icons on the right where willing to travel was ... about 8 pixels closer to each other". It stays in the layout, invisible,
    because the grey band is measured from it; alignBrand puts the icons at the T and the dot 18px after them */
-@media (max-width: 760px) { .nav-in { position: relative; } .nav-in .travel { visibility: hidden; position: absolute; right: 16px; top: 10px; } .nav .tmh-social { gap: 10px; } }   /* phones: icons 8px closer together (18 -> 10) */   /* out of the row, so the bar keeps its height */
+@media (max-width: 760px) { .nav-in { position: relative; } .nav-in .travel { visibility: hidden; position: absolute; right: 16px; top: 10px; } .nav .tmh-social { gap: 10px; } .nav .tmh-social a[aria-label="LinkedIn"] { margin-left: 5px; } .nav .tmh-social a[aria-label="Instagram"] { margin-left: 3px; } }   /* phones: icons 8px closer together (18 -> 10); 14 Dec (user): "Add 5 pixels between Instagram and LinkedIn icons" (10 -> 15); "Add 2 pixels between the Facebook icon and the Instagram icon" (10 -> 12), then "2 more" (12 -> 14), then "Remove 1 pixel" (14 -> 13) */   /* out of the row, so the bar keeps its height */
 
 /* hero */
 .hero { position: relative; padding-block: calc(env(safe-area-inset-top, 0px) + 94px) 0;   /* 40px under the menu bar (54px), same as between sections */ }
