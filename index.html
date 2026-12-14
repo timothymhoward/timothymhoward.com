@@ -34,7 +34,7 @@ img { display: block; max-width: 100%; }
 /* nav */
 .nav { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 30; padding-left: max(4px, calc(var(--gl) - 14px)); padding-right: max(4px, calc(var(--gr) - 14px)); }   /* bar 14px wider each side than the name, so the dot and WILLING TO TRAVEL can reach the T and the D */
 .nav-in { max-width: 1388px !important; }
-.nav::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--band-top, 0px) - env(safe-area-inset-top, 0px)); height: calc(var(--band-h, 0px) + env(safe-area-inset-top, 0px)); background: rgb(102 102 102 / .8); opacity: 0;   /* band hidden at the very top; shows once the page scrolls, and stays pinned at the top */ transition: opacity .25s; pointer-events: none; z-index: -1; }
+.nav::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--band-top, 0px) - env(safe-area-inset-top, 0px)); height: calc(var(--band-h, 0px) + env(safe-area-inset-top, 0px)); background: rgb(102 102 102 / .6); /* 14 Dec (user): "See-through 60%" = 60% solid grey (was 80%) */ opacity: 0;   /* band hidden at the very top; shows once the page scrolls, and stays pinned at the top */ transition: opacity .25s; pointer-events: none; z-index: -1; }
 .nav.scrolled::before { opacity: 1; }
 @media (max-width: 700px) { .nav::before { height: calc(var(--band-h, 0px) + 2 * env(safe-area-inset-top, 0px)); } }   /* phones: equal space above and below ONLINE / WILLING TO TRAVEL, counting the strip behind the clock */
 .nav nav a { transition: color .25s; }
@@ -71,7 +71,7 @@ img { display: block; max-width: 100%; }
 .hero-copy { position: relative; z-index: 3; }
 .name { margin: 0; width: max-content; text-align: center; white-space: nowrap; font: 800 var(--tsize, 24px) / .9 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; }   /* size set by fitType() */
 .name, .sh h2 { -webkit-text-stroke: 1pt #000; paint-order: stroke fill; }
-@media (hover: hover) { section[id] h2, #contact h2, #contact h2 span { transition: color .25s; } section[id] h2.lit, section[id] h2.lit span, #contact h2.lit, #contact h2.lit span { color: hsl(141 48.5% 52%); } }   /* 13 Dec (user): titles turn the WILLING TO TRAVEL green on rollover, otherwise white */
+@media (hover: hover) { section[id] h2, #contact h2, #contact h2 span { transition: color .25s; } section[id] h2.lit, section[id] h2.lit span, #contact h2.lit, #contact h2.lit span { color: hsl(141 48.5% 52% / .94); } }   /* 14 Dec (user): green titles 94% solid (86% tried first)    /* 13 Dec (user): titles turn the WILLING TO TRAVEL green on rollover, otherwise white */
 .name { letter-spacing: -.02em; }   /* Timothy M Howard: tracking +20 */
 #web .sh h2 { letter-spacing: -.03em; }
 #identity .sh h2 { letter-spacing: -.025em; }   /* "Power in identity": tracking +15 (+6, +4, +5) */   /* "30+ yrs of web": tracking +10 */   /* 1pt black stroke on the name and section titles */
