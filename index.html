@@ -132,7 +132,7 @@ section.dim::after { opacity: 1; }
 /* size of the centred picture, one line per section (2 = 200%). 12 Dec (user): each section gets its own size, and phones get their own */
 .wall.id { --zoom: 1.6; } .wall.lh { --zoom: 1.6; } .wall.web { --zoom: 1.6; } .wall.prod { --zoom: 1.6; } .wall.sl { --zoom: 1.6; } .wall.col { --zoom: 1.6; }
 .wall.dim .on { visibility: hidden; }
-.zoom { position: absolute; z-index: 7; overflow: hidden; cursor: pointer; box-shadow: calc(36px / var(--zoom, 1.6)) calc(36px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(12px / var(--zoom, 1.6)) #000, calc(36px / var(--zoom, 1.6)) calc(36px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(12px / var(--zoom, 1.6)) #000, calc(36px / var(--zoom, 1.6)) calc(36px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(12px / var(--zoom, 1.6)) #000, calc(36px / var(--zoom, 1.6)) calc(36px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(12px / var(--zoom, 1.6)) #000, calc(36px / var(--zoom, 1.6)) calc(36px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(12px / var(--zoom, 1.6)) #000, calc(36px / var(--zoom, 1.6)) calc(36px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(12px / var(--zoom, 1.6)) #000, calc(14px / var(--zoom, 1.6)) calc(14px / var(--zoom, 1.6)) calc(16px / var(--zoom, 1.6)) calc(4px / var(--zoom, 1.6)) #000;   /* 13 Dec (user): drop shadow under the picture brought to the front, cast at 135 degrees. "Darker still": 36px across and 36px down, 48px blur, 12px spread, solid black laid six times, plus a close layer */ transition: transform .4s cubic-bezier(.4,0,.2,1); }   /* 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
+.zoom { position: absolute; z-index: 7; overflow: hidden; cursor: pointer; box-shadow: calc(20.25px / var(--zoom, 1.6)) calc(20.25px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(6.75px / var(--zoom, 1.6)) rgb(0 0 0 / .42);   /* 13 Dec (user): drop shadow under the picture brought to the front, cast at 135 degrees: 36px across and 36px down, 48px blur, 12px spread. 14 Dec (user): "change the drop shadow to 50%": one layer, black at 50% (was solid black laid six times plus a close layer). 14 Dec (user): "change to 35%": black at 35%. 14 Dec (user): "25% less spread and distance": 27px across and down (was 36), spread 9px (was 12). 14 Dec (user): "25% less again on both": 20.25px across and down, spread 6.75px. 14 Dec (user): "increase darkness by 20%": black at 42% (was 35) */ transition: transform .4s cubic-bezier(.4,0,.2,1); }   /* 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
 .zoom.ban { cursor: pointer; box-shadow: 0 20px 40px rgb(0 0 0 / .5); }
 .zoom > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .piece .bar3 { display: flex; gap: 5px; padding: 7px 0; background: none; }
@@ -599,7 +599,11 @@ if (matchMedia("(hover: hover)").matches) {
   addEventListener("mousemove", e => { if (e.clientX === lx && e.clientY === ly) return; lx = e.clientX; ly = e.clientY; light(); }, { passive: true });
   addEventListener("scroll", () => { if (!lt) lt = requestAnimationFrame(light); }, { passive: true });   // the page moved under a still pointer: follow the section it is in now
   document.documentElement.addEventListener("mouseleave", () => { lx = ly = -1; if (lit) { lit.classList.remove("lit"); lit = null; } });
-  document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseenter", () => { if (Date.now() < until) return;
+  /* 14 Dec (user): "debug title rollover and movement of page". A title that slides under a still pointer while the page is wheel-scrolled
+     fired a rollover, and the page jumped to that title against the scroll. Now a title reacts only when the pointer itself moved onto it
+     (the event's position differs from the last real pointer position), the same rule as the pictures (13 Dec) */
+  document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseenter", e => { if (Date.now() < until) return;
+    if (e.clientX === lx && e.clientY === ly) return;
     if (toSection(h.closest("section"))) until = Date.now() + 1000; }));
 }
 // ---- 12 Dec (user): while scrolling, the menu name of the section on screen turns the WILLING TO TRAVEL green ----
