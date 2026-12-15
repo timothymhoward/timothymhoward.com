@@ -79,15 +79,19 @@ img { display: block; max-width: 100%; }
    centred between ONLINE and the Facebook icon (alignBrand); green on tap / while open. It opens the menu names under the grey bar, on the bar's grey */
 .burger { display: none; }
 @media (max-width: 760px) {
-  .burger { display: flex; flex-direction: column; justify-content: center; gap: 6.48px; position: absolute; top: calc(14px + 10px + 6px - 14.4px); z-index: 2; width: 26px; height: 28.8px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; color: #fff; transition: color .25s; -webkit-tap-highlight-color: transparent; }
+  .burger { display: flex; flex-direction: column; justify-content: center; gap: 4.9px; position: absolute; top: calc(14px + 10px + 6px - 14.4px); z-index: 2; width: 26px; height: 28.8px; padding: 0; margin: 0; border: 0; background: none; cursor: var(--hand); color: #fff; transition: color .25s; -webkit-tap-highlight-color: transparent; }
   /* "Make the 3-line menu as tall as the Facebook logo", then "lines thicker like they were before": the first icon scaled up x1.296 to the Facebook logo's drawn height, 23.04px (lines 2.6 -> 3.37px, gaps 5 -> 6.48px, width 22.8 -> 29.55px); then "12% narrower": 29.55 -> 26px wide */
-  .burger span { display: block; height: 3.37px; border-radius: 1px; background: currentColor; }
+  /* 15 Dec (user): "the 3 bars are taller than the Facebook logo. Please fix and round the edges slightly": the round logo reads smaller than flat bars of the same height, so the bars are 95% of it (23.04 -> 21.9px: gaps 6.48 -> 5.9px), corners 1 -> 1.4px; then "Reduce ... by 2 pixels. Height": 21.9 -> 19.9px (gaps 4.9px) */
+  .burger span { display: block; height: 3.37px; border-radius: 1.4px; background: currentColor; }
   .burger:hover, .burger[aria-expanded="true"] { color: hsl(141 48.5% 52%); }
   .burger-menu { position: absolute; left: 0; right: 0; top: calc(var(--band-top, 0px) + var(--band-h, 0px)); display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 0 24px; background: rgb(102 102 102 / .8); }
   .burger-menu[hidden] { display: none; }
   /* 15 Dec (user): "When 3-bar menu is rolled over, the gray bar menu goes another 25% gray": while the 3 lines are rolled over / tapped open, the grey bar and the menu list are 25% more solid (80% -> 100%) */
-  .nav:has(.burger:hover)::before, .nav:has(.burger[aria-expanded="true"])::before { background: rgb(102 102 102); opacity: 1; }
-  .nav:has(.burger[aria-expanded="true"]) .burger-menu { background: rgb(102 102 102); }
+  .nav:has(.burger:hover)::before { background: rgb(102 102 102); opacity: 1; }
+  .nav:has(.burger[aria-expanded="true"]) .burger-menu { background: rgb(102 102 102 / .6);   /* then solid, then "lighter / Transparent by 40%": 40% see-through */   /* 15 Dec (user): "Transparent. 25%", "50%", then "whatever transparency we use on the gray bar on the website": the website bar, 60% solid */ top: calc(var(--mb, 60px) - env(safe-area-inset-top, 0px)); }
+  /* 15 Dec (user): "when it shows the menu, make a top bar that is 30% more gray. Use the distance of the top of the 3-bar menu to the same distance below for that bar":
+     while the menu is open the top bar is 30% darker (102 -> 71) and runs from the top of the screen to as far below the 3 bars as their top is from the screen top (--mb, set on open) */
+  .nav:has(.burger[aria-expanded="true"])::before { background: rgb(65 65 67);   /* then "0 Transparency", then "r 65 g 65 b 67 no Transparency" */   /* then "15% darker" (87), then "the same gray as the website bar": the website grey bar, 60% solid */ opacity: 1; top: calc(0px - env(safe-area-inset-top, 0px)); height: var(--mb, 60px); }
   .burger-menu a { color: #fff; font-size: 12px; line-height: 1; text-decoration: none; text-transform: uppercase; transition: color .25s; }
   .burger-menu a.here, .burger-menu a:hover { color: hsl(141 48.5% 52%); }
 }
@@ -113,7 +117,7 @@ img { display: block; max-width: 100%; }
 html:not(.intro-on) #intro { display: none; }
 html.intro-on { overflow: hidden; }
 html.intro-on .name { visibility: hidden; }
-#intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; cursor: pointer; }
+#intro { position: fixed; inset: 0; z-index: 200; overflow: hidden; cursor: var(--hand); }
 #intro .bg { position: absolute; inset: 0; background: #fff; }
 #intro .clarity .q { color: #666; opacity: 0; }
 #intro .caret { position: absolute; width: 3px; background: #000; opacity: 0; pointer-events: none; }
@@ -128,6 +132,7 @@ html.intro-on .name { visibility: hidden; }
 #intro .cs { position: absolute; left: 0; top: 0; white-space: pre; color: #000; opacity: 0; filter: blur(16px); pointer-events: none; transform-origin: 50% 50%; will-change: transform, opacity; }   /* cloud shadow under each falling letter */
 #intro .fl { position: absolute; left: 0; top: 0; white-space: pre; color: #fff; -webkit-text-stroke: 0 transparent; paint-order: stroke fill; transform-origin: 50% 50%; will-change: transform; }   /* each letter is drawn once, big, and only moved by the graphics card: no stutter */   /* no will-change: redrawn each frame so letters stay whole */   /* pure white, no outline, so the huge letters read as plain white */
 .tagline { margin-top: 31px; text-align: center; font-size: 13px; }
+@media (max-width: 760px) { .greek br { display: none; } }   /* phones: text wraps by itself, as before */
 .greek { margin: 24px auto 0; text-align: center; hyphens: none; width: var(--greek-w, auto); max-width: 100%; font-size: 14px; font-weight: 400; color: #fff; text-wrap: pretty; }
 .hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; margin-top: 30px; }
 .hero-row p { margin: 0; max-width: 32em; font-size: clamp(17px, 1.5vw, 21px); color: #c9cfdf; }
@@ -163,7 +168,7 @@ section[id] h2, #contact h2, #contact h2 span { transition: color .25s; } sectio
 .lane:nth-child(2) { animation-direction: reverse; }
 @keyframes lane { to { transform: translateX(-50%); } }
 @media (hover: hover) { .wall:has(.piece:hover) .lane, .wall:focus-within .lane { animation-play-state: paused; } }   /* touch screens: a tap no longer leaves the rows stuck paused */
-.piece { position: relative; flex: 0 0 auto; width: var(--pw); border-radius: 0; overflow: visible; background: none; border: 0; box-shadow: none; cursor: pointer; padding: 0; color: inherit; font: inherit; text-align: left; transition: transform .15s cubic-bezier(.2,.8,.2,1), border-color .15s, box-shadow .15s; }
+.piece { position: relative; flex: 0 0 auto; width: var(--pw); border-radius: 0; overflow: visible; background: none; border: 0; box-shadow: none; cursor: var(--hand); padding: 0; color: inherit; font: inherit; text-align: left; transition: transform .15s cubic-bezier(.2,.8,.2,1), border-color .15s, box-shadow .15s; }
 .piece:hover, .piece:focus-visible { z-index: 2; }   /* no zoom on rollover, only the green outline */
 .piece:focus-visible .art { box-shadow: 0 0 0 3px #2bdc6a, 0 20px 40px rgb(0 0 0 / .5); }   /* 12 Dec (user): no green outline on rollover; kept only for keyboard focus */   /* green border, no glow */
 /* 12 Dec (user): on rollover the picture comes to the centre of its section, straight, at 200%; an 80% black screen covers the rest of that section */
@@ -184,8 +189,8 @@ section.dim::after { opacity: 1; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
 .lb.vt .lb-stage img { animation: none; }
 .zsh { position: absolute; box-shadow: calc(20.25px / var(--zoom, 1.6)) calc(20.25px / var(--zoom, 1.6)) calc(48px / var(--zoom, 1.6)) calc(6.75px / var(--zoom, 1.6)) rgb(0 0 0 / .42); transition: transform .5s cubic-bezier(.4,0,.2,1); }
-.zoom { position: absolute; z-index: 7; overflow: hidden; cursor: pointer;    /* 13 Dec (user): drop shadow under the picture brought to the front, cast at 135 degrees: 36px across and 36px down, 48px blur, 12px spread. 14 Dec (user): "change the drop shadow to 50%": one layer, black at 50% (was solid black laid six times plus a close layer). 14 Dec (user): "change to 35%": black at 35%. 14 Dec (user): "25% less spread and distance": 27px across and down (was 36), spread 9px (was 12). 14 Dec (user): "25% less again on both": 20.25px across and down, spread 6.75px. 14 Dec (user): "increase darkness by 20%": black at 42% (was 35) */ transition: transform .5s cubic-bezier(.4,0,.2,1); }   /* 14 Dec (user): smoother, .4s -> .6s, then "#2" faster: .5s. 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
-.zoom.ban { cursor: pointer; box-shadow: 0 20px 40px rgb(0 0 0 / .5); }
+.zoom { position: absolute; z-index: 7; overflow: hidden; cursor: var(--hand);    /* 13 Dec (user): drop shadow under the picture brought to the front, cast at 135 degrees: 36px across and 36px down, 48px blur, 12px spread. 14 Dec (user): "change the drop shadow to 50%": one layer, black at 50% (was solid black laid six times plus a close layer). 14 Dec (user): "change to 35%": black at 35%. 14 Dec (user): "25% less spread and distance": 27px across and down (was 36), spread 9px (was 12). 14 Dec (user): "25% less again on both": 20.25px across and down, spread 6.75px. 14 Dec (user): "increase darkness by 20%": black at 42% (was 35) */ transition: transform .5s cubic-bezier(.4,0,.2,1); }   /* 14 Dec (user): smoother, .4s -> .6s, then "#2" faster: .5s. 12 Dec (user): smooth move, .4s, the banner slide's easing */   /* 12 Dec (user): green outline eliminated */
+.zoom.ban { cursor: var(--hand); box-shadow: 0 20px 40px rgb(0 0 0 / .5); }
 .zoom > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .piece .bar3 { display: flex; gap: 5px; padding: 7px 0; background: none; }
 .piece .bar3 i { width: 7px; height: 7px; border-radius: 50%; background: #3a4058; }
@@ -222,7 +227,7 @@ section.dim::after { opacity: 1; }
 .wall.sl .piece:not(.w) { width: calc(var(--pw) * 1.12 * 1.2 * 3 / 4 * .75 * .88); }   /* 30 Nov (user): the 2 SammyLuv rows 25% smaller, then 12% smaller again (the later 8% was reverted) */   /* 27 Nov (user): product squares exactly as tall as the website pictures (the banner row keeps its own size) */
 .wall.sl .art img[src*="reindeer-sticker"] { transform: scale(.8); }   /* 27 Nov (user): reindeer sticker 20% smaller */
 .wall.sl .art img[src*="samoyed-magnet"] { transform: scale(.82); }   /* 27 Nov (user): other stickers 18% smaller */
-.wall.sl .piece { cursor: pointer; }
+.wall.sl .piece { cursor: var(--hand); }
 .wall.sl .art img { object-fit: contain; object-position: center; }   /* 27 Nov: every product whole, same size, like sammyluv.com */
 .wall.sl .piece.w { width: calc(var(--pw) * 2000 / 562); }
 .wall.sl .piece.w .art { aspect-ratio: 2000 / 562; }
@@ -288,13 +293,19 @@ section.dim::after { opacity: 1; }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; text-decoration: none; font: 500 15px/1 var(--f-body); border: 1px solid var(--line); background: var(--glass); }
 .btn:hover { transform: translateY(-2px); }
-.btn-ghost { font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+.btn-ghost { font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; cursor: var(--hand); }
 .btn-ghost:hover { border-color: var(--c); color: var(--c); }
 footer { position: relative; z-index: 2; border-top: 1px solid var(--line); padding-block: 22px 44px; }
 footer .wrap.mono { font: 500 12px/1.3 var(--f-display); letter-spacing: .04em; }   /* same font and size as ONLINE */
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* cursor */
+/* 15 Dec (user): "Change the cursor color to gold with no outline": the arrow and the hand are plain gold (#FFD94A, the site yellow), no outline */
+/* then "on both make the cursor metallic gold. With a gradient": diagonal gold gradient, light #FFF3B0 to dark #8C6414 with two highlights */
+/* then "just make the cursor the same green as willing to travel": solid #49C073 = hsl(141 48.5% 52%), no gradient */
+:root { --arrow: url("img/cursor-arrow-3.svg") 3 2, auto; --hand: url("img/cursor-hand-3.svg") 9 3, pointer; }
+:where(html, html *) { cursor: var(--arrow); }
+:where(a[href], button, [role="button"], summary, label) { cursor: var(--hand); }
 .cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid var(--c); border-radius: 50%; mix-blend-mode: screen; transition: width .2s, height .2s, margin .2s, border-color .2s; }
 .cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: var(--m); }
 @media (hover: none) { .cursor { display: none; } }
@@ -307,7 +318,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .lb-stage.two { grid-template-columns: 1fr 1fr; gap: 28px; }
 .lb-stage { position: relative; }
 @media (max-width: 760px), (hover: none) { .lb .lb-stage img { width: 98%; max-width: 98%; max-height: none; height: auto; } }   /* 15 Dec (user), phones: "use width of letterhead image brought to front for all horizontal images" and verticals "Width 297" (his pick): every picture opens 98% of the width between the margins (297px at 375), the letterhead's size; replaces the per-kind sizes (cards 100%, letterhead 98%, Web 98.2%) */
-.lb-tri { position: absolute; z-index: 1; top: 50%; width: 19px; height: 28.8px; margin-top: -14.4px; padding: 0; border: 0; background: rgb(102 102 102 / .8); transition: background .25s; cursor: pointer; }   /* 15 Dec (user), phones: "triangles on the left and right of the image selected that are gray, same as the top bar, and roll over to green if selected. Then go to next card." 28.8px tall like the social icons, at the page margins */
+.lb-tri { position: absolute; z-index: 1; top: 50%; width: 19px; height: 28.8px; margin-top: -14.4px; padding: 0; border: 0; background: rgb(102 102 102 / .8); transition: background .25s; cursor: var(--hand); }   /* 15 Dec (user), phones: "triangles on the left and right of the image selected that are gray, same as the top bar, and roll over to green if selected. Then go to next card." 28.8px tall like the social icons, at the page margins */
 .lb-tri[data-d="-1"] { left: calc((var(--gl) - 19px) / -2 - 19px); clip-path: polygon(100% 0, 100% 100%, 0 50%); } .lb-tri[data-d="1"] { right: calc((var(--gr) - 19px) / -2 - 19px); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .lb-tri.go { background: hsl(141 48.5% 52% / .94); transition: none; }   /* green at once, held .18s, then the next card */
 @media (max-width: 760px), (hover: none) { .lb { background: rgb(0 0 0 / .8); -webkit-backdrop-filter: none; backdrop-filter: none; } .lb-top, .lb-bot { visibility: hidden; } html:has(#lb:not([hidden])) .nav { z-index: 80; } .nav::before { background: rgb(102 102 102 / .8); } }   /* 15 Dec (user), phones: "Make the Mobile gray bar 20% less transparent": 60% -> 80% solid */   /* 15 Dec (user), phones: "Where is the gray bar on the top of mobile? like the website?": the grey bar stays above the open picture's screen */   /* 15 Dec (user), phones: "Remove description and buttons on the bottom" */   /* "No numbers and no close escape": count and Close hidden on phones (kept in place so the picture does not move) */   /* 15 Dec (user), phones: "make the background gray transparent, like the website": the rollover screen (80% black, see-through, no blur) */   /* 15 Dec (user), phones: horizontal business cards 160% (50% x 1.6) */
@@ -343,7 +354,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap hero-copy"><div>
       <h1 class="name">Timothy <span class="l2">M Howard</span></h1>
       <div class="mono tagline">Brand identity · Visual design · Web &amp; app design &amp; development</div>
-      <p class="greek">You bring the situation. Together we&rsquo;ll turn your problems into possibilities, probabilities and actualities that deliver stellar results. Your identity, branding, packaging, website or app will be clean, clear and built to work for you. Principled design for Abercrombie &amp; Fitch, Lands&rsquo; End, ESPN, Revlon and museums.</p>
+      <p class="greek">You bring the situation. Together we&rsquo;ll turn your problems into possibilities, probabilities<br>and actualities that deliver stellar results. Your identity, branding, packaging, website or app will be clean,<br>clear and built to work for you. Principled design for National and international companies like<br>Abercrombie &amp; Fitch, Lands&rsquo; End, ESPN, Newmark, Revlon, Museums, and so much more.</p>
     </div></div>
   </div>
 
@@ -770,6 +781,8 @@ function trackToTitle(el) {
   const txt = el.dataset.t || (el.dataset.t = el.textContent);
   el.style.width = Math.ceil(tw) + "px"; el.style.marginInline = "auto"; el.style.textAlign = "center";
   el.textContent = txt;
+  el.style.whiteSpace = "";
+  if (innerWidth > 760) { el.style.whiteSpace = "nowrap"; el.style.width = "max-content"; }   /* 15 Dec (user), website: "Strong, powerful identity paves the way, it comes from clarity, simplicity & principled design, One line." */
 }
 function lineUp(el) {
   const h = el.classList.contains("lineup-title") ? el.previousElementSibling : null; if (h) { h.style.letterSpacing = ""; h.style.marginRight = ""; }
@@ -803,6 +816,10 @@ function fitType() {
   let widest = 0;
   els.forEach(e => { const r = document.createRange(); r.selectNodeContents(e); widest = Math.max(widest, r.getBoundingClientRect().width); });
   root.style.setProperty("--tsize", (Math.min(78, Math.floor(100 * avail / widest * 10) / 10) + 1) + "px");   // +1px
+  /* 15 Dec (user), website: "reduce the size of timothy m howard to flush left with tmh, and flush right with" CONTACT (his pick: stays centred), "use that font size for the rest of the site titles".
+     The menu runs from the P to the Y of POWER IN IDENTITY at the full size; the name and every title shrink so the name spans exactly that, and the menu then lines up with the name */
+  if (innerWidth > 760) { const t = parseFloat(root.style.getPropertyValue("--tsize")), n = inkLR(els[0]), h = document.querySelector("#identity .sh h2"), p = h && inkLR(h);
+    if (p && n[1] > n[0]) { root.style.setProperty("--tsize", (t * (p[1] - p[0]) / (n[1] - n[0])) + "px"); window.menuSpan = (p[1] - p[0]); } }
   // the name uses the same size as the section titles (--tsize), centred
 }
 fitType(); addEventListener("resize", () => requestAnimationFrame(fitType));
@@ -833,6 +850,8 @@ function sizeGreek() {   // intro paragraph: a justified box exactly as wide as 
     const tg = document.querySelector(".hero .tagline"), tr2 = document.createRange(); tr2.selectNodeContents(tg);
     const rs = [...tr2.getClientRects()], tl = Math.min(...rs.map(x => x.left)), trr = Math.max(...rs.map(x => x.right));
     p.style.width = (trr - tl) + "px"; p.style.left = "0px"; p.style.left = (tl - p.getBoundingClientRect().left) + "px";
+    /* 15 Dec (user): new text with his own line returns: on the website the box fits the text, centred, so it breaks only at his returns */
+    if (innerWidth > 760) { p.style.width = "max-content"; p.style.left = "0px"; }
   } catch (e) {}
 }
 addEventListener("resize", () => requestAnimationFrame(() => requestAnimationFrame(sizeGreek)));
@@ -881,6 +900,12 @@ function nameInk() {
   } catch (e) {}
   return { left: box.left, right: box.right };
 }
+/* ink left / right of an element's text: first and last letters, side bearings removed */
+function inkLR(el) { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n = []; while (w.nextNode()) if (w.currentNode.textContent.trim()) n.push(w.currentNode);
+  if (!n.length) return [0, 0]; const f = n[0], l = n[n.length - 1], fi = f.textContent.search(/\S/), li = l.textContent.trimEnd().length - 1, cs = getComputedStyle(el);
+  const up = t => cs.textTransform === "uppercase" ? t.toUpperCase() : t, cx = inkLR.cx || (inkLR.cx = document.createElement("canvas").getContext("2d"));
+  cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const r1 = document.createRange(), r2 = document.createRange(); r1.setStart(f, fi); r1.setEnd(f, fi + 1); r2.setStart(l, li); r2.setEnd(l, li + 1);
+  return [r1.getBoundingClientRect().left - cx.measureText(up(f.textContent[fi])).actualBoundingBoxLeft, r2.getBoundingClientRect().left + cx.measureText(up(l.textContent[li])).actualBoundingBoxRight]; }
 function alignBrand() {
   const b = $("brand"), t = document.querySelector(".nav-in .travel"), bar = document.querySelector(".nav-in");
   b.style.marginLeft = "0px"; t.style.marginRight = "0px";
@@ -890,6 +915,21 @@ function alignBrand() {
   t.style.marginRight = (tr.getBoundingClientRect().right - ink.right) + "px"; // WILLING TO TRAVEL flush with the D
   { const fb = document.querySelector(".nav .tmh-social"); if (fb && innerWidth > 760) { fb.style.left = ""; const gap = fb.getBoundingClientRect().left;   /* 15 Dec (user): "willing to travel on right side same distance as the facebook logo from the edge" */
       t.style.marginRight = "0px"; t.style.marginRight = (tr.getBoundingClientRect().right - (document.documentElement.clientWidth - gap - 5)) + "px"; } }   /* 15 Dec (user): "5 more pixels to the left" (36 -> 41px from the edge) */
+  /* 15 Dec (user), website: "line up the main menu with the P in power on the left side, and the right side lines up with the end of the Identity.
+     Evenly space the items in between." ONLINE would sit on the P, so (his pick) ONLINE moves left: it ends one menu gap before TMH */
+  { const nv = document.querySelector(".nav-in nav"); nv.style.cssText = ""; bar.style.position = "";
+    const h = document.querySelector(".name"), links = [...nv.querySelectorAll("a")];   /* the menu now lines up with the name (same span as POWER IN IDENTITY at full size) */
+    if (innerWidth > 760 && h && links.length > 1) {
+      const P = inkLR(h), first = inkLR(links[0]), last = inkLR(links[links.length - 1]);
+      const a0 = first[0] - links[0].getBoundingClientRect().left, b0 = links[links.length - 1].getBoundingClientRect().right - last[1];
+      bar.style.position = "relative"; const bl = bar.getBoundingClientRect().left;
+      nv.style.cssText = `position:absolute; top:50%; transform:translateY(-50%); gap:0; justify-content:flex-start; left:${P[0] - a0 - bl}px`;
+      links.forEach(l => l.style.marginLeft = "0px");
+      const ik = links.map(l => { const r = l.getBoundingClientRect(), k = inkLR(l); return { a: k[0] - r.left, b: r.right - k[1], w: k[1] - k[0] }; });
+      const g = (P[1] - P[0] - ik.reduce((t, x) => t + x.w, 0)) / (links.length - 1);   // the same space between every pair of names, letter to letter
+      links.forEach((l, i) => { if (i) l.style.marginLeft = (g - ik[i].a - ik[i - 1].b) + "px"; });
+      if (g < 12) { nv.style.cssText = ""; bar.style.position = ""; links.forEach(l => l.style.marginLeft = ""); }
+      else { const on = inkLR(b); b.style.marginLeft = (parseFloat(b.style.marginLeft) - (on[1] - (P[0] - g))) + "px"; } } }
   /* 14 Dec (user): on phones ONLINE stays at the T and the social icons sit on the right, where WILLING TO TRAVEL was: their right end on the D */
   const soc = document.querySelector(".nav .tmh-social");
   /* 14 Dec (user): "fix the icons". On windows too narrow for the icons left of ONLINE (they overlapped it at about 1200px), they take the phone
@@ -909,7 +949,7 @@ document.querySelectorAll(".resume-pages a, .resume-links a").forEach(x => x.add
   const place = () => { if (innerWidth > 760) return; const b = $("brand"), r = document.createRange(); r.selectNodeContents(b); const on = r.getBoundingClientRect().right, f = document.querySelector(".nav .tmh-social").getBoundingClientRect().left; bu.style.left = (document.documentElement.clientWidth / 2 - bu.offsetWidth / 2 - 3 - navEl.getBoundingClientRect().left) + "px"; };   /* then "Three pixels to the left" */   /* 15 Dec (user): "Center the 3-bar menu on the screen" (was centred between ONLINE and Facebook) */
   const ab = alignBrand; alignBrand = function () { ab(); place(); };
   const shut = () => { menu.hidden = true; bu.setAttribute("aria-expanded", "false"); };
-  bu.addEventListener("click", e => { e.stopPropagation(); if (!menu.hidden) return shut(); [...menu.children].forEach((a, i) => a.classList.toggle("here", main[i].classList.contains("here"))); menu.hidden = false; bu.setAttribute("aria-expanded", "true"); });
+  bu.addEventListener("click", e => { e.stopPropagation(); if (!menu.hidden) return shut(); { const l = bu.querySelectorAll("span"), t = l[0].getBoundingClientRect().top, b = l[2].getBoundingClientRect().bottom; navEl.style.setProperty("--mb", (b + t) + "px"); } [...menu.children].forEach((a, i) => a.classList.toggle("here", main[i].classList.contains("here"))); menu.hidden = false; bu.setAttribute("aria-expanded", "true"); });
   menu.addEventListener("click", e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); e.stopPropagation(); shut();
     if (a.hash === "#top") { window.heldTitle = null; scrollTo({ top: 0, behavior: "smooth" }); return; }
     const sc = document.querySelector(a.hash); window.heldTitle = sc && sc.querySelector("h2"); if (window.goSection) window.goSection(sc); });
