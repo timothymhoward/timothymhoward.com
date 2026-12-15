@@ -55,7 +55,7 @@ img { display: block; max-width: 100%; }
 .nav.scrolled nav a { color: #fff; }   /* menu links white once scrolled */   /* once scrolled: full-width 60% gray band, see-through, exactly the height of the capital letters */
 .nav-in { max-width: 1360px; margin: 14px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 16px; border: 0; background: none; border-radius: 999px; }
 .nav-in .mono { font-size: 12px; line-height: 1; }   /* same line height as ONLINE so all menu type sits centred in the band */   /* menu bar type 2pt smaller */
-.nav-in .travel { color: hsl(141 48.5% 52%); font-size: 11px; }   /* the dot's green, desaturated */
+.nav-in .travel { color: hsl(141 48.5% 52%); font-size: 11px; white-space: nowrap; }   /* 15 Dec: one line always (the Résumé menu item made it wrap at about 1550px) */   /* the dot's green, desaturated */
 .nav b { font: 500 11px/1 var(--f-display); letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #2bdc6a; box-shadow: 0 0 12px #2bdc6a; animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
@@ -131,6 +131,7 @@ section { position: relative; z-index: 2; padding-block: 33px 30px; }
 #identity { padding-top: 59px; }   /* +12px before the first title */   /* first section: 4px more space above */   /* space above a section = space under its title (40px) */
 .sh { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 20px 48px; margin-bottom: 20px; text-align: center; }   /* centred; 20px clear space before the images */
 .sh h2 { margin: 0; white-space: nowrap; font: 800 var(--tsize, 24px) / .9 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; }   /* one line, same size as the name (fitType) */
+#path h2.acc-in .acc { background: linear-gradient(#666 0 .245em, currentColor .245em); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }   /* 15 Dec (user): "When the accents on résumé hit the grey line, make them turn grey" (whole accents, his pick): the accents (above the cap height, .245em from the top of the letter box) turn the bar's grey #666 */
 .sh .sub { margin-top: 7px; font-size: 13px; text-align: center; }
 @media (max-width: 760px) { .sh .sub, .hero .tagline { font-size: 12px; } #web .sh .sub { font-size: 11px; } }   /* mobile: subheads and branding line 1px smaller */
 .sh p { margin: 0 auto; max-width: 34em; color: var(--dim); }
@@ -239,8 +240,12 @@ section.dim::after { opacity: 1; }
 @media (max-width: 860px) { .node { grid-template-columns: 1fr; gap: 8px; } }
 /* 15 Dec (user): the résumé is now the designed PDF, shown as its two pages, with links to both PDFs underneath: white, green on rollover */
 .resume-pages { display: flex; justify-content: center; gap: 24px; }
-.resume-pages img { display: block; width: calc((100% - 24px) / 2); max-width: 560px; height: auto; border: 1px solid var(--line); }   /* hairline so page 1's black header doesn't melt into the page background */
-@media (max-width: 760px) { .resume-pages { flex-direction: column; align-items: center; gap: 14px; } .resume-pages img { width: 100%; } }
+.resume-pages a { display: block; width: calc((100% - 24px) / 2); max-width: 560px; }   /* 15 Dec (user): a click opens the PDF */
+.resume-pages img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.resume-pages a { position: relative; }
+.resume-pages img.resume-name { position: absolute; border: 0; left: calc(1px + (100% - 2px) * .066667); top: calc(1px + (100% - 2px) * 86 / 1650); width: calc((100% - 2px) * .69098); opacity: 0; transition: opacity .25s; }   /* 15 Dec (user): the résumé's title TIMOTHY M HOWARD is white, green on rollover, like every title */
+@media (hover: hover) { .resume-pages img.resume-name:hover { opacity: 1; } }   /* hairline so page 1's black header doesn't melt into the page background */
+@media (max-width: 760px) { .resume-pages { flex-direction: column; align-items: center; gap: 14px; } .resume-pages a { width: 100%; } }
 .resume-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; margin: 22px 0 0; font: 500 13px/1.3 var(--f-display); letter-spacing: .04em; text-transform: uppercase; }
 .resume-links a { color: #fff; text-decoration: none; transition: color .2s; }
 .resume-links a:hover { color: hsl(141 48.5% 52%); }   /* the WILLING TO TRAVEL green */
@@ -297,7 +302,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <p class="tmh-social" aria-label="Timothy M Howard on social media"><a href="https://www.facebook.com/artworkorange" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M18 10.049C18 5.603 14.419 2 10 2c-4.419 0-8 3.603-8 8.049C2 14.067 4.925 17.396 8.75 18v-5.624H6.719v-2.328h2.03V8.275c0-2.017 1.195-3.132 3.023-3.132.874 0 1.79.158 1.79.158v1.98h-1.009c-.994 0-1.303.621-1.303 1.258v1.51h2.219l-.355 2.326H11.25V18c3.825-.604 6.75-3.933 6.75-7.951Z"/></svg></a><a href="https://www.instagram.com/timothymhoward/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.23 3.492c-.84-.037-1.096-.046-3.23-.046-2.144 0-2.39.01-3.238.055-.776.027-1.195.164-1.487.273a2.43 2.43 0 0 0-.912.593 2.486 2.486 0 0 0-.602.922c-.11.282-.238.702-.274 1.486-.046.84-.046 1.095-.046 3.23 0 2.134.01 2.39.046 3.229.004.51.097 1.016.274 1.495.145.365.319.639.602.913.282.282.538.456.92.602.474.176.974.268 1.479.273.848.046 1.103.046 3.238.046 2.134 0 2.39-.01 3.23-.046.784-.036 1.203-.164 1.486-.273.374-.146.648-.329.921-.602.283-.283.447-.548.602-.922.177-.476.27-.979.274-1.486.037-.84.046-1.095.046-3.23 0-2.134-.01-2.39-.055-3.229-.027-.784-.164-1.204-.274-1.495a2.43 2.43 0 0 0-.593-.913 2.604 2.604 0 0 0-.92-.602c-.284-.11-.703-.237-1.488-.273ZM6.697 2.05c.857-.036 1.131-.045 3.302-.045 1.1-.014 2.202.001 3.302.045.664.014 1.321.14 1.943.374a3.968 3.968 0 0 1 1.414.922c.41.397.728.88.93 1.414.23.622.354 1.279.365 1.942C18 7.56 18 7.824 18 10.005c0 2.17-.01 2.444-.046 3.292-.036.858-.173 1.442-.374 1.943-.2.53-.474.976-.92 1.423a3.896 3.896 0 0 1-1.415.922c-.51.191-1.095.337-1.943.374-.857.036-1.122.045-3.302.045-2.171 0-2.445-.009-3.302-.055-.849-.027-1.432-.164-1.943-.364a4.152 4.152 0 0 1-1.414-.922 4.128 4.128 0 0 1-.93-1.423c-.183-.51-.329-1.085-.365-1.943C2.009 12.45 2 12.167 2 10.004c0-2.161 0-2.435.055-3.302.027-.848.164-1.432.365-1.942a4.44 4.44 0 0 1 .92-1.414 4.18 4.18 0 0 1 1.415-.93c.51-.183 1.094-.33 1.943-.366Zm.427 4.806a4.105 4.105 0 1 1 5.805 5.805 4.105 4.105 0 0 1-5.805-5.805Zm1.882 5.371a2.668 2.668 0 1 0 2.042-4.93 2.668 2.668 0 0 0-2.042 4.93Zm5.922-5.942a.958.958 0 1 1-1.355-1.355.958.958 0 0 1 1.355 1.355Z"/></svg></a><a href="https://www.linkedin.com/in/timothymhoward" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="-3 -3 30 30" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.433zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></p>
   <div class="nav-in">
     <b id="brand"><span class="dot" aria-hidden="true"></span>ONLINE</b>
-    <nav class="mono" aria-label="Sections"><a href="#top" class="home here" aria-label="Timothy M Howard: back to the top">TMH</a><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#product">Product</a><a href="#print">Print</a><a href="#now">SammyLuv</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
+    <nav class="mono" aria-label="Sections"><a href="#top" class="home here" aria-label="Timothy M Howard: back to the top">TMH</a><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#product">Product</a><a href="#print">Print</a><a href="#now">SammyLuv</a><a href="#path">Résumé</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
     <span class="mono travel">Willing to travel</span>
   </div>
 </header>
@@ -385,10 +390,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <section id="path">
     <div class="wrap">
       <div class="sh">
-        <div class="tl-title"><h2>Résumé</h2><div class="mono sub">A life of art &amp; an art to life</div></div>   <!-- 15 Dec (user): title and subhead switched -->
+        <div class="tl-title"><h2>R<span class="acc">é</span>sum<span class="acc">é</span></h2><div class="mono sub">A life of art &amp; an art to life</div></div>   <!-- 15 Dec (user): title and subhead switched -->
       </div>
       <div class="resume">   <!-- 15 Dec (user): "Replace the resume ... with the first resume. Add links to both underneath in text in white with a green rollover" -->
-        <div class="resume-pages"><img src="img/resume/resume-1.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 1"><img src="img/resume/resume-2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 2"></div>
+        <div class="resume-pages"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-1-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 1"><img class="resume-name" src="img/resume/resume-1-name-green.webp" width="881" height="89" alt=""></a><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-2-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 2"></a></div>
         <p class="resume-links"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener">Designed résumé · PDF</a><a href="resume/Timothy-M-Howard-Resume-ATS.pdf" target="_blank" rel="noopener">Plain-text résumé · PDF</a></p>
       </div>
     </div>
@@ -639,7 +644,7 @@ if (matchMedia("(hover: hover)").matches) {
      rests on it for REST_PIC ms; passing over pictures on the way somewhere else brings nothing forward */
   const REST_PIC = 350;   /* 14 Dec (user): "a bit slower" (200 -> 350) */
   const under = () => { const t = mx < 0 ? null : document.elementFromPoint(mx, my); return t && !t.closest(".zoom") && t.closest(".piece, .sl-banner"); };
-  const want = p => { clearTimeout(tw); if (p === on) return; tw = setTimeout(() => { if (under() === p && p !== on) pick(p); }, REST_PIC); };
+  const want = p => { clearTimeout(tw); if (p === on) return; tw = setTimeout(() => { if (under() === p && p !== on) { if (window.goSection && window.goSection(p.closest("section"), 4)) return; pick(p); } }, REST_PIC); };   /* 15 Dec (user): "if an image is selected from a section bypassing the title, move that section to the top, same as the rest of the website": the section glides up first (title 10px under the bar); the picture under the pointer comes forward when it stops */
   addEventListener("scroll", () => { moved = false; clearTimeout(tw); clear(); }, { passive: true });               // any scrolling puts the picked picture back and lifts the black screen
   addEventListener("mousemove", e => { if (e.clientX === mx && e.clientY === my) return; mx = e.clientX; my = e.clientY; if (moved) return; moved = true;   // the first real move after a scroll: pick at once, no wait
     const p = under(); if (p && p !== on) want(p); }, { passive: true });
@@ -662,11 +667,12 @@ if (matchMedia("(hover: hover)").matches) {
     gl = requestAnimationFrame(step); };
   const stopGlide = () => { if (gl) { cancelAnimationFrame(gl); gl = 0; document.documentElement.style.scrollBehavior = ""; } };
   ["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => addEventListener(ev, stopGlide, { passive: true }));
-  const toSection = sec => { const h = sec && sec.querySelector("h2"); if (!h) { if (sec) sec.scrollIntoView(); return true; }
+  const toSection = (sec, min = 1) => { const h = sec && sec.querySelector("h2"); if (!h) { if (sec) sec.scrollIntoView(); return true; }
     const nav = document.querySelector("header.nav"), ns = getComputedStyle(nav), bar = nav.getBoundingClientRect().top + (parseFloat(ns.getPropertyValue("--band-top")) || 0) + (parseFloat(ns.getPropertyValue("--band-h")) || 0);   // bottom edge of the grey bar
     const cs = getComputedStyle(h), r = document.createRange(); r.selectNodeContents(h); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const m = cx.measureText("H"), ink = r.getBoundingClientRect().top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;                       // top of the capital letters
-    const to = Math.max(0, Math.min(scrollY + ink - bar - 10, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - scrollY) >= 1; glide(to); return far; };
+    const to = Math.max(0, Math.min(scrollY + ink - bar - 10, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - scrollY) >= min; if (far) glide(to); return far; };
+  window.goSection = toSection;   /* 15 Dec (user): pictures use it too (see want) */
   /* 14 Dec (user): "smoother to navigate". A menu name or title moves the page only after the pointer rests on it for REST_NAV ms,
      so sliding along the menu to reach Contact, or passing over a title, no longer jumps the page */
   const REST_NAV = 500; let tn = 0;   /* 14 Dec (user): "a bit slower" (350 -> 500) */
@@ -684,10 +690,10 @@ if (matchMedia("(hover: hover)").matches) {
   /* 14 Dec (user): "debug title rollover and movement of page". A title that slides under a still pointer while the page is wheel-scrolled
      fired a rollover, and the page jumped to that title against the scroll. Now a title reacts only when the pointer itself moved onto it
      (the event's position differs from the last real pointer position), the same rule as the pictures (13 Dec) */
-  document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseenter", e => { if (Date.now() < until) return;
+  document.querySelectorAll("section[id] h2, .resume-pages a").forEach(h => h.addEventListener("mouseenter", e => { if (Date.now() < until) return;
     if (e.clientX === lx && e.clientY === ly) return;
     clearTimeout(tn); tn = setTimeout(() => { if (h.matches(":hover") && Date.now() >= until && toSection(h.closest("section"))) until = Date.now() + GLIDE + 100; }, REST_NAV); }));
-  document.querySelectorAll("section[id] h2").forEach(h => h.addEventListener("mouseleave", () => clearTimeout(tn)));
+  document.querySelectorAll("section[id] h2, .resume-pages a").forEach(h => h.addEventListener("mouseleave", () => clearTimeout(tn)));
 }
 // ---- 12 Dec (user): while scrolling, the menu name of the section on screen turns the WILLING TO TRAVEL green ----
 { const links = [...document.querySelectorAll('.nav nav a[href^="#"]:not(.home)')].map(a => ({ a, s: document.querySelector(a.hash) })).filter(x => x.s);
@@ -838,12 +844,15 @@ function alignBrand() {
   b.style.marginLeft = (ink.left - b.getBoundingClientRect().left) + "px";     // dot flush with the T
   const tr = document.createRange(); tr.selectNodeContents(t);
   t.style.marginRight = (tr.getBoundingClientRect().right - ink.right) + "px"; // WILLING TO TRAVEL flush with the D
+  { const fb = document.querySelector(".nav .tmh-social"); if (fb && innerWidth > 760) { fb.style.left = ""; const gap = fb.getBoundingClientRect().left;   /* 15 Dec (user): "willing to travel on right side same distance as the facebook logo from the edge" */
+      t.style.marginRight = "0px"; t.style.marginRight = (tr.getBoundingClientRect().right - (document.documentElement.clientWidth - gap - 5)) + "px"; } }   /* 15 Dec (user): "5 more pixels to the left" (36 -> 41px from the edge) */
   /* 14 Dec (user): on phones ONLINE stays at the T and the social icons sit on the right, where WILLING TO TRAVEL was: their right end on the D */
   const soc = document.querySelector(".nav .tmh-social");
   /* 14 Dec (user): "fix the icons". On windows too narrow for the icons left of ONLINE (they overlapped it at about 1200px), they take the phone
      arrangement he chose: on the right, their right end on the D, where WILLING TO TRAVEL was (it hides) */
   if (soc) { const nav = document.querySelector("header.nav"); nav.classList.remove("tight"); soc.style.left = "";
-    const tight = innerWidth > 760 && soc.getBoundingClientRect().right + 18 > b.getBoundingClientRect().left; nav.classList.toggle("tight", tight);
+    const ml = [...document.querySelectorAll(".nav nav a")].pop();
+    const tight = innerWidth > 760 && (soc.getBoundingClientRect().right + 18 > b.getBoundingClientRect().left || (ml && ml.getBoundingClientRect().right + 8 > t.getBoundingClientRect().left));   /* 15 Dec: or the menu runs into WILLING TO TRAVEL */ nav.classList.toggle("tight", tight);
     if (innerWidth <= 760 || tight) soc.style.left = (ink.right - soc.getBoundingClientRect().width) + "px";
     /* still no room (the menu itself runs past the icons, about 1100px and narrower): the phone layout, menu names hidden as on phones */
     nav.classList.remove("narrow"); const links = [...document.querySelectorAll(".nav nav a")], last = links[links.length - 1];
@@ -1015,6 +1024,13 @@ addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape"
   }
 })();
 
+
+// ---- 15 Dec (user): RÉSUMÉ's accents turn the bar's grey once they touch the grey bar ----
+{ const h = document.querySelector("#path h2"), acc = h && h.querySelector(".acc"), navEl = document.querySelector("header.nav"); let t = 0;
+  const check = () => { t = 0; const ns = getComputedStyle(navEl), bar = navEl.getBoundingClientRect().top + (parseFloat(ns.getPropertyValue("--band-top")) || 0) + (parseFloat(ns.getPropertyValue("--band-h")) || 0);
+    const top = acc.getBoundingClientRect().top + .017 * parseFloat(getComputedStyle(h).fontSize);   // top of the accent ink (Unbounded: ascent 995, accent top 978 per 1000)
+    h.classList.toggle("acc-in", top <= bar); };
+  if (acc) { addEventListener("scroll", () => { if (!t) t = requestAnimationFrame(check); }, { passive: true }); addEventListener("resize", check); check(); } }
 </script>
 
 </body></html>
