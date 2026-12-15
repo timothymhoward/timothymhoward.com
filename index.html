@@ -244,7 +244,9 @@ section.dim::after { opacity: 1; }
 .resume-pages img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .resume-pages a { position: relative; }
 .resume-pages img.resume-name { position: absolute; border: 0; left: calc(1px + (100% - 2px) * .066667); top: calc(1px + (100% - 2px) * 86 / 1650); width: calc((100% - 2px) * .69098); opacity: 0; transition: opacity .25s; }   /* 15 Dec (user): the résumé's title TIMOTHY M HOWARD is white, green on rollover, like every title */
-@media (hover: hover) { .resume-pages img.resume-name:hover { opacity: 1; } }   /* hairline so page 1's black header doesn't melt into the page background */
+@media (hover: hover) { .resume-pages img.resume-name:hover { opacity: 1; } }
+.resume-date { position: absolute; left: 1px; top: 1px; width: calc(100% - 2px); height: calc(100% - 2px); pointer-events: none; }
+.resume-date text { font-family: "Unbounded", sans-serif; font-weight: 500; font-size: 6.5px; letter-spacing: .265px; fill: #fff; }   /* 15 Dec (user): "Make the date update by itself": today's date, same type and place as in the PDF */   /* hairline so page 1's black header doesn't melt into the page background */
 @media (max-width: 760px) { .resume-pages { flex-direction: column; align-items: center; gap: 14px; } .resume-pages a { width: 100%; } }
 .resume-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; margin: 22px 0 0; font: 500 13px/1.3 var(--f-display); letter-spacing: .04em; text-transform: uppercase; }
 .resume-links a { color: #fff; text-decoration: none; transition: color .2s; }
@@ -393,7 +395,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="tl-title"><h2>R<span class="acc">é</span>sum<span class="acc">é</span></h2><div class="mono sub">A life of art &amp; an art to life</div></div>   <!-- 15 Dec (user): title and subhead switched -->
       </div>
       <div class="resume">   <!-- 15 Dec (user): "Replace the resume ... with the first resume. Add links to both underneath in text in white with a green rollover" -->
-        <div class="resume-pages"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-1-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 1"><img class="resume-name" src="img/resume/resume-1-name-green.webp" width="881" height="89" alt=""></a><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-2-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 2"></a></div>
+        <div class="resume-pages"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-1-v3.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 1"><svg class="resume-date" viewBox="0 0 612 792" preserveAspectRatio="none" aria-hidden="true"><text x="594.265" y="23.5" text-anchor="end"></text></svg><img class="resume-name" src="img/resume/resume-1-name-green.webp" width="881" height="89" alt=""></a><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-2-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 2"></a></div>
         <p class="resume-links"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener">Designed résumé · PDF</a><a href="resume/Timothy-M-Howard-Resume-ATS.pdf" target="_blank" rel="noopener">Plain-text résumé · PDF</a></p>
       </div>
     </div>
@@ -1031,6 +1033,9 @@ addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape"
     const top = acc.getBoundingClientRect().top + .017 * parseFloat(getComputedStyle(h).fontSize);   // top of the accent ink (Unbounded: ascent 995, accent top 978 per 1000)
     h.classList.toggle("acc-in", top <= bar); };
   if (acc) { addEventListener("scroll", () => { if (!t) t = requestAnimationFrame(check); }, { passive: true }); addEventListener("resize", check); check(); } }
+
+// ---- 15 Dec (user): "Make the date update by itself": the résumé picture shows today's date (the PDF gets it from a nightly GitHub job) ----
+{ const t = document.querySelector(".resume-date text"); if (t) { const d = new Date(); t.textContent = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase(); } }
 </script>
 
 </body></html>
