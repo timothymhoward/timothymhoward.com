@@ -75,6 +75,23 @@ img { display: block; max-width: 100%; }
 .nav.tight .nav-in .travel { visibility: hidden; } .nav.narrow nav { visibility: hidden; }   /* 14 Dec (user): "fix the icons": see alignBrand */
 @media (max-width: 760px) { .nav-in { position: relative; } .nav-in .travel { visibility: hidden; position: absolute; right: 16px; top: 10px; } .nav .tmh-social { gap: 10px; } .nav .tmh-social a[aria-label="LinkedIn"] { margin-left: 5px; } .nav .tmh-social a[aria-label="Instagram"] { margin-left: 3px; } }   /* phones: icons 8px closer together (18 -> 10); 14 Dec (user): "Add 5 pixels between Instagram and LinkedIn icons" (10 -> 15); "Add 2 pixels between the Facebook icon and the Instagram icon" (10 -> 12), then "2 more" (12 -> 14), then "Remove 1 pixel" (14 -> 13) */   /* out of the row, so the bar keeps its height */
 
+/* 15 Dec (user), phones: "in top line between online and Facebook logo, add a 3-Line menu". Three white lines, the social icons' height (28.8px),
+   centred between ONLINE and the Facebook icon (alignBrand); green on tap / while open. It opens the menu names under the grey bar, on the bar's grey */
+.burger { display: none; }
+@media (max-width: 760px) {
+  .burger { display: flex; flex-direction: column; justify-content: center; gap: 6.48px; position: absolute; top: calc(14px + 10px + 6px - 14.4px); z-index: 2; width: 26px; height: 28.8px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; color: #fff; transition: color .25s; -webkit-tap-highlight-color: transparent; }
+  /* "Make the 3-line menu as tall as the Facebook logo", then "lines thicker like they were before": the first icon scaled up x1.296 to the Facebook logo's drawn height, 23.04px (lines 2.6 -> 3.37px, gaps 5 -> 6.48px, width 22.8 -> 29.55px); then "12% narrower": 29.55 -> 26px wide */
+  .burger span { display: block; height: 3.37px; border-radius: 1px; background: currentColor; }
+  .burger:hover, .burger[aria-expanded="true"] { color: hsl(141 48.5% 52%); }
+  .burger-menu { position: absolute; left: 0; right: 0; top: calc(var(--band-top, 0px) + var(--band-h, 0px)); display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px 0 24px; background: rgb(102 102 102 / .8); }
+  .burger-menu[hidden] { display: none; }
+  /* 15 Dec (user): "When 3-bar menu is rolled over, the gray bar menu goes another 25% gray": while the 3 lines are rolled over / tapped open, the grey bar and the menu list are 25% more solid (80% -> 100%) */
+  .nav:has(.burger:hover)::before, .nav:has(.burger[aria-expanded="true"])::before { background: rgb(102 102 102); opacity: 1; }
+  .nav:has(.burger[aria-expanded="true"]) .burger-menu { background: rgb(102 102 102); }
+  .burger-menu a { color: #fff; font-size: 12px; line-height: 1; text-decoration: none; text-transform: uppercase; transition: color .25s; }
+  .burger-menu a.here, .burger-menu a:hover { color: hsl(141 48.5% 52%); }
+}
+
 /* hero */
 .hero { position: relative; padding-block: calc(env(safe-area-inset-top, 0px) + 94px) 0;   /* 40px under the menu bar (54px), same as between sections */ }
 #field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
@@ -128,9 +145,11 @@ html.intro-on .name { visibility: hidden; }
 
 /* sections */
 section { position: relative; z-index: 2; padding-block: 33px 30px; }
+@media (max-width: 760px) { section { padding-top: 15px; } }   /* then "up 3 pixels" (50 -> 47: 18 -> 15px) */   /* 15 Dec (user), phones: "reduce the amount of distance between the image and the next title to 50 pixels" (65 -> 50: 33 -> 18px above each section) */
 #identity { padding-top: 59px; }   /* +12px before the first title */   /* first section: 4px more space above */   /* space above a section = space under its title (40px) */
 .sh { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 20px 48px; margin-bottom: 20px; text-align: center; }   /* centred; 20px clear space before the images */
 .sh h2 { margin: 0; white-space: nowrap; font: 800 var(--tsize, 24px) / .9 var(--f-display); letter-spacing: -.04em; text-transform: uppercase; }   /* one line, same size as the name (fitType) */
+section[id] h2, #contact h2, #contact h2 span { transition: color .25s; } section[id] h2.in, #contact h2.in, #contact h2.in span { color: hsl(141 48.5% 52% / .94); }   /* 15 Dec (user), phones: the title of the section you are in is green (class in, set with the menu's here) */
 #path h2.acc-in .acc { background: linear-gradient(#666 0 .245em, currentColor .245em); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }   /* 15 Dec (user): "When the accents on résumé hit the grey line, make them turn grey" (whole accents, his pick): the accents (above the cap height, .245em from the top of the letter box) turn the bar's grey #666 */
 .sh .sub { margin-top: 7px; font-size: 13px; text-align: center; }
 @media (max-width: 760px) { .sh .sub, .hero .tagline { font-size: 12px; } #web .sh .sub { font-size: 11px; } }   /* mobile: subheads and branding line 1px smaller */
@@ -203,7 +222,7 @@ section.dim::after { opacity: 1; }
 .wall.sl .piece:not(.w) { width: calc(var(--pw) * 1.12 * 1.2 * 3 / 4 * .75 * .88); }   /* 30 Nov (user): the 2 SammyLuv rows 25% smaller, then 12% smaller again (the later 8% was reverted) */   /* 27 Nov (user): product squares exactly as tall as the website pictures (the banner row keeps its own size) */
 .wall.sl .art img[src*="reindeer-sticker"] { transform: scale(.8); }   /* 27 Nov (user): reindeer sticker 20% smaller */
 .wall.sl .art img[src*="samoyed-magnet"] { transform: scale(.82); }   /* 27 Nov (user): other stickers 18% smaller */
-.wall.sl .piece, .sl-banner { cursor: pointer; }
+.wall.sl .piece { cursor: pointer; }
 .wall.sl .art img { object-fit: contain; object-position: center; }   /* 27 Nov: every product whole, same size, like sammyluv.com */
 .wall.sl .piece.w { width: calc(var(--pw) * 2000 / 562); }
 .wall.sl .piece.w .art { aspect-ratio: 2000 / 562; }
@@ -222,10 +241,12 @@ section.dim::after { opacity: 1; }
 .now-visit .panel p:not(.social) a:hover { color: hsl(141 48.5% 52%); }   /* 30 Nov (user): sammyluv.com & @sammyluv2u roll over to the WILLING TO TRAVEL green */
 .now-visit .panel p:not(.social) { margin-top: -2px; }   /* links line 10 px closer to the images (8 -> -2) */
 @media (max-width: 760px) { .now-visit .panel p:not(.social) { font-size: 12px; } }   /* mobile: same as the subheads */
+.now-visit .panel p:not(.social) { white-space: nowrap; }   /* 15 Dec (user): "make sammyluv.com @sammyluv2u 1 line" */
 .now-visit .social { display: flex; justify-content: center; gap: 18px; margin-top: 24px; }   /* icons stay where they were (14 + 10) */
 .now-visit .social a { display: inline-flex; color: #fff; transition: color .2s; }   /* white */
 .now-visit .social a:hover { color: #0866ff; }   /* Facebook blue on rollover */
 .now-visit .social svg { width: 28.8px; height: 28.8px; }   /* 24 px + 20% */
+@media (max-width: 760px) { #now { padding-bottom: 9.6px; } }   /* 15 Dec (user), phones: "make the distance between the social media icons and resume the same as the rest of the site": icons to RÉSUMÉ capitals 67.4 -> 47px (30 -> 9.6px under the section) */
 
 /* timeline */
 .tl { position: relative; display: grid; gap: 6px; padding-left: 0; }
@@ -243,7 +264,7 @@ section.dim::after { opacity: 1; }
 .resume-pages a { display: block; width: calc((100% - 24px) / 2); max-width: 560px; }   /* 15 Dec (user): a click opens the PDF */
 .resume-pages img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .resume-pages a { position: relative; }
-.resume-pages img.resume-name { position: absolute; border: 0; left: calc(1px + (100% - 2px) * .066667); top: calc(1px + (100% - 2px) * 86 / 1650); width: calc((100% - 2px) * .69098); opacity: 0; transition: opacity .25s; }   /* 15 Dec (user): the résumé's title TIMOTHY M HOWARD is white, green on rollover, like every title */
+.resume-pages img.resume-name { position: absolute; border: 0; left: calc(1px + (100% - 2px) * .154396); top: calc(1px + (100% - 2px) * 86 / 1650);   /* 15 Dec: name centred, +53.69pt of 612 */ width: calc((100% - 2px) * .69098); opacity: 0; transition: opacity .25s; }   /* 15 Dec (user): the résumé's title TIMOTHY M HOWARD is white, green on rollover, like every title */
 @media (hover: hover) { .resume-pages img.resume-name:hover { opacity: 1; } }
 .resume-date { position: absolute; left: 1px; top: 1px; width: calc(100% - 2px); height: calc(100% - 2px); pointer-events: none; }
 .resume-date text { font-family: "Unbounded", sans-serif; font-weight: 500; font-size: 6.5px; letter-spacing: .265px; fill: #fff; }   /* 15 Dec (user): "Make the date update by itself": today's date, same type and place as in the PDF */   /* hairline so page 1's black header doesn't melt into the page background */
@@ -284,6 +305,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .lb-top, .lb-bot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .lb-stage { display: grid; place-items: center; min-height: 0; }
 .lb-stage.two { grid-template-columns: 1fr 1fr; gap: 28px; }
+.lb-stage { position: relative; }
+@media (max-width: 760px), (hover: none) { .lb .lb-stage img { width: 98%; max-width: 98%; max-height: none; height: auto; } }   /* 15 Dec (user), phones: "use width of letterhead image brought to front for all horizontal images" and verticals "Width 297" (his pick): every picture opens 98% of the width between the margins (297px at 375), the letterhead's size; replaces the per-kind sizes (cards 100%, letterhead 98%, Web 98.2%) */
+.lb-tri { position: absolute; z-index: 1; top: 50%; width: 19px; height: 28.8px; margin-top: -14.4px; padding: 0; border: 0; background: rgb(102 102 102 / .8); transition: background .25s; cursor: pointer; }   /* 15 Dec (user), phones: "triangles on the left and right of the image selected that are gray, same as the top bar, and roll over to green if selected. Then go to next card." 28.8px tall like the social icons, at the page margins */
+.lb-tri[data-d="-1"] { left: calc((var(--gl) - 19px) / -2 - 19px); clip-path: polygon(100% 0, 100% 100%, 0 50%); } .lb-tri[data-d="1"] { right: calc((var(--gr) - 19px) / -2 - 19px); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.lb-tri.go { background: hsl(141 48.5% 52% / .94); transition: none; }   /* green at once, held .18s, then the next card */
+@media (max-width: 760px), (hover: none) { .lb { background: rgb(0 0 0 / .8); -webkit-backdrop-filter: none; backdrop-filter: none; } .lb-top, .lb-bot { visibility: hidden; } html:has(#lb:not([hidden])) .nav { z-index: 80; } .nav::before { background: rgb(102 102 102 / .8); } }   /* 15 Dec (user), phones: "Make the Mobile gray bar 20% less transparent": 60% -> 80% solid */   /* 15 Dec (user), phones: "Where is the gray bar on the top of mobile? like the website?": the grey bar stays above the open picture's screen */   /* 15 Dec (user), phones: "Remove description and buttons on the bottom" */   /* "No numbers and no close escape": count and Close hidden on phones (kept in place so the picture does not move) */   /* 15 Dec (user), phones: "make the background gray transparent, like the website": the rollover screen (80% black, see-through, no blur) */   /* 15 Dec (user), phones: horizontal business cards 160% (50% x 1.6) */
 @media (max-width: 700px) { .lb-stage.two { grid-template-columns: 1fr; } }
 .lb-stage img { max-width: 50%; max-height: 50%;   /* clicked view at half size */ object-fit: contain; border-radius: 0; box-shadow: 0 30px 80px rgb(0 0 0 / .7); animation: pop .35s cubic-bezier(.2,.8,.2,1); }
 @keyframes pop { from { transform: scale(.96) translateY(10px); opacity: 0; } }
@@ -307,6 +334,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <nav class="mono" aria-label="Sections"><a href="#top" class="home here" aria-label="Timothy M Howard: back to the top">TMH</a><a href="#identity">Identity</a><a href="#stationery">Letterhead</a><a href="#web">Web</a><a href="#product">Product</a><a href="#print">Print</a><a href="#now">SammyLuv</a><a href="#path">Résumé</a><a href="#path">About</a><a href="#contact">Contact</a></nav>
     <span class="mono travel">Willing to travel</span>
   </div>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="burgerMenu"><span></span><span></span><span></span></button>
+  <div class="burger-menu mono" id="burgerMenu" role="navigation" aria-label="Sections" hidden></div>
 </header>
 
 <main>
@@ -395,7 +424,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="tl-title"><h2>R<span class="acc">é</span>sum<span class="acc">é</span></h2><div class="mono sub">A life of art &amp; an art to life</div></div>   <!-- 15 Dec (user): title and subhead switched -->
       </div>
       <div class="resume">   <!-- 15 Dec (user): "Replace the resume ... with the first resume. Add links to both underneath in text in white with a green rollover" -->
-        <div class="resume-pages"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-1-v3.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 1"><svg class="resume-date" viewBox="0 0 612 792" preserveAspectRatio="none" aria-hidden="true"><text x="594.265" y="23.5" text-anchor="end"></text></svg><img class="resume-name" src="img/resume/resume-1-name-green.webp" width="881" height="89" alt=""></a><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-2-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 2"></a></div>
+        <div class="resume-pages"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-1-v4.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 1"><svg class="resume-date" viewBox="0 0 612 792" preserveAspectRatio="none" aria-hidden="true"><text x="594.265" y="23.5" text-anchor="end"></text></svg><img class="resume-name" src="img/resume/resume-1-name-green.webp" width="881" height="89" alt=""></a><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-2-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 2"></a></div>
         <p class="resume-links"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener">Designed résumé · PDF</a><a href="resume/Timothy-M-Howard-Resume-ATS.pdf" target="_blank" rel="noopener">Plain-text résumé · PDF</a></p>
       </div>
     </div>
@@ -543,7 +572,7 @@ for (const k of Object.keys(SETS)) {
       ? [0, 1, 2].map(l => items.slice(l * 2).concat(items.slice(0, l * 2)))
       : [0, 1, 2].map(l => items.slice(l * per, (l + 1) * per));
   }
-  $("cards-" + k).innerHTML = lanes.map(l => `<div class="lane">${[...fillTo(l), ...fillTo(l)].map(({ d, i }) => `<button class="piece${d.v ? " v" : ""}${d.w ? " w" : ""}" type="button" data-lb="${k}" data-i="${i}" aria-label="${esc(d.cap)}: ${k === "sl" ? "open sammyluv.com" : "view straight"}"><div class="art"><img src="${d.src}" alt="${esc(d.alt)}"${d.dim ? ` width="${d.dim[0]}" height="${d.dim[1]}"` : ""}${k === "sl" ? "" : ` loading="lazy"`} decoding="async"></div></button>`).join("")}</div>`).join("");
+  $("cards-" + k).innerHTML = lanes.map(l => `<div class="lane">${[...fillTo(l), ...fillTo(l)].map(({ d, i }) => `<button class="piece${d.v ? " v" : ""}${d.w ? " w" : ""}" type="button" data-lb="${k}" data-i="${i}" aria-label="${esc(d.cap)}: view straight"><div class="art"><img src="${d.src}" alt="${esc(d.alt)}"${d.dim ? ` width="${d.dim[0]}" height="${d.dim[1]}"` : ""}${k === "sl" ? "" : ` loading="lazy"`} decoding="async"></div></button>`).join("")}</div>`).join("");
 }
 if ($("tl")) $("tl").innerHTML = TL.map(r => `<div class="node"><div class="mono">${esc(r[0])}</div><div><h3>${esc(r[1])}</h3><div class="where">${esc(r[2])}</div></div><div>${Array.isArray(r[3]) ? "<ul>" + r[3].map(x => `<li>${esc(x)}</li>`).join("") + "</ul>" : r[3] ? `<p>${esc(r[3])}</p>` : ""}</div></div>`).join("");
 if ($("tl")) { const t = document.querySelector(".tl-title"), tl = $("tl"); const rw = () => tl.style.setProperty("--rw", t.getBoundingClientRect().width + "px"); rw(); new ResizeObserver(rw).observe(t); }   /* timeline lines as wide as the title */
@@ -657,24 +686,30 @@ if (matchMedia("(hover: hover)").matches) {
   });
 }
 // ---- 12 Dec (user): rolling over a section's name in the menu, or its title on the page, scrolls the page to that section: the top of the title's letters stops 10px below the grey bar ----
-if (matchMedia("(hover: hover)").matches) {
+{   /* 15 Dec: the glide is shared with phones (tap a title); the rollover part below runs only with a mouse */
   const cx = document.createElement("canvas").getContext("2d");
   /* 14 Dec (user): "make the transition smoother": the page glides to the section in GLIDE ms, easing in and out (was the browser's quick smooth scroll).
      Turning the wheel, touching or pressing a key stops the glide where it is */
   const GLIDE = 900; let gl = 0;
-  const glide = to => { cancelAnimationFrame(gl); const from = scrollY, d = to - from, t0 = performance.now(), root = document.documentElement; if (Math.abs(d) < 1) return;
+  const glide = (to, done) => { cancelAnimationFrame(gl); const from = scrollY, d = to - from, t0 = performance.now(), root = document.documentElement; if (Math.abs(d) < 1) return;
     root.style.scrollBehavior = "auto";
     const step = now => { const t = Math.min(1, (now - t0) / GLIDE), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      scrollTo(0, from + d * e); if (t < 1) gl = requestAnimationFrame(step); else { gl = 0; root.style.scrollBehavior = ""; } };
+      scrollTo(0, from + d * e); if (t < 1) gl = requestAnimationFrame(step); else { gl = 0; root.style.scrollBehavior = ""; if (done) done(); } };
     gl = requestAnimationFrame(step); };
   const stopGlide = () => { if (gl) { cancelAnimationFrame(gl); gl = 0; document.documentElement.style.scrollBehavior = ""; } };
   ["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => addEventListener(ev, stopGlide, { passive: true }));
-  const toSection = (sec, min = 1) => { const h = sec && sec.querySelector("h2"); if (!h) { if (sec) sec.scrollIntoView(); return true; }
+  const toSection = (sec, min = 1, again = true) => { const h = sec && sec.querySelector("h2"); if (!h) { if (sec) sec.scrollIntoView(); return true; }
     const nav = document.querySelector("header.nav"), ns = getComputedStyle(nav), bar = nav.getBoundingClientRect().top + (parseFloat(ns.getPropertyValue("--band-top")) || 0) + (parseFloat(ns.getPropertyValue("--band-h")) || 0);   // bottom edge of the grey bar
     const cs = getComputedStyle(h), r = document.createRange(); r.selectNodeContents(h); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const m = cx.measureText("H"), ink = r.getBoundingClientRect().top + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;                       // top of the capital letters
-    const to = Math.max(0, Math.min(scrollY + ink - bar - 10, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - scrollY) >= min; if (far) glide(to); return far; };
+    const to = Math.max(0, Math.min(scrollY + ink - bar - 10, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - scrollY) >= min; if (far) glide(to, again ? () => toSection(sec, 2, false) : null); return far; };   /* 15 Dec: pictures above may still be loading and push the page while it glides; at the end it checks the title and glides the last bit */
   window.goSection = toSection;   /* 15 Dec (user): pictures use it too (see want) */
+  /* 15 Dec (user), phones: "Where is my green rollover on titles? And movement of the window?" A phone has no rollover, so a tap on a title
+     does it: the title turns green and the page glides that section up, the title's capitals 10px under the grey bar */
+  ["touchstart", "wheel"].forEach(ev => addEventListener(ev, () => { window.heldTitle = null; }, { passive: true }));   /* the tapped title stays green until the page is scrolled by hand */
+  if (!matchMedia("(hover: hover)").matches) document.querySelectorAll("section[id] .sh h2, #contact h2").forEach(h => h.addEventListener("click", () => {
+    window.heldTitle = h; document.querySelectorAll("h2.in").forEach(x => x !== h && x.classList.remove("in")); h.classList.add("in"); toSection(h.closest("section, #contact")); }));
+  else {
   /* 14 Dec (user): "smoother to navigate". A menu name or title moves the page only after the pointer rests on it for REST_NAV ms,
      so sliding along the menu to reach Contact, or passing over a title, no longer jumps the page */
   const REST_NAV = 500; let tn = 0;   /* 14 Dec (user): "a bit slower" (350 -> 500) */
@@ -684,7 +719,8 @@ if (matchMedia("(hover: hover)").matches) {
   let until = 0;                                                                                    // one title at a time: titles passing under the pointer while the page moves do not start another scroll
   /* 13 Dec (user): the title of the section the pointer is in is green, whether or not the title itself was rolled over; white again once the pointer leaves that section */
   let lit = null, lx = -1, ly = -1, lt = 0;
-  const light = () => { lt = 0; if (lx < 0) return; const e = document.elementFromPoint(lx, ly), sec = e && e.closest("section[id], #contact"), h = sec && sec.querySelector("h2") || null;
+  const light = () => { lt = 0; if (lx < 0) return; const e = document.elementFromPoint(lx, ly), sec = e && e.closest("section[id], #contact"); let h = sec && sec.querySelector("h2") || null;
+    if (h && sec.id === "path" && !e.closest("#path h2, .resume-pages a, .resume-links a")) h = null;   /* 15 Dec (user): RÉSUMÉ title white; green on rollover and while the résumé pictures or links are rolled over */
     if (h === lit) return; if (lit) lit.classList.remove("lit"); lit = h; if (h) h.classList.add("lit"); };
   addEventListener("mousemove", e => { if (e.clientX === lx && e.clientY === ly) return; lx = e.clientX; ly = e.clientY; light(); }, { passive: true });
   addEventListener("scroll", () => { if (!lt) lt = requestAnimationFrame(light); }, { passive: true });   // the page moved under a still pointer: follow the section it is in now
@@ -696,6 +732,7 @@ if (matchMedia("(hover: hover)").matches) {
     if (e.clientX === lx && e.clientY === ly) return;
     clearTimeout(tn); tn = setTimeout(() => { if (h.matches(":hover") && Date.now() >= until && toSection(h.closest("section"))) until = Date.now() + GLIDE + 100; }, REST_NAV); }));
   document.querySelectorAll("section[id] h2, .resume-pages a").forEach(h => h.addEventListener("mouseleave", () => clearTimeout(tn)));
+  }
 }
 // ---- 12 Dec (user): while scrolling, the menu name of the section on screen turns the WILLING TO TRAVEL green ----
 { const links = [...document.querySelectorAll('.nav nav a[href^="#"]:not(.home)')].map(a => ({ a, s: document.querySelector(a.hash) })).filter(x => x.s);
@@ -705,7 +742,11 @@ if (matchMedia("(hover: hover)").matches) {
     const ns = getComputedStyle(navEl), bar = navEl.getBoundingClientRect().top + (parseFloat(ns.getPropertyValue("--band-top")) || 0) + (parseFloat(ns.getPropertyValue("--band-h")) || 0);
     const top = big.getBoundingClientRect().bottom > bar;                                       /* 13 Dec (user): TIMOTHY M HOWARD is green on opening, while the big name is still in view below the grey bar */
     home.classList.toggle("here", top);
-    links.forEach(x => { const r = x.s.getBoundingClientRect(); x.a.classList.toggle("here", !top && r.top <= mid && r.bottom > mid); }); };
+    links.forEach(x => { const r = x.s.getBoundingClientRect(); x.a.classList.toggle("here", !top && r.top <= mid && r.bottom > mid); });
+    /* 15 Dec (user): "On phones when they are in the section, change the title to green" (again 15 Dec: "make sure that the white titles roll over to green
+       when rolled over or in that section"). Phones: the title of the section across the middle of the window is green; the rest white */
+    const ph = matchMedia("(max-width: 760px), (hover: none)").matches;
+    document.querySelectorAll("section[id] .sh h2, #contact h2").forEach(h => { const r = h.closest("section, #contact").getBoundingClientRect(); h.classList.toggle("in", ph && (window.heldTitle ? h === window.heldTitle : h.closest("#path") ? false : !top && r.top <= mid && r.bottom > mid));   /* 15 Dec (user): RÉSUMÉ title white on phones too, green only when it, the résumé pictures or links are tapped */ }); };
   const ask = () => { if (!tick) tick = requestAnimationFrame(mark); };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); addEventListener("load", mark); mark(); }
 // ---- every row moves at the same speed (pixels per second), whatever its length ----
@@ -802,7 +843,8 @@ function equalGap() {
     const cap = el => { const s = getComputedStyle(el); _cv.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; return _cv.measureText("H").actualBoundingBoxAscent; };
     const firstBase = el => { const m = document.createElement("span"); m.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; el.insertBefore(m, el.firstChild); const y = m.getBoundingClientRect().top; m.remove(); return y; };
     const nm = document.querySelector(".name"), tg = document.querySelector(".hero .tagline"), p = document.querySelector(".greek"), h2 = document.querySelector("#identity .sh h2"), sec = document.querySelector("#identity");
-    const want = (firstBase(tg) - cap(tg)) - base(nm);
+    let want = (firstBase(tg) - cap(tg)) - base(nm);
+    if (matchMedia("(max-width: 760px)").matches) want = 47;   /* 15 Dec (user): "up 3 pixels" (50 -> 47) */   /* 15 Dec (user): "Reduce gap ... by 10 pixels" (65 -> 55), then "5 pixels" (55 -> 50). Phones: "museums." to POWER IN IDENTITY = the pictures-to-title distance used through the phone site (65px: bottom of the letters to the top of the capitals) */
     sec.style.marginTop = "0px";
     const have = (firstBase(h2) - cap(h2)) - base(p);
     sec.style.marginTop = (want - have) + "px";
@@ -843,7 +885,7 @@ function alignBrand() {
   const b = $("brand"), t = document.querySelector(".nav-in .travel"), bar = document.querySelector(".nav-in");
   b.style.marginLeft = "0px"; t.style.marginRight = "0px";
   const ink = nameInk(), br = bar.getBoundingClientRect();
-  b.style.marginLeft = (ink.left - b.getBoundingClientRect().left) + "px";     // dot flush with the T
+  b.style.marginLeft = (ink.left - b.getBoundingClientRect().left - (innerWidth <= 760 ? 7 : 0)) + "px";     // dot flush with the T; 15 Dec (user), phones: "Move online 7 pixels to the left"
   const tr = document.createRange(); tr.selectNodeContents(t);
   t.style.marginRight = (tr.getBoundingClientRect().right - ink.right) + "px"; // WILLING TO TRAVEL flush with the D
   { const fb = document.querySelector(".nav .tmh-social"); if (fb && innerWidth > 760) { fb.style.left = ""; const gap = fb.getBoundingClientRect().left;   /* 15 Dec (user): "willing to travel on right side same distance as the facebook logo from the edge" */
@@ -855,10 +897,23 @@ function alignBrand() {
   if (soc) { const nav = document.querySelector("header.nav"); nav.classList.remove("tight"); soc.style.left = "";
     const ml = [...document.querySelectorAll(".nav nav a")].pop();
     const tight = innerWidth > 760 && (soc.getBoundingClientRect().right + 18 > b.getBoundingClientRect().left || (ml && ml.getBoundingClientRect().right + 8 > t.getBoundingClientRect().left));   /* 15 Dec: or the menu runs into WILLING TO TRAVEL */ nav.classList.toggle("tight", tight);
-    if (innerWidth <= 760 || tight) soc.style.left = (ink.right - soc.getBoundingClientRect().width) + "px";
+    if (innerWidth <= 760 || tight) soc.style.left = (ink.right - soc.getBoundingClientRect().width + (innerWidth <= 760 ? 7 : 0)) + "px";   /* 15 Dec (user), phones: "the LinkedIn logo and the other 2 logos 7 pixels to the right" */
     /* still no room (the menu itself runs past the icons, about 1100px and narrower): the phone layout, menu names hidden as on phones */
     nav.classList.remove("narrow"); const links = [...document.querySelectorAll(".nav nav a")], last = links[links.length - 1];
     if (tight && last && last.getBoundingClientRect().right + 18 > soc.getBoundingClientRect().left) nav.classList.add("narrow"); }
+}
+document.querySelectorAll(".resume-pages a, .resume-links a").forEach(x => x.addEventListener("click", () => { if (matchMedia("(hover: hover)").matches) return; const h = document.querySelector("#path h2"); window.heldTitle = h; document.querySelectorAll("section[id] .sh h2, #contact h2").forEach(t => t.classList.toggle("in", t === h)); }));   /* 15 Dec (user), phones: RÉSUMÉ title green when the résumé pictures or links are tapped */
+/* 15 Dec (user), phones: 3-line menu between ONLINE and the Facebook icon */
+{ const bu = document.querySelector(".burger"), menu = $("burgerMenu"), navEl = document.querySelector("header.nav"), main = [...document.querySelectorAll(".nav-in nav a")];
+  menu.innerHTML = main.map(a => `<a href="${a.getAttribute("href")}">${a.textContent}</a>`).join("");
+  const place = () => { if (innerWidth > 760) return; const b = $("brand"), r = document.createRange(); r.selectNodeContents(b); const on = r.getBoundingClientRect().right, f = document.querySelector(".nav .tmh-social").getBoundingClientRect().left; bu.style.left = (document.documentElement.clientWidth / 2 - bu.offsetWidth / 2 - 3 - navEl.getBoundingClientRect().left) + "px"; };   /* then "Three pixels to the left" */   /* 15 Dec (user): "Center the 3-bar menu on the screen" (was centred between ONLINE and Facebook) */
+  const ab = alignBrand; alignBrand = function () { ab(); place(); };
+  const shut = () => { menu.hidden = true; bu.setAttribute("aria-expanded", "false"); };
+  bu.addEventListener("click", e => { e.stopPropagation(); if (!menu.hidden) return shut(); [...menu.children].forEach((a, i) => a.classList.toggle("here", main[i].classList.contains("here"))); menu.hidden = false; bu.setAttribute("aria-expanded", "true"); });
+  menu.addEventListener("click", e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); e.stopPropagation(); shut();
+    if (a.hash === "#top") { window.heldTitle = null; scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const sc = document.querySelector(a.hash); window.heldTitle = sc && sc.querySelector("h2"); if (window.goSection) window.goSection(sc); });
+  document.addEventListener("click", e => { if (!menu.hidden && !e.target.closest(".burger-menu, .burger")) shut(); }, true);
 }
 alignBrand(); addEventListener("resize", () => requestAnimationFrame(() => { fitType(); alignBrand(); }));
 if (document.fonts) document.fonts.ready.then(() => { fitType(); fitWalls(); alignBrand(); sizeBand(); });
@@ -882,11 +937,12 @@ if (!reduce) {
 
 // ---- viewer: the straight, flat version; arrows step through the visible pieces of that section ----
 const lb = $("lb"), stage = $("lbStage"); let list = [], pos = 0, set = null, opener = null;
-function show() { const it = SETS[set][list[pos]]; stage.className = "lb-stage" + (it.imgs.length > 1 ? " two" : ""); stage.innerHTML = it.imgs.map(s => `<img src="${s}" alt="">`).join(""); $("lbCap").textContent = it.cap; $("lbCount").textContent = `${String(pos + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`; }
+const PHONE = matchMedia("(max-width: 760px), (hover: none)");   /* 15 Dec (user), mobile: "only show image of the image selected. No second image. Increase horizontal cards by 160%." "click image to open and click image to close" */
+function show() { const it = SETS[set][list[pos]], imgs = PHONE.matches ? it.imgs.slice(0, 1) : it.imgs; stage.className = "lb-stage" + (imgs.length > 1 ? " two" : "") + (PHONE.matches && set === "id" && !it.v ? " wide" : "") + (PHONE.matches && set === "lh" ? " lhz" : "") + (PHONE.matches && set === "web" ? " webz" : ""); stage.innerHTML = imgs.map(s => `<img src="${s}" alt="">`).join(""); if (PHONE.matches && set === "id" && it.v) { const im = stage.querySelector("img"), fit = () => { im.style.width = `calc(98% * ${im.naturalWidth / im.naturalHeight})`; }; if (im.complete && im.naturalWidth) fit(); else im.onload = fit; }   /* 15 Dec (user), phones: "keep the proportion of the horizontal cards and just exchange the width number for the height number": a tall card is a wide card on end (170 x 297 at 375): its height = the wide card's width */ if (PHONE.matches) stage.insertAdjacentHTML("beforeend", '<button class="lb-tri" type="button" data-d="-1" aria-label="Previous"></button><button class="lb-tri" type="button" data-d="1" aria-label="Next"></button>'); $("lbCap").textContent = it.cap; $("lbCount").textContent = `${String(pos + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`; }
 document.addEventListener("click", e => {
-  /* 27 Nov (user): SammyLuv pictures and banners open sammyluv.com in a new window */
-  if (e.target.closest("#cards-sl")) { e.preventDefault(); window.open("https://sammyluv.com", "_blank", "noopener"); return; }
+  /* 15 Dec (user): "Clicking any image in Sammy Love should open up that image, not the entire website ... the main image is not clickable": SammyLuv products open in the viewer like every section; the banner does nothing (was: both opened sammyluv.com, 27 Nov) */
   const t = e.target.closest("[data-lb]"); if (!t) return;
+  if (PHONE.matches && window.goSection && t.dataset.lb !== "sl") { const sc = t.closest("section"); window.heldTitle = sc && sc.querySelector(".sh h2"); window.goSection(sc); }   /* 15 Dec (user), phones: "when they click an image, I want that entire section and that title to move up just under the gray bar, just like the website" */
   opener = t; set = t.dataset.lb;
   list = SETS[set].map((_, i) => i);
   pos = +t.dataset.i;
@@ -901,7 +957,12 @@ document.addEventListener("click", e => {
 function close() { lb.hidden = true; document.documentElement.style.overflow = ""; opener && opener.focus(); }
 const step = d => { pos = (pos + d + list.length) % list.length; show(); };
 $("lbClose").onclick = close; $("lbPrev").onclick = () => step(-1); $("lbNext").onclick = () => step(1);
-lb.addEventListener("click", e => { if (e.target === lb || e.target === stage) close(); });
+lb.addEventListener("click", e => {
+  const tri = e.target.closest(".lb-tri"); if (tri) { tri.classList.add("go"); setTimeout(() => step(+tri.dataset.d), 180); return; }   /* 15 Dec (user), phones: triangles left and right of the picture, grey like the top bar, green when tapped, then the next card */
+  if (PHONE.matches && (e.target === lb || e.target === stage)) {   /* 15 Dec (user), phones: "If they select another image from behind the transparency, open it" */
+    lb.style.pointerEvents = "none"; const u = document.elementFromPoint(e.clientX, e.clientY); lb.style.pointerEvents = "";
+    const t = u && u.closest("[data-lb]"); if (t) { t.click(); return; } }
+  if (e.target === lb || e.target === stage || (PHONE.matches && e.target.closest(".lb-stage img"))) close(); });
 addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
 
 // ---- intro: the letters of the name start so huge and close that the screen is pure white, with CLARITY in the
