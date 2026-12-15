@@ -237,6 +237,14 @@ section.dim::after { opacity: 1; }
 .node ul { margin: 0; padding-left: 18px; color: #c3c9d9; }
 .node li + li { margin-top: 4px; }
 @media (max-width: 860px) { .node { grid-template-columns: 1fr; gap: 8px; } }
+/* 15 Dec (user): the résumé is now the designed PDF, shown as its two pages, with links to both PDFs underneath: white, green on rollover */
+.resume-pages { display: flex; justify-content: center; gap: 24px; }
+.resume-pages img { display: block; width: calc((100% - 24px) / 2); max-width: 560px; height: auto; border: 1px solid var(--line); }   /* hairline so page 1's black header doesn't melt into the page background */
+@media (max-width: 760px) { .resume-pages { flex-direction: column; align-items: center; gap: 14px; } .resume-pages img { width: 100%; } }
+.resume-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; margin: 22px 0 0; font: 500 13px/1.3 var(--f-display); letter-spacing: .04em; text-transform: uppercase; }
+.resume-links a { color: #fff; text-decoration: none; transition: color .2s; }
+.resume-links a:hover { color: hsl(141 48.5% 52%); }   /* the WILLING TO TRAVEL green */
+@media (max-width: 760px) { .resume-links { font-size: 12px; } }
 .giving { display: grid; grid-template-columns: repeat(2, calc((100% - 28px) / 3)); justify-content: center; gap: 14px; }   /* two panels, same width as before (a third of the row), centred */
 .giving h3 { margin: 8px 0 6px; font: 500 19px/1.25 var(--f-display); }
 .giving .panel { text-align: center; }
@@ -379,7 +387,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="sh">
         <div class="tl-title"><h2>A life of art &amp;<br>an art to life</h2><div class="mono sub">Résumé</div></div>
       </div>
-      <div class="tl" id="tl"></div>
+      <div class="resume">   <!-- 15 Dec (user): "Replace the resume ... with the first resume. Add links to both underneath in text in white with a green rollover" -->
+        <div class="resume-pages"><img src="img/resume/resume-1.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 1"><img src="img/resume/resume-2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M. Howard résumé, page 2"></div>
+        <p class="resume-links"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener">Designed résumé · PDF</a><a href="resume/Timothy-M-Howard-Resume-ATS.pdf" target="_blank" rel="noopener">Plain-text résumé · PDF</a></p>
+      </div>
     </div>
   </section>
 
@@ -527,8 +538,8 @@ for (const k of Object.keys(SETS)) {
   }
   $("cards-" + k).innerHTML = lanes.map(l => `<div class="lane">${[...fillTo(l), ...fillTo(l)].map(({ d, i }) => `<button class="piece${d.v ? " v" : ""}${d.w ? " w" : ""}" type="button" data-lb="${k}" data-i="${i}" aria-label="${esc(d.cap)}: ${k === "sl" ? "open sammyluv.com" : "view straight"}"><div class="art"><img src="${d.src}" alt="${esc(d.alt)}"${d.dim ? ` width="${d.dim[0]}" height="${d.dim[1]}"` : ""}${k === "sl" ? "" : ` loading="lazy"`} decoding="async"></div></button>`).join("")}</div>`).join("");
 }
-$("tl").innerHTML = TL.map(r => `<div class="node"><div class="mono">${esc(r[0])}</div><div><h3>${esc(r[1])}</h3><div class="where">${esc(r[2])}</div></div><div>${Array.isArray(r[3]) ? "<ul>" + r[3].map(x => `<li>${esc(x)}</li>`).join("") + "</ul>" : r[3] ? `<p>${esc(r[3])}</p>` : ""}</div></div>`).join("");
-{ const t = document.querySelector(".tl-title"), tl = $("tl"); const rw = () => tl.style.setProperty("--rw", t.getBoundingClientRect().width + "px"); rw(); new ResizeObserver(rw).observe(t); }   /* timeline lines as wide as the title */
+if ($("tl")) $("tl").innerHTML = TL.map(r => `<div class="node"><div class="mono">${esc(r[0])}</div><div><h3>${esc(r[1])}</h3><div class="where">${esc(r[2])}</div></div><div>${Array.isArray(r[3]) ? "<ul>" + r[3].map(x => `<li>${esc(x)}</li>`).join("") + "</ul>" : r[3] ? `<p>${esc(r[3])}</p>` : ""}</div></div>`).join("");
+if ($("tl")) { const t = document.querySelector(".tl-title"), tl = $("tl"); const rw = () => tl.style.setProperty("--rw", t.getBoundingClientRect().width + "px"); rw(); new ResizeObserver(rw).observe(t); }   /* timeline lines as wide as the title */
 
 // ---- 14 Dec (user): "fix load issues". Row pictures wait (loading="lazy") until their section is about two screens away; then the whole section
 //      loads at once, so a fast scroll never meets a blank picture. Once the page has settled, the remaining sections load quietly, one at a time ----
