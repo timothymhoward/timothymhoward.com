@@ -294,7 +294,8 @@ section.dim::after { opacity: 1; }
 .contact .wrap { container-type: inline-size; }
 .contact h2 { white-space: nowrap; font-size: min(130px, calc(100cqi / 13.9)); }   /* 8 Dec (user): ALWAYS THE TEACHER / ALWAYS THE STUDENT, always two lines: each line as wide as the page allows, never above the old 130px */
 .contact h2 span { display: block; }
-.contact h2 span + span { margin-top: 0; }   /* 15 Dec (user): "remove all the leading and add normal leading between 2 lines for that point size" */
+.contact h2 span + span { margin-top: 0; }
+@media (min-width: 761px) { .contact h2 span + span { margin-top: -8px; } }   /* 15 Dec (user), website: "reduce the leading ... by 8 pixels": 111.2 -> 103.2px baseline to baseline at 1710 */   /* 15 Dec (user): "remove all the leading and add normal leading between 2 lines for that point size" */
 .contact h2 { line-height: 1.2; margin-top: -.17em; margin-bottom: calc(67.5px - .054em - .17em); }   /* normal leading = 120% of the type size, baseline to baseline; the extra .17em above and below is taken back so the title keeps its place and its 67.5px to the buttons */   /* 8 Dec (user): 67.5px between the two lines (bottom of TEACHER to top of ALWAYS), the same as the title to the LinkedIn button */
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; text-decoration: none; font: 500 15px/1 var(--f-body); border: 1px solid var(--line); background: var(--glass); }
@@ -309,7 +310,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 /* 15 Dec (user): "Change the cursor color to gold with no outline": the arrow and the hand are plain gold (#FFD94A, the site yellow), no outline */
 /* then "on both make the cursor metallic gold. With a gradient": diagonal gold gradient, light #FFF3B0 to dark #8C6414 with two highlights */
 /* then "just make the cursor the same green as willing to travel": solid #49C073 = hsl(141 48.5% 52%), no gradient */
-:root { --arrow: url("img/cursor-arrow-3.svg") 3 2, auto; --hand: url("img/cursor-hand-3.svg") 9 3, pointer; }
+:root { --arrow: url("img/cursor-arrow-4.svg") 3 2, auto; --hand: url("img/cursor-hand-4.svg") 9 3, pointer; }
 /* 15 Dec (user): "when the hand appears, just keep the normal hand" + "Only on mobile": the browser's own hand at phone width; the website keeps the green hand */
 @media (max-width: 760px) { :root { --hand: pointer; } }
 :where(html, html *) { cursor: var(--arrow); }
@@ -975,8 +976,9 @@ function show() { const it = SETS[set][list[pos]], imgs = PHONE.matches ? it.img
 document.addEventListener("click", e => {
   /* 15 Dec (user): "Clicking any image in Sammy Love should open up that image, not the entire website ... the main image is not clickable": SammyLuv products open in the viewer like every section; the banner does nothing (was: both opened sammyluv.com, 27 Nov) */
   const t = e.target.closest("[data-lb]"); if (!t) return;
+  if (!PHONE.matches && e.detail !== 0) { e.preventDefault(); return; }   /* 15 Dec (user), website: "when the image is brought to the front, do not let a click make it any bigger ... Roll over it to bring it forward. No next click": a click opens nothing; phones unchanged */
   if (PHONE.matches && window.goSection && t.dataset.lb !== "sl") { const sc = t.closest("section"); window.heldTitle = sc && sc.querySelector(".sh h2"); window.goSection(sc); }   /* 15 Dec (user), phones: "when they click an image, I want that entire section and that title to move up just under the gray bar, just like the website" */
-  opener = t; set = t.dataset.lb;
+  opener = t; set = t.dataset.lb; window.lbByKey = e.detail === 0;   /* opened from the keyboard (Enter) or by a click / tap */
   list = SETS[set].map((_, i) => i);
   pos = +t.dataset.i;
   const open = () => { show(); lb.hidden = false; document.documentElement.style.overflow = "hidden"; $("lbClose").focus(); };
@@ -987,7 +989,7 @@ document.addEventListener("click", e => {
   const vt = document.startViewTransition(() => { src.style.viewTransitionName = ""; open(); const im = stage.querySelector("img"); if (im) im.style.viewTransitionName = "work"; });
   vt.finished.finally(() => { lb.classList.remove("vt"); const im = stage.querySelector("img"); if (im) im.style.viewTransitionName = ""; });
 });
-function close() { lb.hidden = true; document.documentElement.style.overflow = ""; opener && opener.focus(); }
+function close() { lb.hidden = true; document.documentElement.style.overflow = ""; if (opener) { if (window.lbByKey) opener.focus(); else if (document.activeElement) document.activeElement.blur(); } }   /* 15 Dec (user): "Debug the Green border appearing on the images": closing the viewer (ESC or click) handed focus back to the picture, which drew the keyboard-focus green ring. Now focus goes back only when the viewer was opened from the keyboard */
 const step = d => { pos = (pos + d + list.length) % list.length; show(); };
 $("lbClose").onclick = close; $("lbPrev").onclick = () => step(-1); $("lbNext").onclick = () => step(1);
 lb.addEventListener("click", e => {
