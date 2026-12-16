@@ -751,6 +751,7 @@ if (matchMedia("(hover: hover)").matches) {
   const rest = (el, go) => { el.addEventListener("mouseenter", e => { clearTimeout(tn); tn = setTimeout(() => { if (el.matches(":hover")) go(e); }, REST_NAV); });
     el.addEventListener("mouseleave", () => clearTimeout(tn)); };
   document.querySelectorAll('.nav nav a[href^="#"]').forEach(a => rest(a, () => { if (a.hash === "#top") glide(0); else toSection(document.querySelector(a.hash)); }));   /* 13 Dec (user): the name is the home button */
+  { const f = document.querySelector("footer .foot-top"); if (f) rest(f, () => glide(0)); }   /* 15 Dec (user): "Rollover on Timothy M. Howard at the bottom automatically redirects to the top", like TMH */
   let until = 0;                                                                                    // one title at a time: titles passing under the pointer while the page moves do not start another scroll
   /* 13 Dec (user): the title of the section the pointer is in is green, whether or not the title itself was rolled over; white again once the pointer leaves that section */
   let lit = null, lx = -1, ly = -1, lt = 0;
