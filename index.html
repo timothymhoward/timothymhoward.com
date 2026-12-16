@@ -317,6 +317,14 @@ section.dim::after { opacity: 1; }
 footer { position: relative; z-index: 2; border-top: 1px solid var(--line); padding-block: 22px 44px; }
 footer .wrap.mono { font: 500 12px/1.3 var(--f-display); letter-spacing: .04em; }   /* same font and size as ONLINE */
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+/* 15 Dec (user), phones: ALWAYS THE TEACHER / STUDENT 47px from the Plain-text résumé link and 47px to the buttons (the pictures-to-title gap);
+   footer line removed, See SammyLuv live 47px from © 2026 Timothy M Howard; the two footer lines centred */
+@media (max-width: 760px) {
+  .contact { margin-top: -23.9px; }
+  .contact h2 { margin-bottom: calc(67.5px - .054em - .17em - 20.8px); }
+  footer { border-top: 0; margin-top: -45.5px; }
+  footer .wrap { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+}
 
 /* cursor */
 /* 15 Dec (user): "Change the cursor color to gold with no outline": the arrow and the hand are plain gold (#FFD94A, the site yellow), no outline */
