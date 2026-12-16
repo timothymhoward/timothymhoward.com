@@ -310,7 +310,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 /* 15 Dec (user): "Change the cursor color to gold with no outline": the arrow and the hand are plain gold (#FFD94A, the site yellow), no outline */
 /* then "on both make the cursor metallic gold. With a gradient": diagonal gold gradient, light #FFF3B0 to dark #8C6414 with two highlights */
 /* then "just make the cursor the same green as willing to travel": solid #49C073 = hsl(141 48.5% 52%), no gradient */
-:root { --arrow: url("img/cursor-arrow-4.svg") 3 2, auto; --hand: url("img/cursor-hand-4.svg") 9 3, pointer; }
+:root { --arrow: url("img/cursor-arrow-4.svg") 3 2, auto; --hand: var(--arrow); }   /* 15 Dec (user): "remove the hand cursor": the green arrow everywhere on the website */
 /* 15 Dec (user): "when the hand appears, just keep the normal hand" + "Only on mobile": the browser's own hand at phone width; the website keeps the green hand */
 @media (max-width: 760px) { :root { --hand: pointer; } }
 :where(html, html *) { cursor: var(--arrow); }
@@ -444,7 +444,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="tl-title"><h2>R<span class="acc">é</span>sum<span class="acc">é</span></h2><div class="mono sub">A life of art &amp; an art to life</div></div>   <!-- 15 Dec (user): title and subhead switched -->
       </div>
       <div class="resume">   <!-- 15 Dec (user): "Replace the resume ... with the first resume. Add links to both underneath in text in white with a green rollover" -->
-        <div class="resume-pages"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-1-v4.webp" width="1275" height="1650" loading="lazy" alt="Timothy M Howard résumé, page 1"><svg class="resume-date" viewBox="0 0 612 792" preserveAspectRatio="none" aria-hidden="true"><text x="594.265" y="23.5" text-anchor="end"></text></svg><img class="resume-name" src="img/resume/resume-1-name-green.webp" width="881" height="89" alt=""></a><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-2-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M Howard résumé, page 2"></a></div>
+        <div class="resume-pages"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-1-v5.webp" width="1275" height="1650" loading="lazy" alt="Timothy M Howard résumé, page 1"><svg class="resume-date" viewBox="0 0 612 792" preserveAspectRatio="none" aria-hidden="true"><text x="594.265" y="23.5" text-anchor="end"></text></svg><img class="resume-name" src="img/resume/resume-1-name-green.webp" width="881" height="89" alt=""></a><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-2-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M Howard résumé, page 2"></a></div>
         <p class="resume-links"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener">Designed résumé · PDF</a><a href="resume/Timothy-M-Howard-Resume-ATS.pdf" target="_blank" rel="noopener">Plain-text résumé · PDF</a></p>
       </div>
       <div class="giving">   <!-- 15 Dec (user): ROCCS and The 296 Project moved into About (was its own section #giving) -->
@@ -572,7 +572,15 @@ for (const k of Object.keys(SETS)) {
     /* black cards (27 Nov): never two side by side, spread evenly through each row */
     const DARK = ["atg", "kododojo_1", "art_massage", "walkforpeace"], dark = x => DARK.some(n => x.d.src.endsWith("/" + n + ".webp"));
     const spread = l => { const d = l.filter(dark), o = l.filter(x => !dark(x)); if (!d.length) return l; const step = l.length / d.length, out = []; let di = 0, oi = 0; for (let p = 0; p < l.length; p++) out.push(di < d.length && p >= Math.round(di * step) ? d[di++] : o[oi++]); return out; };
-    lanes = [h.slice(0, half), h.slice(half), v].map(spread);
+    /* 15 Dec (user): "In identity, diversify the business cards. By color and darkness." Fixed order: in each row a coloured or dark card, then a white one;
+       the second row is one step over so coloured cards never sit above each other; the tall row spreads its 3 dark cards and 4 coloured cards apart.
+       A card not listed here goes at the end of its row */
+    const ID_ROWS = [["stellogix","cpfo","art_massage","hudson_point","computer_and_cell_front","perspectives_grp","laura_kluthe","crs"],
+                     ["cco_chamber","ags","embridge","ao_front","gaya","dino","parts_and_power","maverick"],
+                     ["eyeshine_front","merritt","walkforpeace","mystical_rose_2","eyeshine_back","signup","kododojo_1","uk_sail","mystical_rose_1","atg"]];
+    const nm = x => x.d.src.split("/").pop().replace(".webp", ""), used = new Set(ID_ROWS.flat());
+    lanes = ID_ROWS.map(r => r.map(n => items.find(x => nm(x) === n)).filter(Boolean));
+    h.filter(x => !used.has(nm(x))).forEach((x, i) => lanes[i % 2].push(x)); v.filter(x => !used.has(nm(x))).forEach(x => lanes[2].push(x));
   } else if (k === "lh" || k === "sl") {                                   // letterhead: two rows (27 Nov); SammyLuv: two product rows under the banner row (27 Nov)
     const half = Math.ceil(items.length / 2);
     lanes = [items.slice(0, half), items.slice(half)];
@@ -676,7 +684,7 @@ if (matchMedia("(hover: hover)").matches) {
       if (full) { const hi = new Image(); hi.src = full; (hi.decode ? hi.decode() : Promise.resolve()).then(() => { if (ci.isConnected) ci.src = full; }, () => {}); } }   /* 13 Dec (user): a picture that fills its frame gets no white backing, so no white hairline shows at the edge of a dark card (Art Massage) */
     c.style.width = W + "px"; c.style.height = H + "px"; c.style.left = (tx - sr.left - W / 2) + "px"; c.style.top = (ty - sr.top - H / 2) + "px";
     c.dataset.from = `translate(${cx - tx}px, ${cy - ty}px) rotate(-3.5deg)`; c.style.transform = c.dataset.from;
-    c.addEventListener("click", e => { e.stopPropagation(); p.click(); });
+    c.addEventListener("click", e => { e.stopPropagation(); e.preventDefault(); });   /* 15 Dec (user): "No second click on front image": a click on the picture in front does nothing (it used to open the viewer) */
     const f = document.createElement("div"), sh = document.createElement("div"); f.className = "zclip"; sh.className = "zsh";
     sh.style.cssText = `width:${W}px;height:${H}px;left:${c.style.left};top:${c.style.top};transform:${c.dataset.from}`; sh.dataset.from = c.dataset.from;
     f.appendChild(sh);
