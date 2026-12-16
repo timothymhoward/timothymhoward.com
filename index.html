@@ -317,6 +317,9 @@ section.dim::after { opacity: 1; }
 footer { position: relative; z-index: 2; border-top: 1px solid var(--line); padding-block: 22px 44px; }
 footer .wrap.mono { font: 500 12px/1.3 var(--f-display); letter-spacing: .04em; }   /* same font and size as ONLINE */
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer .foot-top { color: inherit; text-decoration: none; transition: color .25s; }   /* 15 Dec (user): "Make rollover on Timothy M Howard Green and link to the top" (footer) */
+footer .foot-top:hover, footer .foot-top:focus-visible { color: hsl(141 48.5% 52% / .94); }
+@media (min-width: 761px) { footer { border-top: 0; margin-top: -24.4px; } }   /* 15 Dec (user), website: footer line removed; See SammyLuv live to the footer type = the pictures-to-title gap (68.1px, was 93.5) */
 /* 15 Dec (user), phones: ALWAYS THE TEACHER / STUDENT 47px from the Plain-text résumé link and 47px to the buttons (the pictures-to-title gap);
    footer line removed, See SammyLuv live 47px from © 2026 Timothy M Howard; the two footer lines centred */
 @media (max-width: 760px) {
@@ -481,7 +484,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   </div>
 </main>
 
-<footer><div class="wrap mono"><span>© 2026 Timothy M Howard</span><span>All work shown designed by Timothy M Howard for the clients named</span></div></footer>
+<footer><div class="wrap mono"><span><a class="foot-top" href="#top">© 2026 Timothy M Howard</a></span><span>All work shown designed by Timothy M Howard for the clients named</span></div></footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Flat view of the work">
   <div class="lb-top"><span class="mono" id="lbCount"></span><button class="btn-ghost" type="button" id="lbClose">Close · Esc</button></div>
@@ -1149,6 +1152,7 @@ addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape"
 
 // ---- 15 Dec (user): "Make the date update by itself": the résumé picture shows today's date (the PDF gets it from a nightly GitHub job) ----
 { const m = document.querySelector(".nav b .tmh-m"); if (m) m.addEventListener("click", e => { e.preventDefault(); const t = document.querySelector('.nav-in nav a[href="#top"]'); if (t) t.click(); else scrollTo({ top: 0, behavior: "smooth" }); }); }   /* phone TMH: to the top, like the menu TMH */
+{ const f = document.querySelector("footer .foot-top"); if (f) f.addEventListener("click", e => { e.preventDefault(); const t = document.querySelector('.nav-in nav a[href="#top"]'); if (t) t.click(); else scrollTo({ top: 0, behavior: "smooth" }); }); }   /* footer name: to the top, like TMH */
 document.querySelectorAll(".resume-pages .rl").forEach(l => { const go = e => { e.preventDefault(); e.stopPropagation(); const h = l.dataset.href;
   if (h === "#top") { const t = document.querySelector('.nav-in nav a[href="#top"]'); if (t) t.click(); else scrollTo({ top: 0, behavior: "smooth" }); } else location.href = h; };
   l.addEventListener("click", go); l.addEventListener("keydown", e => { if (e.key === "Enter") go(e); }); });   /* résumé contact links: mail, and the top of the site */
