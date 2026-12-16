@@ -251,6 +251,7 @@ section.dim::after { opacity: 1; }
 .now-visit .panel p:not(.social) { margin-top: -2px; }   /* links line 10 px closer to the images (8 -> -2) */
 @media (max-width: 760px) { .now-visit .panel p:not(.social) { font-size: 12px; } }   /* mobile: same as the subheads */
 .now-visit .panel p:not(.social) { white-space: nowrap; }   /* 15 Dec (user): "make sammyluv.com @sammyluv2u 1 line" */
+.now-visit .panel p:not(.social) a + a { margin-left: 6.15px; } @media (max-width: 760px) { .now-visit .panel p:not(.social) a + a { margin-left: 6.6px; } }   /* phones (12px type): also 12px */   /* 15 Dec (user): "sammyluv.com @sammyluv2u separate 12px": 12px from the M to the @ (the word space gave 5.85) */
 .now-visit .social { display: flex; justify-content: center; gap: 18px; margin-top: 24px; }   /* icons stay where they were (14 + 10) */
 .now-visit .social a { display: inline-flex; color: #fff; transition: color .2s; }   /* white */
 .now-visit .social a:hover { color: #0866ff; }   /* Facebook blue on rollover */
@@ -300,6 +301,7 @@ section.dim::after { opacity: 1; }
 .contact .wrap { container-type: inline-size; }
 .contact h2 { white-space: nowrap; font-size: min(130px, calc(100cqi / 13.9)); }   /* 8 Dec (user): ALWAYS THE TEACHER / ALWAYS THE STUDENT, always two lines: each line as wide as the page allows, never above the old 130px */
 .contact h2 span { display: block; }
+.contact h2 { font-size: var(--tsize, 24px); letter-spacing: -.04em; }   /* 15 Dec (user): "is Always the teacher always the student the same font size as the rest of the titles? Fix": same size and tracking as every section title (was fitted to the page width, 92.7px at 1710) */
 .contact h2 span + span { margin-top: 0; }
 @media (min-width: 761px) { .contact h2 span + span { margin-top: -8px; } }   /* 15 Dec (user), website: "reduce the leading ... by 8 pixels": 111.2 -> 103.2px baseline to baseline at 1710 */   /* 15 Dec (user): "remove all the leading and add normal leading between 2 lines for that point size" */
 .contact h2 { line-height: 1.2; margin-top: -.17em; margin-bottom: calc(67.5px - .054em - .17em); }   /* normal leading = 120% of the type size, baseline to baseline; the extra .17em above and below is taken back so the title keeps its place and its 67.5px to the buttons */   /* 8 Dec (user): 67.5px between the two lines (bottom of TEACHER to top of ALWAYS), the same as the title to the LinkedIn button */
