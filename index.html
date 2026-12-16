@@ -88,12 +88,16 @@ img { display: block; max-width: 100%; }
   .burger-menu[hidden] { display: none; }
   /* 15 Dec (user): "When 3-bar menu is rolled over, the gray bar menu goes another 25% gray": while the 3 lines are rolled over / tapped open, the grey bar and the menu list are 25% more solid (80% -> 100%) */
   .nav:has(.burger:hover)::before { background: rgb(102 102 102); opacity: 1; }
-  .nav:has(.burger[aria-expanded="true"]) .burger-menu { background: rgb(102 102 102 / .6);   /* then solid, then "lighter / Transparent by 40%": 40% see-through */   /* 15 Dec (user): "Transparent. 25%", "50%", then "whatever transparency we use on the gray bar on the website": the website bar, 60% solid */ top: calc(var(--mb, 60px) - env(safe-area-inset-top, 0px)); }
+  .nav:has(.burger[aria-expanded="true"]) .burger-menu { background: rgb(102 102 102 / .92);   /* then "5% Less transparent again": back to 92% solid */   /* then "5% more transparent": 87% solid */   /* then "still too transparent. Fix.": 92% solid */   /* 15 Dec (user): "darken the transparency" (his pick 80% solid, like the phone grey bar) */   /* then solid, then "lighter / Transparent by 40%": 40% see-through */   /* 15 Dec (user): "Transparent. 25%", "50%", then "whatever transparency we use on the gray bar on the website": the website bar, 60% solid */ top: calc(var(--mb, 60px) - env(safe-area-inset-top, 0px)); }
   /* 15 Dec (user): "when it shows the menu, make a top bar that is 30% more gray. Use the distance of the top of the 3-bar menu to the same distance below for that bar":
      while the menu is open the top bar is 30% darker (102 -> 71) and runs from the top of the screen to as far below the 3 bars as their top is from the screen top (--mb, set on open) */
   .nav:has(.burger[aria-expanded="true"])::before { background: rgb(65 65 67);   /* then "0 Transparency", then "r 65 g 65 b 67 no Transparency" */   /* then "15% darker" (87), then "the same gray as the website bar": the website grey bar, 60% solid */ opacity: 1; top: calc(0px - env(safe-area-inset-top, 0px)); height: var(--mb, 60px); }
   .burger-menu a { color: #fff; font-size: 12px; line-height: 1; text-decoration: none; text-transform: uppercase; transition: color .25s; }
   .burger-menu a.here, .burger-menu a:hover { color: hsl(141 48.5% 52%); }
+  /* 15 Dec (user), phones: "add the online dot to whatever section they're in with the cycling in and out before each word" (his pick: 3-bar drop-down):
+     the ONLINE dot (same size, colour, glow and pulse) 10px before the current section's name; the name stays centred */
+  .burger-menu a { position: relative; }
+  .burger-menu a.here::before { content: ""; position: absolute; right: calc(100% + 10px); top: 50%; margin-top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #2bdc6a; box-shadow: 0 0 12px #2bdc6a; animation: pulse 2.4s ease-in-out infinite; }
 }
 
 /* hero */
@@ -278,10 +282,11 @@ section.dim::after { opacity: 1; }
 .resume-links a { color: #fff; text-decoration: none; transition: color .2s; }
 .resume-links a:hover { color: hsl(141 48.5% 52%); }   /* the WILLING TO TRAVEL green */
 @media (max-width: 760px) { .resume-links { font-size: 12px; } }
-.giving { display: grid; grid-template-columns: repeat(2, calc((100% - 28px) / 3)); justify-content: center; gap: 14px; }   /* two panels, same width as before (a third of the row), centred */
+.giving { margin-top: 63px; display: grid; grid-template-columns: repeat(2, calc((100% - 28px) / 3)); justify-content: center; gap: 14px; }   /* two panels, same width as before (a third of the row), centred */
 .giving h3 { margin: 8px 0 6px; font: 500 19px/1.25 var(--f-display); }
 .giving .panel { text-align: center; }
 @media (max-width: 860px) { .giving { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .giving { margin-top: 45px; } }   /* phones: 45px from the résumé links, as before */
 
 /* contact */
 .contact { position: relative; z-index: 2; padding-block: 40px 67.5px; }   /* 8 Dec (user): buttons centred: 67.5px from the title letters and 67.5px to the footer line */
@@ -289,7 +294,8 @@ section.dim::after { opacity: 1; }
 .contact .wrap { container-type: inline-size; }
 .contact h2 { white-space: nowrap; font-size: min(130px, calc(100cqi / 13.9)); }   /* 8 Dec (user): ALWAYS THE TEACHER / ALWAYS THE STUDENT, always two lines: each line as wide as the page allows, never above the old 130px */
 .contact h2 span { display: block; }
-.contact h2 span + span { margin-top: calc(67.5px - .0928em); }   /* 8 Dec (user): 67.5px between the two lines (bottom of TEACHER to top of ALWAYS), the same as the title to the LinkedIn button */
+.contact h2 span + span { margin-top: 0; }   /* 15 Dec (user): "remove all the leading and add normal leading between 2 lines for that point size" */
+.contact h2 { line-height: 1.2; margin-top: -.17em; margin-bottom: calc(67.5px - .054em - .17em); }   /* normal leading = 120% of the type size, baseline to baseline; the extra .17em above and below is taken back so the title keeps its place and its 67.5px to the buttons */   /* 8 Dec (user): 67.5px between the two lines (bottom of TEACHER to top of ALWAYS), the same as the title to the LinkedIn button */
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; text-decoration: none; font: 500 15px/1 var(--f-body); border: 1px solid var(--line); background: var(--glass); }
 .btn:hover { transform: translateY(-2px); }
@@ -304,6 +310,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 /* then "on both make the cursor metallic gold. With a gradient": diagonal gold gradient, light #FFF3B0 to dark #8C6414 with two highlights */
 /* then "just make the cursor the same green as willing to travel": solid #49C073 = hsl(141 48.5% 52%), no gradient */
 :root { --arrow: url("img/cursor-arrow-3.svg") 3 2, auto; --hand: url("img/cursor-hand-3.svg") 9 3, pointer; }
+/* 15 Dec (user): "when the hand appears, just keep the normal hand" + "Only on mobile": the browser's own hand at phone width; the website keeps the green hand */
+@media (max-width: 760px) { :root { --hand: pointer; } }
 :where(html, html *) { cursor: var(--arrow); }
 :where(a[href], button, [role="button"], summary, label) { cursor: var(--hand); }
 .cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid var(--c); border-radius: 50%; mix-blend-mode: screen; transition: width .2s, height .2s, margin .2s, border-color .2s; }
@@ -354,7 +362,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap hero-copy"><div>
       <h1 class="name">Timothy <span class="l2">M Howard</span></h1>
       <div class="mono tagline">Brand identity · Visual design · Web &amp; app design &amp; development</div>
-      <p class="greek">You bring the situation. Together we&rsquo;ll turn your problems into possibilities, probabilities<br>and actualities that deliver stellar results. Your identity, branding, packaging, website or app will be clean,<br>clear and built to work for you. Principled design for national and international companies like<br>Abercrombie &amp; Fitch, Lands&rsquo; End, ESPN, Newmark, Revlon, museums, and so much more.</p>
+      <p class="greek">You bring the situation. Together we&rsquo;ll turn your problems into possibilities, probabilities <br>and actualities that deliver stellar results. Your identity, branding, packaging, website or app will be clean, <br>clear and built to work for you. Principled design for national and international companies like <br>Abercrombie &amp; Fitch, Lands&rsquo; End, ESPN, Newmark, Revlon, museums, and so much more.</p>
     </div></div>
   </div>
 
@@ -438,12 +446,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="resume-pages"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-1-v4.webp" width="1275" height="1650" loading="lazy" alt="Timothy M Howard résumé, page 1"><svg class="resume-date" viewBox="0 0 612 792" preserveAspectRatio="none" aria-hidden="true"><text x="594.265" y="23.5" text-anchor="end"></text></svg><img class="resume-name" src="img/resume/resume-1-name-green.webp" width="881" height="89" alt=""></a><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener"><img src="img/resume/resume-2-v2.webp" width="1275" height="1650" loading="lazy" alt="Timothy M Howard résumé, page 2"></a></div>
         <p class="resume-links"><a href="resume/Timothy-M-Howard-Resume-Designed.pdf" target="_blank" rel="noopener">Designed résumé · PDF</a><a href="resume/Timothy-M-Howard-Resume-ATS.pdf" target="_blank" rel="noopener">Plain-text résumé · PDF</a></p>
       </div>
-    </div>
-  </section>
-
-  <section id="giving">
-    <div class="wrap">
-      <div class="giving">
+      <div class="giving">   <!-- 15 Dec (user): ROCCS and The 296 Project moved into About (was its own section #giving) -->
         <div class="panel"><div class="mono">2005 – now</div><h3>ROCCS</h3><p>Identity, website, uniforms, apparel and banners for the Rowing Organization of Citrus County Students.</p></div>
         <div class="panel"><div class="mono">2014 – now</div><h3>The 296 Project</h3><p>Identity redesign, collateral and apparel for a veteran service nonprofit.</p></div>
       </div>
@@ -961,17 +964,7 @@ addEventListener("resize", () => requestAnimationFrame(() => requestAnimationFra
 addEventListener("load", () => { alignBrand(); sizeBand(); sizeGreek(); equalGap(); }); sizeBand(); sizeGreek(); equalGap(); if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(equalGap));
 if (document.fonts) document.fonts.ready.then(sizeGreek); addEventListener("resize", () => requestAnimationFrame(sizeBand));
 
-// ---- 14 Dec (user): focus as you scroll DEMO (preview only): rows sharpen and come forward as they reach the middle of the window,
-//      and soften (slight blur, a touch smaller and dimmer) as they move away from it, like a camera pulling focus ----
-if (!reduce) {
-  const lanes = [...document.querySelectorAll(".wall .lane:not(.sl-still)")]; let fq = 0;
-  const focus = () => { fq = 0; const mid = innerHeight / 2;
-    lanes.forEach(l => { const r = l.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      const d = Math.min(1, Math.abs(r.top + r.height / 2 - mid) / (innerHeight * .6)), b = Math.max(0, (d - .3) / .7);
-      l.style.filter = b > .01 ? `brightness(${(1 - b * .3).toFixed(3)})` : "";   /* 14 Dec (user): "remove blur" */ l.style.scale = (1 - .04 * d).toFixed(4); }); };
-  const askF = () => { if (!fq) fq = requestAnimationFrame(focus); };
-  addEventListener("scroll", askF, { passive: true }); addEventListener("resize", askF); addEventListener("load", focus); focus();
-}
+/* 15 Dec (user): "graying out of the second and third row ... Remove all that graying out and don't apply it at all on the rest of the site": focus-as-you-scroll removed */
 // ---- cursor ----
 
 
