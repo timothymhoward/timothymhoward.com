@@ -336,7 +336,7 @@ footer .foot-top:hover, footer .foot-top:focus-visible { color: hsl(141 48.5% 52
 /* 15 Dec (user): "Change the cursor color to gold with no outline": the arrow and the hand are plain gold (#FFD94A, the site yellow), no outline */
 /* then "on both make the cursor metallic gold. With a gradient": diagonal gold gradient, light #FFF3B0 to dark #8C6414 with two highlights */
 /* then "just make the cursor the same green as willing to travel": solid #49C073 = hsl(141 48.5% 52%), no gradient */
-:root { --arrow: url("img/cursor-arrow-4.svg") 3 2, auto; --hand: var(--arrow); }   /* 15 Dec (user): "remove the hand cursor": the green arrow everywhere on the website */
+:root { --arrow: auto; --hand: pointer; }   /* 17 Dec (user): "Revert to default cursor": the browser's own arrow and hand (was the green arrow, img/cursor-arrow-4.svg, everywhere on the website) */
 /* 15 Dec (user): "when the hand appears, just keep the normal hand" + "Only on mobile": the browser's own hand at phone width; the website keeps the green hand */
 @media (max-width: 760px) { :root { --hand: pointer; } }
 :where(html, html *) { cursor: var(--arrow); }
