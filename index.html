@@ -512,16 +512,16 @@ const ID = [
   ["realzenergy","RealZenergy","Energy","real_zeneregy","pro"],["cco_chamber","Capitol Chamber Orchestra","Orchestra","cco_chamber","arts"],
   ["cpfo","Central Florida Philharmonic","Orchestra · Ocala, FL","","arts"],["296_project","The 296 Project","Veteran service nonprofit","296","arts"],
   ["vikor_roofing","Vikor Roofing","Artisan roofing","vikor","trade"],["ags","Garden State Garden & Antiques","Holmdel, NJ","ags","trade"],
-  ["perspectives_grp","The Perspectives Group","Public involvement consultants","perspectives_group","pro"],["hudson_point","Hudson Point","Tarrytown, NY","hudson_point","pro"],
+  ["perspectives_grp","The Perspectives Group","Public involvement consultants","perspectives_group","pro"],["hudson_point","Hudson Point","Tarrytown, NY","hudson_point_2","pro"],
   ["ao_front","artwork | orange","By the artist, for the artist","","arts"],["ao_back","artwork | orange","Card back","","arts"],
-  ["uk_sail","UK Sailmakers","St. Petersburg, FL","","trade"],["parts_and_power","Parts & Power","British Virgin Islands","","trade"],
+  ["uk_sail","UK Sailmakers","St. Petersburg, FL","uk_sail","trade"],["parts_and_power","Parts & Power","British Virgin Islands","","trade"],
   ["smile_dental","Smile Dental Care","Woodbridge, VA","","health"],["gaya","Yvette Gaya","Lasting image dentistry","","health"],
   ["embridge","Embridge","Communications development","","pro"],["laura_kluthe","Laura Kluthe","Executive search","","pro"],
   ["eisenhour","Eisenhour","Loss prevention solutions","","pro"],["bemoss","BEMOSS","Building energy software, Virginia Tech","","pro"],
   ["computer_and_cell_front","Computer & Cellular","Repair & sales · Alexandria, VA","","trade"],["computer_and_cell_back","Computer & Cellular","Card back","","trade"],
   ["dmv_unlocked","DMV Unlocked Wireless","Springfield, VA","","trade"],["maverick","Maverick Studios","Ocala, FL","","arts"],
   ["merritt","Merritt Naturals","Natural products","","health"],["nov_kitch","Nova Kitchen & Bath","Centreville, VA","","trade"],
-  ["crs","CRS Facility Services","Ocala, FL","","pro"],["signup","Sign Up","Signage · Ocala, FL","","trade"],
+  ["crs","CRS Facility Services","Ocala, FL","","pro"],["signup","Sign Up","Signage · Ocala, FL","signup","trade"],
   ["stacey_sauter","Stacey Sauter","Wax-seal identity","","pro"],["patti_cakes","Patti Cakes","Exceptional events in taste","","trade"]
 ];
 // [file, client, line, group]   8 Dec (user): 7 pictures replaced from Downloads/portfolio_2026_print (etienne_vert_page2 to come)
@@ -597,7 +597,7 @@ for (const k of Object.keys(SETS)) {
     lanes = ID_ROWS.map(r => r.map(n => items.find(x => nm(x) === n)).filter(Boolean));
     h.filter(x => !used.has(nm(x))).forEach((x, i) => lanes[i % 2].push(x)); v.filter(x => !used.has(nm(x))).forEach(x => lanes[2].push(x));
   } else if (k === "lh" || k === "sl") {                                   // letterhead: two rows (27 Nov); SammyLuv: two product rows under the banner row (27 Nov)
-    const half = Math.ceil(items.length / 2);
+    const half = k === "lh" ? Math.floor(items.length / 2) : Math.ceil(items.length / 2);   // 16 Dec: an odd letterhead goes to the bottom row, so the others keep their rows
     lanes = [items.slice(0, half), items.slice(half)];
   } else if (k === "col") {                                                // 8 Dec (user): Print in two rows, not three (first half on top, second half below)
     const half = COL_TOP;   // 13 Dec (user): the top row is the first COL_TOP pictures of the list, the rest go below
