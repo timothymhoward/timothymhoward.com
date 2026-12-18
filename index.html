@@ -61,7 +61,7 @@ img { display: block; max-width: 100%; }
 .nav-in .travel { color: hsl(141 48.5% 52%); font-size: 11px; white-space: nowrap; }   /* 15 Dec: one line always (the Résumé menu item made it wrap at about 1550px) */   /* the dot's green, desaturated */
 .nav b { font: 500 11px/1 var(--f-display); letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
 /* 15 Dec (user): "on mobile, put bold TMH before online dot": phones only, same type as ONLINE but bold, 10px before the dot (the dot-to-word gap); a tap goes to the top like TMH in the menu */
-.nav b .tmh-m { display: none; color: #fff; font-weight: 700; text-decoration: none; }
+.nav b .tmh-m { display: none; color: hsl(141 48.5% 52%); font-weight: 700; text-decoration: none; }   /* 17 Dec (user): "Make the phone TMH green": the menu green (was white) */
 @media (max-width: 760px) { .nav b .tmh-m { display: inline; } }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #2bdc6a; box-shadow: 0 0 12px #2bdc6a; animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
