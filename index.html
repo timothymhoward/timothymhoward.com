@@ -312,6 +312,11 @@ section.dim::after { opacity: 1; }
 .contact h2 span + span { margin-top: 0; }
 @media (min-width: 761px) { .contact h2 span + span { margin-top: -8px; } }   /* 15 Dec (user), website: "reduce the leading ... by 8 pixels": 111.2 -> 103.2px baseline to baseline at 1710 */   /* 15 Dec (user): "remove all the leading and add normal leading between 2 lines for that point size" */
 .contact h2 { line-height: 1.2; margin-top: -.17em; margin-bottom: calc(67.5px - .054em - .17em); }   /* normal leading = 120% of the type size, baseline to baseline; the extra .17em above and below is taken back so the title keeps its place and its 67.5px to the buttons */   /* 8 Dec (user): 67.5px between the two lines (bottom of TEACHER to top of ALWAYS), the same as the title to the LinkedIn button */
+/* 19 Dec (user): subtitle after ALWAYS THE TEACHER / ALWAYS THE STUDENT. Same type as every section subtitle (13px, 12px phones);
+   title to subtitle = the RÉSUMÉ title to its subtitle; subtitle to the buttons = what the title to the buttons was */
+.contact h2 { margin-bottom: -3.6px; }
+.contact .sub { font-size: 13px; text-align: center; text-wrap: balance; margin-bottom: 64.7px; }
+@media (max-width: 760px) { .contact .sub { font-size: 12px; } }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; text-decoration: none; font: 500 15px/1 var(--f-body); border: 1px solid var(--line); background: var(--glass); }
 .btn:hover { transform: translateY(-2px); }
@@ -327,7 +332,7 @@ footer .foot-top:hover, footer .foot-top:focus-visible { color: hsl(141 48.5% 52
    footer line removed, See SammyLuv live 47px from © 2026 Timothy M Howard; the two footer lines centred */
 @media (max-width: 760px) {
   .contact { margin-top: -23.9px; }
-  .contact h2 { margin-bottom: calc(67.5px - .054em - .17em - 20.8px); }
+  .contact h2 { margin-bottom: 3.7px; } .contact .sub { margin-bottom: 43.9px; }
   footer { border-top: 0; margin-top: -45.5px; }
   footer .wrap { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
 }
@@ -479,6 +484,7 @@ footer .foot-top:hover, footer .foot-top:focus-visible { color: hsl(141 48.5% 52
   <div class="contact" id="contact">
     <div class="wrap">
       <h2><span>Always the teacher</span> <span>always the student</span></h2>
+      <div class="mono sub">I have had the opportunity to work with many great people</div>   <!-- 19 Dec (user): "after Always the teacher always the student Add subtitle" -->
       <div class="cta">
         <a class="btn" href="mailto:timothymhoward@gmail.com">Email me →</a>
         <a class="btn" href="https://www.linkedin.com/in/timothymhoward" target="_blank" rel="noopener">Connect on LinkedIn →</a>
