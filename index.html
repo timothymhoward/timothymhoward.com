@@ -529,7 +529,8 @@ const ID = [
   ["dmv_unlocked","DMV Unlocked Wireless","Springfield, VA","","trade"],["maverick","Maverick Studios","Ocala, FL","","arts"],
   ["merritt","Merritt Naturals","Natural products","","health"],["nov_kitch","Nova Kitchen & Bath","Centreville, VA","","trade"],
   ["crs","CRS Facility Services","Ocala, FL","","pro"],["signup","Sign Up","Signage · Ocala, FL","signup","trade"],
-  ["stacey_sauter","Stacey Sauter","Wax-seal identity","","pro"],["patti_cakes","Patti Cakes","Exceptional events in taste","","trade"]
+  ["stacey_sauter","Stacey Sauter","Wax-seal identity","","pro"],["patti_cakes","Patti Cakes","Exceptional events in taste","","trade"],
+  ["warrior_filmworks","Warrior Filmworks","McLean, VA","warrior_filmworks","arts"]   /* 22 Dec (user): "add to letterhead": letterhead only, no card picture, so it is in NO_ID */
 ];
 // [file, client, line, group]   8 Dec (user): 7 pictures replaced from Downloads/portfolio_2026_print (etienne_vert_page2 to come)
 const COL_TOP = 11;
@@ -567,9 +568,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
 const NO_LH = new Set(["vikor_roofing","gem","realzenergy","roccs"]);   /* letterheads taken out (27 Nov) */
-const LH = ID.filter(d => d[3] && !NO_LH.has(d[0]));
+/* 22 Dec (user): "Diversified letterhead by color also": the Letterhead rows have their own order (the ID list's order still sets Identity). Like colours sit apart:
+   top row orange, black, blue, pale gold, tan, black/red, grey; bottom row gold, black, green, orange, grey, blue, brown, pale. A letterhead not listed here goes last */
+const LH_ORDER = ["stellogix","atg","eyeshine","cco_chamber","mystical_rose_1","art_massage","hudson_point_2",
+                  "warrior_filmworks","kododojo_1","ags","signup","296","uk_sail","dino","perspectives_group"];
+const lhAt = d => { const i = LH_ORDER.indexOf(d[3]); return i < 0 ? 999 : i; };
+const LH = ID.filter(d => d[3] && !NO_LH.has(d[0])).sort((x, y) => lhAt(x) - lhAt(y));
 /* cards taken out of Power in identity (27 Nov); their letterheads stay in Letterhead */
-const NO_ID = new Set(["kododojo_2",   /* 13 Dec (user): Kododojo out of the top row; its tall card stays in the tall row */ "stacey_sauter","gem","realzenergy","dmv_unlocked","vikor_roofing","eisenhour","ao_back","nov_kitch","computer_and_cell_back","patti_cakes","bemoss","smile_dental","roccs","296_project"]);
+const NO_ID = new Set(["kododojo_2",   /* 13 Dec (user): Kododojo out of the top row; its tall card stays in the tall row */ "stacey_sauter","gem","realzenergy","dmv_unlocked","vikor_roofing","eisenhour","ao_back","nov_kitch","computer_and_cell_back","patti_cakes","bemoss","smile_dental","roccs","296_project","warrior_filmworks"]);
 const VERT = new Set(["walkforpeace", "atg", "dmv_unlocked", "eyeshine_back", "eyeshine_front", "kododojo_1", "merritt", "mystical_rose_1", "mystical_rose_2", "signup", "uk_sail"]);
 
 // One item shape for every section: { src, alt, name, tag, group, extra (second flat image), cap }
