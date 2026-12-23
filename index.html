@@ -62,7 +62,7 @@ img { display: block; max-width: 100%; }
 .nav b { font: 500 11px/1 var(--f-display); letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
 /* 15 Dec (user): "on mobile, put bold TMH before online dot": phones only, same type as ONLINE but bold, 10px before the dot (the dot-to-word gap); a tap goes to the top like TMH in the menu */
 .nav b .tmh-m { display: none; color: hsl(141 48.5% 52%); font-weight: 700; text-decoration: none; }   /* 17 Dec (user): "Make the phone TMH green": the menu green (was white) */
-@media (max-width: 760px) { .nav b .tmh-m { display: inline; } }
+@media (max-width: 760px) { .nav b .tmh-m { display: inline; position: absolute; } }   /* 23 Dec (user): "put tmh in the middle": out of the ONLINE row, centred on the screen by place() */
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #2bdc6a; box-shadow: 0 0 12px #2bdc6a; animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
 .nav nav { display: flex; gap: 20px; }
@@ -987,7 +987,15 @@ document.querySelectorAll(".resume-pages a, .resume-links a").forEach(x => x.add
 /* 15 Dec (user), phones: 3-line menu between ONLINE and the Facebook icon */
 { const bu = document.querySelector(".burger"), menu = $("burgerMenu"), navEl = document.querySelector("header.nav"), main = [...document.querySelectorAll(".nav-in nav a")];
   menu.innerHTML = main.map(a => `<a href="${a.getAttribute("href")}">${a.textContent}</a>`).join("");
-  const place = () => { if (innerWidth > 760) return; const b = $("brand"), r = document.createRange(); r.selectNodeContents(b); const on = r.getBoundingClientRect().right, f = document.querySelector(".nav .tmh-social").getBoundingClientRect().left; bu.style.left = (document.documentElement.clientWidth / 2 - bu.offsetWidth / 2 - 3 - navEl.getBoundingClientRect().left) + "px"; };   /* then "Three pixels to the left" */   /* 15 Dec (user): "Center the 3-bar menu on the screen" (was centred between ONLINE and Facebook) */
+  const place = () => { if (innerWidth > 760) return; const b = $("brand"), r = document.createRange(); r.selectNodeContents(b); const on = r.getBoundingClientRect().right, f = document.querySelector(".nav .tmh-social").getBoundingClientRect().left; const m = b.querySelector(".tmh-m"), W = document.documentElement.clientWidth;
+    /* 23 Dec (user), phones: "switch the three bar menu to be on the left with online next and the [dot] before it and put tmh in the middle":
+       the 3 bars start where TMH started; the dot and ONLINE follow 10px after them (the TMH-to-dot gap); TMH is centred on the screen */
+    bu.style.left = (b.getBoundingClientRect().left - navEl.getBoundingClientRect().left) + "px";
+    b.style.marginLeft = (parseFloat(b.style.marginLeft) + bu.offsetWidth + 10) + "px";
+    /* then (23 Dec, user) "Center TMH over the M in Timothy M Howard": TMH's letters are centred on the M of the big name (letter to letter, tracking left out) */
+    if (m) { m.style.left = "0px"; const mr = m.getBoundingClientRect(), l2 = document.querySelector(".name .l2"), tn = l2 && l2.firstChild; let cx = W / 2;
+      if (tn && tn.nodeType === 3) { const g = document.createRange(); g.setStart(tn, 0); g.setEnd(tn, 1); const gr = g.getBoundingClientRect(); cx = gr.left + (gr.width - (parseFloat(getComputedStyle(l2).letterSpacing) || 0)) / 2; }
+      m.style.left = (cx - (mr.width - (parseFloat(getComputedStyle(m).letterSpacing) || 0)) / 2 - mr.left) + "px"; } };   /* then "Three pixels to the left" */   /* 15 Dec (user): "Center the 3-bar menu on the screen" (was centred between ONLINE and Facebook) */
   const ab = alignBrand; alignBrand = function () { ab(); place(); };
   const shut = () => { menu.hidden = true; bu.setAttribute("aria-expanded", "false"); };
   bu.addEventListener("click", e => { e.stopPropagation(); if (!menu.hidden) return shut(); { const l = bu.querySelectorAll("span"), t = l[0].getBoundingClientRect().top, b = l[2].getBoundingClientRect().bottom; navEl.style.setProperty("--mb", (b + t) + "px"); } [...menu.children].forEach((a, i) => a.classList.toggle("here", main[i].classList.contains("here"))); menu.hidden = false; bu.setAttribute("aria-expanded", "true"); });
